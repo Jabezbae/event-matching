@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>전국 행사·시스템 인력·턴키 매칭 | 피클 미니앱</title>
+<meta name="description" content="턴키·총감독·오퍼·크루·알바 급구부터 전국 행사 입찰 정보까지 한곳에. 무료 매칭 · 섭외마감까지 한 번에.">
+<link rel="canonical" href="https://jabezbae.github.io/event-matching/">
+<meta name="theme-color" content="#081123">
+<meta name="robots" content="index,follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="피클 미니앱 · 행사 매칭">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="전국 행사·시스템 인력·턴키 매칭">
+<meta property="og:description" content="턴키·총감독·오퍼·크루·알바 급구부터 전국 행사 입찰 정보까지 한곳에. 무료 매칭 · 섭외마감까지 한 번에.">
+<meta property="og:url" content="https://jabezbae.github.io/event-matching/">
+<meta property="og:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="전국 행사·시스템 인력·턴키 매칭 — 급구·구인·구직·턴키 한곳에. 자유 양식 3초 등록 · 섭외마감까지 한곳에">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전국 행사·시스템 인력·턴키 매칭">
+<meta name="twitter:description" content="턴키·총감독·오퍼·크루·알바 급구부터 전국 행사 입찰 정보까지 한곳에. 무료 매칭 · 섭외마감까지 한 번에.">
+<meta name="twitter:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
+<meta name="twitter:image:alt" content="전국 행사·시스템 인력·턴키 매칭 — 급구·구인·구직·턴키 한곳에">
+
+<!-- 사람이 링크를 누르면 피클 미니앱으로 바로 이동 -->
+<meta http-equiv="refresh" content="1;url=https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081123'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23F59E0B'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23081123'/%3E%3C/svg%3E">
+
+<style>
+:root{
+  --navy-950:#050B18;
+  --navy-900:#081123;
+  --navy-800:#0E1A30;
+  --gold:#F59E0B;
+  --gold-soft:#FFC84A;
+  --blue:#225BD7;
+  --blue-soft:#7DBEFF;
+  --line:rgba(148,163,184,0.20);
+  --text:#E8EEF9;
+  --muted:#A9B8D0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;min-height:100vh;
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif;
+  color:var(--text);line-height:1.5;letter-spacing:-0.01em;
+  background:
+    radial-gradient(900px 480px at 12% -10%, rgba(34,91,215,0.30), transparent 62%),
+    radial-gradient(760px 420px at 96% 4%, rgba(245,158,11,0.16), transparent 60%),
+    radial-gradient(900px 520px at 50% 118%, rgba(34,91,215,0.20), transparent 62%),
+    linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
+  background-attachment:fixed;
+  display:flex;align-items:center;justify-content:center;
+  padding:28px 16px 36px;
+}
+a{color:inherit;}
+.wrap{width:100%;max-width:860px;}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:14px;padding:0 4px;
+  font-size:12.5px;font-weight:700;letter-spacing:0.08em;color:#8FA5C4;text-transform:uppercase;
+}
+.brand{display:inline-flex;align-items:center;gap:9px;}
+.brand .dot{
+  width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #FFD36B, var(--gold) 70%);
+  box-shadow:0 0 0 4px rgba(245,158,11,0.16);
+}
+.pill{
+  font-size:11.5px;letter-spacing:0;color:#FFD98A;
+  border:1px solid rgba(245,158,11,0.42);background:rgba(245,158,11,0.12);
+  padding:5px 11px;border-radius:999px;white-space:nowrap;
+}
+.card{
+  position:relative;
+  background:linear-gradient(180deg, rgba(18,32,58,0.92), rgba(10,20,38,0.94));
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:14px;
+  box-shadow:0 30px 70px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
+  overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg, var(--gold), #FFD36B 50%, var(--gold));
+}
+.shot{
+  display:block;width:100%;aspect-ratio:1200/630;height:auto;
+  border-radius:16px;border:1px solid rgba(255,255,255,0.08);
+  background:#081123;object-fit:cover;
+}
+.body{padding:22px 10px 10px;text-align:center;}
+h1{
+  margin:0;font-size:clamp(22px,4.6vw,32px);font-weight:900;letter-spacing:-0.035em;line-height:1.22;color:#fff;
+  word-break:keep-all;
+}
+h1 .accent{color:var(--gold-soft);}
+.lead{
+  margin:10px auto 0;max-width:620px;font-size:clamp(14px,2.3vw,16.5px);color:var(--muted);
+  word-break:keep-all;
+}
+.lead b{color:#fff;font-weight:800;}
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:22px;padding:16px 34px;min-width:min(100%,320px);
+  font-size:clamp(17px,2.8vw,20px);font-weight:900;letter-spacing:-0.02em;
+  color:#0B1836;text-decoration:none;
+  background:linear-gradient(180deg,#FFE08A 0%, #FFC84A 55%, #F59E0B 100%);
+  border-radius:999px;
+  box-shadow:0 14px 34px rgba(245,158,11,0.34), inset 0 1px 0 rgba(255,255,255,0.55);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(245,158,11,0.44), inset 0 1px 0 rgba(255,255,255,0.55);}
+.cta:active{transform:translateY(0);}
+.cta .arrow{font-weight:900;}
+.note{
+  margin:14px 0 0;font-size:12.5px;color:#7F93B2;
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;
+}
+.note .spinner{
+  width:13px;height:13px;border-radius:50%;
+  border:2px solid rgba(125,190,255,0.35);border-top-color:var(--blue-soft);
+  animation:spin 0.9s linear infinite;flex:none;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.chips{
+  display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:18px;
+}
+.chip{
+  font-size:12px;font-weight:700;color:#DCE6F6;
+  border:1px solid rgba(125,190,255,0.30);background:rgba(34,91,215,0.14);
+  padding:5px 11px;border-radius:9px;white-space:nowrap;
+}
+.chip.on{background:var(--blue);border-color:var(--blue-soft);color:#fff;}
+.foot{margin-top:16px;text-align:center;font-size:11.5px;color:#6C7F9C;letter-spacing:0;}
+@media (prefers-reduced-motion: reduce){
+  .note .spinner{animation:none;}
+  .cta{transition:none;}
+}
+</style>
+<script>
+  // 크롤러(페이스북·카톡·X·스레드)는 위 <meta>만 읽고, 사람은 바로 피클로 이동
+  (function () {
+    var TARGET = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
+    window.setTimeout(function () { window.location.replace(TARGET); }, 800);
+  })();
+</script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <span class="brand"><span class="dot" aria-hidden="true"></span>PICKLE MINI APP</span>
+      <span class="pill">무료 매칭 · 회원가입 없이 시작</span>
+    </div>
+
+    <section class="card">
+      <img class="shot" src="og-cover.png" width="1200" height="630"
+           alt="전국 행사·시스템 인력·턴키 매칭 — 급구·구인·구직·턴키 한곳에. 자유 양식 3초 등록 · 섭외마감까지 한곳에">
+      <div class="body">
+        <h1>전국 행사·시스템 <span class="accent">인력·턴키 매칭</span></h1>
+        <p class="lead">
+          <b>턴키·총감독·오퍼·크루·알바 급구</b>부터 전국 행사 입찰 정보까지 한곳에.<br>
+          무료 매칭 · 섭외마감까지 한 번에.
+        </p>
+
+        <a class="cta" href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg" rel="noopener">
+          피클에서 바로 열기 <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <div class="chips" aria-hidden="true">
+          <span class="chip on">턴키(일괄)</span>
+          <span class="chip">총감독</span>
+          <span class="chip">음향</span>
+          <span class="chip">조명</span>
+          <span class="chip">무대 · 트러스</span>
+          <span class="chip">LED(영상)</span>
+          <span class="chip">중계</span>
+          <span class="chip">특수효과</span>
+        </div>
+
+        <p class="note"><span class="spinner" aria-hidden="true"></span>잠시 후 피클 미니앱으로 자동 이동합니다.</p>
+      </div>
+    </section>
+
+    <p class="foot">버튼이 열리지 않으면 <a href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg" rel="noopener">피클 미니앱 링크</a>를 눌러 주세요.</p>
+  </main>
+</body>
+</html>
