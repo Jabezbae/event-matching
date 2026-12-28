@@ -135,14 +135,14 @@
     box-shadow: var(--shadow); min-width: 0;
   }
   .tabs {
-    display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none;
+    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
     margin-bottom: 7px; min-width: 0;
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
-    flex: 1 0 auto; min-height: 44px; padding: 0 10px; border-radius: 10px;
+    flex: 1 0 auto; min-height: 44px; padding: 0 8px; border-radius: 10px;
     border: 1px solid var(--line); background: var(--card-2); color: var(--muted);
-    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
   .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .search-row { display: flex; gap: 6px; align-items: center; }
@@ -333,6 +333,42 @@
   .check-line { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; min-height: 44px; cursor: pointer; }
   .check-line input { width: 20px; height: 20px; }
 
+  /* ── 일정 달력 ── */
+  .days-badge { font-size: 11.5px; font-weight: 800; color: var(--primary); background: var(--primary-weak); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .sched-split { display: flex; flex-direction: column; gap: 6px; }
+  .sched-line { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; align-items: center; }
+  .sched-tag { font-size: 12px; font-weight: 800; color: var(--text); text-align: center; }
+  .sched-line .input { min-height: 42px; padding: 6px 8px; font-size: 13px; }
+  .legacy-sched { font-size: 12px; color: var(--muted); background: var(--card-2); border: 1px dashed var(--line); border-radius: 9px; padding: 7px 9px; }
+  .sched-preview { font-size: 12px; color: var(--primary); font-weight: 700; min-height: 0; }
+
+  /* ── 턴키 파트별 전문가 사양 힌트 ── */
+  .tk-hints { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+  .tk-hint { background: var(--card-2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 10px; display: flex; flex-direction: column; gap: 5px; }
+  .tk-hint-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+  .tk-hint-head strong { font-size: 13px; color: var(--primary); }
+  .tk-hint-sub { font-size: 11px; color: var(--muted); }
+  .tk-hint-list { margin: 0; padding-left: 16px; font-size: 12px; color: var(--text); display: flex; flex-direction: column; gap: 2px; }
+  .tk-hint .mini-btn { align-self: flex-start; }
+
+  /* ── 월별 축제 탭 ── */
+  .month-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin-bottom: 8px; }
+  .month-chip { min-height: 40px; padding: 0 2px; border-radius: 10px; border: 1px solid var(--line); background: var(--card-2); color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .month-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .fest-tools .select { flex: 0 0 92px; width: 92px; min-height: 44px; font-size: 13px; padding: 8px 6px; }
+  .fest-tools .toggle-pill { flex: 0 0 auto; }
+  .fest-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 720px) { .fest-list { grid-template-columns: 1fr; } }
+  .fest-card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 13px 14px; display: flex; flex-direction: column; gap: 7px; box-shadow: var(--shadow); text-align: left; min-width: 0; }
+  .tag.confirmed { background: var(--ok-weak); color: var(--ok); }
+  .tag.expected { background: var(--accent-weak); color: var(--accent); }
+  .fest-card .card-meta { flex-direction: column; gap: 2px; }
+  .fest-tip { font-size: 12px; color: var(--text); background: var(--accent-weak); border-radius: 9px; padding: 7px 9px; line-height: 1.5; }
+  .fest-tip strong { display: block; font-size: 11.5px; color: var(--accent); margin-bottom: 2px; }
+  .fest-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fest-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card-2); color: var(--primary); font-size: 12.5px; font-weight: 700; text-decoration: none; }
+  .fest-loading { grid-column: 1 / -1; text-align: center; padding: 32px 16px; color: var(--muted); }
+
   /* ── 독립 웹 버전 추가 스타일 ───────────────────────── */
   .hero-pill {
     display: inline-flex; align-items: center; gap: 6px;
@@ -402,8 +438,9 @@
       <button type="button" class="tab" data-kind="equip" role="tab" aria-selected="false">장비</button>
       <button type="button" class="tab" data-kind="food" role="tab" aria-selected="false">푸드</button>
       <button type="button" class="tab" data-kind="public" role="tab" aria-selected="false">입찰</button>
+      <button type="button" class="tab" data-kind="festival" role="tab" aria-selected="false">📅 월별 축제</button>
     </div>
-    <div class="search-row">
+    <div class="search-row" id="searchRow">
       <input type="search" class="input" id="searchInput" placeholder="지역·콘솔·역할 검색" aria-label="검색">
       <button type="button" class="chip hot search-chip" id="urgentChip" aria-pressed="false">급구</button>
       <button type="button" class="filter-toggle" id="filterToggleBtn" aria-expanded="false" aria-controls="filterPanel">필터 ▾</button>
@@ -459,12 +496,39 @@
     </div>
   </section>
 
-  <div class="result-line">
+  <div class="result-line" id="resultLine">
     <span><strong id="resultCount">0</strong>건 표시 <span id="resultSummary"></span></span>
     <span id="dataAsOf"></span>
   </div>
 
   <section class="grid" id="listGrid" aria-live="polite"></section>
+
+  <!-- 📅 월별 축제 (메인 목록과 완전 분리된 별도 탭, 데이터는 탭을 열 때만 data/festivals.js lazy 로드) -->
+  <section id="festivalSection" style="display:none;" aria-label="월별 축제">
+    <div class="panel">
+      <div class="field-head" style="margin-bottom:7px;">
+        <div><strong style="font-size:15px;">📅 전국 월별 축제</strong> <span class="hint-txt" id="festMetaLine">2027 캘린더</span></div>
+      </div>
+      <div class="month-grid" id="festMonthChips" role="group" aria-label="월 선택"></div>
+      <div class="search-row fest-tools">
+        <select class="select" id="festSido" aria-label="시·도 선택">
+          <option value="전체">시·도 전체</option>
+        </select>
+        <input type="search" class="input" id="festSearch" placeholder="축제명·지역 검색" aria-label="축제 검색">
+        <button type="button" class="toggle-pill" id="festConfirmedBtn" aria-pressed="false">2027 확정만</button>
+      </div>
+      <div class="result-line" style="margin:8px 2px 0;">
+        <span><strong id="festCount">0</strong>건 <span id="festCountAll" class="hint-txt"></span></span>
+        <span id="festActiveHint" class="hint-txt"></span>
+      </div>
+    </div>
+    <div class="fest-list" id="festList"></div>
+    <div class="notice-bar" id="festNote">
+      • <strong>출처:</strong> 공공데이터포털 전국문화축제표준데이터 · 문화체육관광부 지역축제 목록 · 지자체 공식 공고 (2026-12-28 수집)<br>
+      • <strong>매년 예정</strong>은 2026년 최근 회차 기준 일정이며, 2027년 일정이 발표되면 기간이 달라질 수 있습니다. 입찰·계약 전 공식 공고 원문에서 꼭 확인하세요.<br>
+      • <strong>활용 팁:</strong> 축제는 보통 개최 <strong>2~3개월 전</strong> 나라장터·지자체 입찰 공고와 업체 선정이 이뤄지므로, 카드의 준비 팁을 보고 미리 영업·견적을 준비하세요.
+    </div>
+  </section>
 
   <footer class="notice-bar">
     • <strong>행사 입찰 정보 원칙:</strong> 계약·입찰은 반드시 나라장터 등 공식 절차로 진행하며, 이 보드는 공개 공고 정보 요약 및 파트너·인력 탐색용입니다. 금액·마감·자격은 공고서 원문에서 최종 확인하세요.<br>
@@ -546,7 +610,7 @@
     </div>
     <div class="guide-row">
       <strong>역할 체계 (현장 표준)</strong>
-      <span>• <b>턴키(일괄)</b>: 코어 시스템 6파트(무대·음향·조명·LED·중계·영상) 통합 팀<br>
+      <span>• <b>턴키(일괄)</b>: 7파트(무대·레이어·트러스·음향·조명·LED·영상·중계) 통합 팀<br>
       • <b>총감독</b>: 개·폐막식·대형 행사 연출·전체 지휘<br>
       • <b>무대감독(SM)·조감독(AD)</b>: 큐시트·무대 전환·출연진·현장 진행 총괄<br>
       • <b>음향감독</b>: FOH / 모니터 / IEM / 콘솔(Yamaha CL·QL, Behringer WING, Midas M32 등)<br>
@@ -602,11 +666,12 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=71e15fe8"></script>
+<script src="data/listings.js?v=108cf755"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
+  const FESTIVALS_SRC = "data/festivals.js?v=491814ed";
   const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
   const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "장비·렌탈 공급", "입점·셀러", "기타"];
   const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
@@ -1052,6 +1117,155 @@
     if ($("detailBackdrop").classList.contains("open")) renderDetail();
   }
 
+  // ── 📅 월별 축제 전용 탭 (메인 목록과 완전 분리 · 탭 첫 클릭 시 data/festivals.js lazy 로드) ──
+  const FEST_MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const festState = { loaded: false, loading: false, error: false, list: [], meta: null, month: 1, sido: "전체", q: "", confirmedOnly: false };
+  function initFestivalUi() {
+    const box = $("festMonthChips");
+    if (!box || box.childNodes.length) return;
+    FEST_MONTHS.forEach((m) => {
+      const b = el("button", "month-chip" + (festState.month === m ? " active" : ""), m + "월");
+      b.type = "button";
+      b.dataset.month = String(m);
+      b.setAttribute("aria-pressed", festState.month === m ? "true" : "false");
+      b.addEventListener("click", () => {
+        festState.month = m;
+        box.querySelectorAll(".month-chip").forEach((x) => {
+          const on = Number(x.dataset.month) === m;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        renderFestivals();
+      });
+      box.appendChild(b);
+    });
+    const sel = $("festSido");
+    if (sel && sel.options.length <= 1) {
+      SIDO_LIST.forEach((sd) => { const o = el("option", "", sd); o.value = sd; sel.appendChild(o); });
+    }
+    $("festSido").addEventListener("change", (e) => { festState.sido = e.target.value; renderFestivals(); });
+    $("festSearch").addEventListener("input", (e) => { festState.q = e.target.value; renderFestivals(); });
+    $("festConfirmedBtn").addEventListener("click", () => {
+      festState.confirmedOnly = !festState.confirmedOnly;
+      $("festConfirmedBtn").classList.toggle("active", festState.confirmedOnly);
+      $("festConfirmedBtn").setAttribute("aria-pressed", festState.confirmedOnly ? "true" : "false");
+      renderFestivals();
+    });
+  }
+  function ensureFestivals() {
+    if (festState.loaded || festState.loading) return;
+    festState.loading = true;
+    festState.error = false;
+    const finish = (data) => {
+      festState.list = (data && Array.isArray(data.festivals)) ? data.festivals : [];
+      festState.meta = (data && data.meta) || null;
+      festState.loaded = true;
+      festState.loading = false;
+      if (state.kind === "festival") renderFestivals();
+    };
+    if (window.CUEON_FESTIVALS) { finish(window.CUEON_FESTIVALS); return; }
+    const sc = document.createElement("script");
+    sc.src = FESTIVALS_SRC;
+    sc.onload = () => {
+      if (window.CUEON_FESTIVALS) finish(window.CUEON_FESTIVALS);
+      else { festState.error = true; festState.loading = false; if (state.kind === "festival") renderFestivals(); }
+    };
+    sc.onerror = () => { festState.error = true; festState.loading = false; if (state.kind === "festival") renderFestivals(); };
+    document.head.appendChild(sc);
+  }
+  function festFiltered() {
+    const q = festState.q.trim().toLowerCase();
+    return festState.list.filter((f) => {
+      if (Number(f.m) !== Number(festState.month)) return false;
+      if (festState.sido !== "전체" && f.sido !== festState.sido) return false;
+      if (festState.confirmedOnly && f.status !== "확정") return false;
+      if (q) {
+        const hay = [f.name, f.sido, f.sgg, f.venue, f.org, f.cat, f.tip, f.period].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+  function renderFestivals() {
+    const grid = $("festList");
+    if (!grid) return;
+    grid.textContent = "";
+    const meta = festState.meta;
+    $("festMetaLine").textContent = meta
+      ? "전국 " + meta.count + "건 · 2027 확정 " + meta.confirmed + " · 매년 예정 " + meta.expected + " · " + (meta.asis || "2026-12-28") + " 수집"
+      : "2027 캘린더";
+    if (!festState.loaded) {
+      if (festState.error) {
+        grid.appendChild(el("div", "empty", "축제 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요."));
+        $("festCount").textContent = "0";
+        return;
+      }
+      grid.appendChild(el("div", "fest-loading", "전국 월별 축제 데이터를 불러오는 중…"));
+      $("festCount").textContent = "0";
+      return;
+    }
+    const monthAll = festState.list.filter((f) => Number(f.m) === Number(festState.month));
+    const rows = festFiltered();
+    $("festCount").textContent = rows.length;
+    $("festCountAll").textContent = "· " + festState.month + "월 전체 " + monthAll.length + "건 / 전국 " + festState.list.length + "건";
+    const bits = [festState.month + "월"];
+    if (festState.sido !== "전체") bits.push(festState.sido);
+    if (festState.confirmedOnly) bits.push("2027 확정만");
+    if (festState.q.trim()) bits.push("'" + festState.q.trim() + "'");
+    $("festActiveHint").textContent = "조건: " + bits.join(" · ");
+    if (!rows.length) {
+      grid.appendChild(el("div", "empty", festState.month + "월 조건에 맞는 축제가 없어요. 다른 달이나 시·도를 골라 보세요."));
+      return;
+    }
+    rows.forEach((f) => {
+      const card = el("article", "fest-card");
+      const badges = el("div", "badges");
+      badges.appendChild(el("span", "tag " + (f.status === "확정" ? "confirmed" : "expected"), f.status === "확정" ? "2027 확정" : "매년 예정"));
+      if (f.cat) badges.appendChild(el("span", "tag", f.cat));
+      card.appendChild(badges);
+      card.appendChild(el("h3", "card-title", f.name));
+      const metaBox = el("div", "card-meta");
+      metaBox.appendChild(el("span", "", "📍 " + [f.sido, f.sgg].filter(Boolean).join(" ") + (f.venue ? " · " + f.venue : "")));
+      metaBox.appendChild(el("span", "", "🗓 " + (f.period || "-")));
+      if (f.org) metaBox.appendChild(el("span", "", "주최·주관 " + f.org));
+      card.appendChild(metaBox);
+      if (f.tip) {
+        const tip = el("div", "fest-tip");
+        tip.appendChild(el("strong", "", "📌 2~3개월 전 입찰·영업 준비"));
+        tip.appendChild(el("span", "", f.tip));
+        card.appendChild(tip);
+      }
+      const links = el("div", "fest-links");
+      if (f.url && /^https?:\/\//.test(f.url)) {
+        const a = el("a", "fest-link", "공식 출처 ↗");
+        a.href = f.url; a.target = "_blank"; a.rel = "noopener";
+        links.appendChild(a);
+      }
+      if (f.home && /^https?:\/\//.test(f.home)) {
+        const a2 = el("a", "fest-link", "축제 홈페이지 ↗");
+        a2.href = f.home; a2.target = "_blank"; a2.rel = "noopener";
+        links.appendChild(a2);
+      }
+      if (links.childNodes.length) card.appendChild(links);
+      grid.appendChild(card);
+    });
+  }
+  function applyKindView() {
+    const fest = state.kind === "festival";
+    $("searchRow").style.display = fest ? "none" : "";
+    $("filterPanel").style.display = fest ? "none" : "";
+    $("filterToggleBtn").style.display = fest ? "none" : "";
+    $("resultLine").style.display = fest ? "none" : "";
+    $("listGrid").style.display = fest ? "none" : "";
+    $("festivalSection").style.display = fest ? "block" : "none";
+    if (fest) {
+      ensureFestivals();
+      renderFestivals();
+    } else {
+      renderList();
+    }
+  }
+
   // ── 이벤트 ──────────────────────────────────────────────
   document.querySelectorAll("#kindTabs .tab").forEach((b) => {
     b.addEventListener("click", () => {
@@ -1061,7 +1275,7 @@
         x.classList.toggle("active", on);
         x.setAttribute("aria-selected", on ? "true" : "false");
       });
-      renderList();
+      applyKindView();
     });
   });
   $("searchInput").addEventListener("input", (e) => { state.q = e.target.value; renderList(); });
@@ -1101,6 +1315,7 @@
     });
     $("hideClosedBtn").classList.remove("active");
     $("hideClosedBtn").setAttribute("aria-pressed", "false");
+    applyKindView();
     renderAll();
     toast("필터를 초기화했어요");
   });
@@ -1153,6 +1368,8 @@
 
     fillSidoSelect($("sidoSelect"));
     populateSgg($("sggSelect"), "", "전체");
+    initFestivalUi();
+    applyKindView();
     renderAll();
 
     if (!board.listings.length) {
