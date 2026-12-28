@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>큐 온 — 전국 행사 입찰·인력·장비 올인원</title>
-<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 43건과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구·지역·분야·결제 조건 필터, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
+<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 43건과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구·지역·분야·역할·결제 조건 필터, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
 <link rel="canonical" href="https://jabezbae.github.io/event-matching/">
 <meta name="theme-color" content="#0f172a">
 <meta name="robots" content="index,follow">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="큐 온">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
-<meta property="og:description" content="전국 행사 입찰 공고 43건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구·지역·분야 필터, 나라장터 공고 원문 링크.">
+<meta property="og:description" content="전국 행사 입찰 공고 43건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구·지역·분야·역할 필터, 나라장터 공고 원문 링크.">
 <meta property="og:url" content="https://jabezbae.github.io/event-matching/">
 <meta property="og:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
-<meta name="twitter:description" content="전국 행사 입찰 공고 43건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구·지역·분야 필터, 나라장터 공고 원문 링크.">
+<meta name="twitter:description" content="전국 행사 입찰 공고 43건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구·지역·분야·역할 필터, 나라장터 공고 원문 링크.">
 <meta name="twitter:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta name="twitter:image:alt" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
 
@@ -94,31 +94,31 @@
   }
   .wrap {
     max-width: 1080px; margin: 0 auto;
-    padding: 14px 14px calc(32px + env(safe-area-inset-bottom));
+    padding: 10px 12px calc(30px + env(safe-area-inset-bottom));
   }
   .hero {
     background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
-    color: #fff; border-radius: 20px; padding: 20px;
-    box-shadow: var(--shadow); margin-bottom: 14px;
+    color: #fff; border-radius: 16px; padding: 12px 14px;
+    box-shadow: var(--shadow); margin-bottom: 9px;
   }
-  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-  .hero-brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; min-width: 0; }
-  .hero h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; flex: 0 0 auto; }
-  .hero p { margin: 0; font-size: 13px; color: #dbeafe; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hero-brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+  .hero h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; flex: 0 0 auto; }
+  .hero p { margin: 0; font-size: 11.5px; color: #dbeafe; }
   .kpi-row {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px;
   }
   .kpi {
     background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 12px; padding: 10px 8px; text-align: center;
+    border-radius: 10px; padding: 5px 3px; text-align: center; min-width: 0;
   }
-  .kpi strong { display: block; font-size: 18px; font-weight: 800; color: #fde68a; }
-  .kpi span { font-size: 11px; color: #e2e8f0; }
-  .hero-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .kpi strong { display: block; font-size: 15px; font-weight: 800; color: #fde68a; line-height: 1.2; }
+  .kpi span { display: block; font-size: 10px; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
   .btn {
-    min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0;
-    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 14px; border-radius: 11px; border: 0;
+    font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     transition: transform .08s ease, opacity .12s ease;
     text-decoration: none;
   }
@@ -131,39 +131,55 @@
 
   .panel {
     background: var(--card); border: 1px solid var(--line);
-    border-radius: 16px; padding: 12px; margin-bottom: 14px;
+    border-radius: 14px; padding: 9px; margin-bottom: 9px;
     box-shadow: var(--shadow); min-width: 0;
   }
-  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
-  .tag.equip { background: #e0f2fe; color: #0369a1; }
-  .tag.food { background: #ffedd5; color: #c2410c; }
+  .tabs {
+    display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none;
+    margin-bottom: 7px; min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
   .tab {
-    min-height: 44px; border-radius: 11px; border: 1px solid var(--line);
-    background: var(--card-2); color: var(--muted);
-    font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    flex: 1 0 auto; min-height: 44px; padding: 0 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--muted);
+    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
   .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .search-row { display: flex; gap: 6px; align-items: center; }
+  .search-row .input { flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 13.5px; padding: 8px 11px; }
+  .search-chip { flex: 0 0 auto; min-height: 44px; padding: 0 12px; border-radius: 11px; font-size: 13px; }
+  .filter-toggle {
+    flex: 0 0 auto; min-height: 44px; padding: 0 11px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .filter-toggle.active, .filter-toggle[aria-expanded="true"] { border-color: var(--primary); color: var(--primary); background: var(--primary-weak); }
+  .filter-panel { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .filter-panel.open { display: block; }
+  .filter-label { font-size: 11px; font-weight: 700; color: var(--muted); margin: 0 0 5px; }
   .chips-scroll {
-    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px;
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px;
     scrollbar-width: none; min-width: 0;
   }
   .chips-scroll::-webkit-scrollbar { display: none; }
   .chip {
     flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px;
     border: 1px solid var(--line); background: var(--card-2); color: var(--text);
-    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
   .chip.active { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
   .chip.hot { color: var(--danger); border-color: var(--danger); font-weight: 800; }
   .chip.hot.active { background: var(--danger-weak); color: var(--danger); border-color: var(--danger); }
-  .filters { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; gap: 8px; }
+  .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .filter-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
-  .warn-box {
-    font-size: 12px; color: var(--accent); background: var(--accent-weak);
-    border-radius: 9px; padding: 7px 10px; display: none;
-  }
-  .warn-box.show { display: block; }
   .hint-txt { font-size: 11px; color: var(--muted); }
+  .label-sub { font-weight: 600; color: var(--muted); font-size: 11px; }
+  .field-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .result-line {
+    display: flex; justify-content: space-between; align-items: center; gap: 4px 10px;
+    flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 0 2px 7px;
+  }
+  .result-line strong { color: var(--text); font-size: 13px; }
   .inq-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
   .inq-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
   .mini-btn {
@@ -182,32 +198,29 @@
   .toggle-pill {
     min-height: 44px; padding: 0 12px; border-radius: 11px;
     border: 1px solid var(--line); background: var(--card-2); color: var(--muted);
-    font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
   .toggle-pill.active { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
   details.opt-more { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); }
   details.opt-more summary {
-    cursor: pointer; list-style: none; padding: 12px; font-size: 13px; font-weight: 700;
+    cursor: pointer; list-style: none; padding: 11px 12px; font-size: 13px; font-weight: 700;
     color: var(--muted); min-height: 44px; display: flex; align-items: center;
     justify-content: space-between; gap: 8px;
   }
   details.opt-more summary::-webkit-details-marker { display: none; }
   details.opt-more summary::after { content: "▼"; font-size: 10px; transition: transform .15s ease; flex: 0 0 auto; }
   details.opt-more[open] summary::after { transform: rotate(180deg); }
-  details.opt-more .opt-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+  details.opt-more .opt-body { padding: 0 11px 12px; display: flex; flex-direction: column; gap: 10px; }
+  details.opt-more details.opt-more { background: var(--card); }
 
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 720px) {
     .grid { grid-template-columns: 1fr; }
     .filters { grid-template-columns: 1fr 1fr; }
-    .filters .search-box { grid-column: 1 / -1; }
-    .tabs { grid-template-columns: repeat(2, 1fr); }
-    .tabs .tab:first-child { grid-column: 1 / -1; }
-    .kpi-row { grid-template-columns: repeat(2, 1fr); }
   }
   .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 15px; display: flex; flex-direction: column; gap: 8px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 15px;
+    padding: 14px; display: flex; flex-direction: column; gap: 7px;
     box-shadow: var(--shadow); cursor: pointer; text-align: left; width: 100%;
     transition: transform .08s ease;
   }
@@ -229,12 +242,14 @@
   .tag.talent { background: var(--ok-weak); color: var(--ok); }
   .tag.public { background: var(--public-weak); color: var(--public); }
   .tag.turnkey { background: var(--accent-weak); color: var(--accent); }
+  .tag.equip { background: #e0f2fe; color: #0369a1; }
+  .tag.food { background: #ffedd5; color: #c2410c; }
   .tag.sample { background: var(--card-2); color: var(--muted); border: 1px dashed var(--line); }
   .tag.closed { background: var(--line); color: var(--muted); }
   .card-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--text); }
   .card-meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; }
   .card-gear { font-size: 12px; color: var(--text); background: var(--card-2); padding: 6px 9px; border-radius: 9px; }
-  .card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-top: 2px; gap: 8px; }
   .pay { font-weight: 800; color: var(--primary); font-size: 13px; }
   .empty {
     grid-column: 1 / -1; text-align: center; padding: 40px 16px;
@@ -242,7 +257,7 @@
   }
   .notice-bar {
     font-size: 12px; color: var(--muted); background: var(--card);
-    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 16px;
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 14px;
   }
 
   .backdrop {
@@ -252,14 +267,14 @@
   }
   .backdrop.open { display: flex; }
   .sheet {
-    width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto;
+    width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
     background: var(--card); color: var(--text);
-    border-radius: 22px 22px 0 0; padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
-    display: flex; flex-direction: column; gap: 12px;
+    border-radius: 22px 22px 0 0; padding: 16px 14px calc(20px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 11px;
   }
   @media (min-width: 720px) {
     .backdrop { align-items: center; padding: 16px; }
-    .sheet { border-radius: 20px; }
+    .sheet { border-radius: 20px; max-width: 600px; }
   }
   .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .sheet-title { margin: 0; font-size: 17px; font-weight: 800; }
@@ -268,14 +283,16 @@
     background: var(--card-2); color: var(--text); font-size: 16px; cursor: pointer;
   }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .field { display: flex; flex-direction: column; gap: 5px; }
+  @media (max-width: 380px) { .two-col { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .label { font-size: 12px; font-weight: 700; color: var(--muted); }
   .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .seg.seg-2x2 { grid-template-columns: repeat(2, 1fr); }
+  .seg.seg-3 { grid-template-columns: repeat(3, 1fr); }
   .seg-btn {
     min-height: 44px; border-radius: 11px; border: 1px solid var(--line);
     background: var(--card-2); color: var(--muted); font-family: inherit;
-    font-size: 13px; font-weight: 700; cursor: pointer;
+    font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0 4px; line-height: 1.25;
   }
   .seg-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .parse-box {
@@ -294,16 +311,20 @@
   }
   .pick-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .pick-chip {
-    min-height: 36px; padding: 0 11px; border-radius: 999px;
+    min-height: 40px; padding: 0 11px; border-radius: 999px;
     border: 1px solid var(--line); background: var(--card-2); color: var(--text);
     font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
   }
   .pick-chip.active { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
+  .pick-chip.quick.on { background: var(--danger-weak); color: var(--danger); border-color: var(--danger); font-weight: 800; }
+  .pick-chip.quick.on.blue { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
+  .pick-chip.quick.on.green { background: var(--ok-weak); color: var(--ok); border-color: var(--ok); }
   .toast {
     position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
     transform: translateX(-50%); background: #0f172a; color: #fff;
     padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
     opacity: 0; pointer-events: none; transition: opacity .18s ease; z-index: 90;
+    max-width: 90vw; text-align: center;
   }
   .toast.show { opacity: 1; }
   .guide-row { background: var(--card-2); border-radius: 12px; padding: 11px; font-size: 13px; }
@@ -364,66 +385,77 @@
     <div class="kpi-row">
       <div class="kpi"><strong id="kpiOpen">0</strong><span>모집중</span></div>
       <div class="kpi"><strong id="kpiUrgent">0</strong><span>급구</span></div>
-      <div class="kpi"><strong id="kpiTurnkey">0</strong><span>턴키(일괄)</span></div>
-      <div class="kpi"><strong id="kpiPublic">0</strong><span>행사 입찰 정보</span></div>
+      <div class="kpi"><strong id="kpiTurnkey">0</strong><span>턴키</span></div>
+      <div class="kpi"><strong id="kpiPublic">0</strong><span>입찰 정보</span></div>
     </div>
     <div class="hero-actions">
       <button type="button" class="btn btn-amber" id="openComposeBtn">+ 글 올리기</button>
-      <button type="button" class="btn btn-ghost" id="openGuideBtn">현장 용어 · 이용 기준</button>
+      <button type="button" class="btn btn-ghost" id="openGuideBtn">현장 용어</button>
     </div>
   </header>
 
   <section class="panel">
     <div class="tabs" id="kindTabs" role="tablist" aria-label="글 종류">
-      <button type="button" class="tab active" data-kind="all" role="tab" aria-selected="true">전체 보기</button>
-      <button type="button" class="tab" data-kind="recruit" role="tab" aria-selected="false">인력·턴키 구인</button>
-      <button type="button" class="tab" data-kind="equip" role="tab" aria-selected="false">장비·부대시설</button>
-      <button type="button" class="tab" data-kind="food" role="tab" aria-selected="false">푸드트럭·입점</button>
-      <button type="button" class="tab" data-kind="public" role="tab" aria-selected="false">행사 입찰 정보</button>
+      <button type="button" class="tab active" data-kind="all" role="tab" aria-selected="true">전체</button>
+      <button type="button" class="tab" data-kind="recruit" role="tab" aria-selected="false">인력·턴키</button>
+      <button type="button" class="tab" data-kind="equip" role="tab" aria-selected="false">장비</button>
+      <button type="button" class="tab" data-kind="food" role="tab" aria-selected="false">푸드</button>
+      <button type="button" class="tab" data-kind="public" role="tab" aria-selected="false">입찰</button>
     </div>
-    <div class="chips-scroll" id="catChips" aria-label="분야 필터"></div>
-    <div class="filters">
-      <input type="search" class="input search-box" id="searchInput" placeholder="지역, 콘솔(M32, 타이탄, MA), 턴키 키워드" aria-label="검색">
-      <select class="select" id="levelSelect" aria-label="역할 필터">
-        <option value="전체">전체 역할</option>
-        <option value="턴키 수주·발주">턴키 수주·발주</option>
-        <option value="총감독">총감독</option>
-        <option value="오퍼">오퍼</option>
-        <option value="크루">크루 (직원)</option>
-        <option value="알바">알바</option>
-        <option value="장비·렌탈 공급">장비·렌탈 공급</option>
-        <option value="입점·셀러">입점·셀러</option>
-        <option value="MC·사회자">MC·사회자</option>
-        <option value="통역·수어">통역·수어</option>
-        <option value="공연팀·버스킹">공연팀·버스킹</option>
-        <option value="악기·백라인">악기·백라인</option>
-      </select>
-      <select class="select" id="regionSelect" aria-label="지역 필터">
-        <option value="전체">전국 전체</option>
-        <option value="서울·수도권">서울·수도권</option>
-        <option value="대전·충청">대전·충청</option>
-        <option value="대구·경북">대구·경북</option>
-        <option value="부산·경남">부산·경남</option>
-        <option value="광주·전라">광주·전라</option>
-        <option value="강원·제주">강원·제주</option>
-        <option value="전국">전국 출장</option>
-      </select>
-      <select class="select" id="sortSelect" aria-label="정렬">
-        <option value="urgent">급구·최신순</option>
-        <option value="latest">최신순</option>
-      </select>
-      <select class="select" id="paySelect" aria-label="결제 조건 필터">
-        <option value="전체">결제 조건 전체</option>
-        <option value="당일·익일 지급">당일·익일 지급</option>
-        <option value="행사 후 1주">행사 후 1주</option>
-        <option value="익월말">익월말</option>
-        <option value="세금계산서">세금계산서</option>
-        <option value="2.2% 원천징수">2.2% 원천징수</option>
-      </select>
+    <div class="search-row">
+      <input type="search" class="input" id="searchInput" placeholder="지역·콘솔·역할 검색" aria-label="검색">
+      <button type="button" class="chip hot search-chip" id="urgentChip" aria-pressed="false">급구</button>
+      <button type="button" class="filter-toggle" id="filterToggleBtn" aria-expanded="false" aria-controls="filterPanel">필터 ▾</button>
     </div>
-    <div class="filter-tools">
-      <button type="button" class="toggle-pill" id="hideClosedBtn" aria-pressed="false">마감 숨기기</button>
-      <button type="button" class="toggle-pill" id="resetFiltersBtn">필터 초기화</button>
+    <div class="filter-panel" id="filterPanel">
+      <div class="filter-label">분야</div>
+      <div class="chips-scroll" id="catChips" aria-label="분야 필터"></div>
+      <div class="filters">
+        <select class="select" id="levelSelect" aria-label="역할 필터">
+          <option value="전체">전체 역할</option>
+          <option value="턴키(일괄)">턴키(일괄)</option>
+          <option value="총감독">총감독</option>
+          <option value="무대감독(SM)·조감독(AD)">무대감독(SM)·조감독(AD)</option>
+          <option value="음향감독·오퍼레이터">음향감독·오퍼레이터</option>
+          <option value="조명감독·오퍼레이터">조명감독·오퍼레이터</option>
+          <option value="LED·영상감독·오퍼레이터">LED·영상감독·오퍼레이터</option>
+          <option value="중계감독·TD/PD">중계감독·TD/PD</option>
+          <option value="설치·철거 크루">설치·철거 크루</option>
+          <option value="운행·장비 기사">운행·장비 기사</option>
+          <option value="진행·MC·공연">진행·MC·공연</option>
+          <option value="악기·백라인">악기·백라인</option>
+          <option value="경호·안전·주차">경호·안전·주차</option>
+          <option value="장비·렌탈 공급">장비·렌탈 공급</option>
+          <option value="입점·셀러">입점·셀러</option>
+          <option value="기타">기타</option>
+        </select>
+        <select class="select" id="regionSelect" aria-label="지역 필터">
+          <option value="전체">전국 전체</option>
+          <option value="서울·수도권">서울·수도권</option>
+          <option value="대전·충청">대전·충청</option>
+          <option value="대구·경북">대구·경북</option>
+          <option value="부산·경남">부산·경남</option>
+          <option value="광주·전라">광주·전라</option>
+          <option value="강원·제주">강원·제주</option>
+          <option value="전국">전국 출장</option>
+        </select>
+        <select class="select" id="sortSelect" aria-label="정렬">
+          <option value="urgent">급구·최신순</option>
+          <option value="latest">최신순</option>
+        </select>
+        <select class="select" id="paySelect" aria-label="결제 조건 필터">
+          <option value="전체">결제 조건 전체</option>
+          <option value="당일·익일 지급">당일·익일 지급</option>
+          <option value="행사 후 1주">행사 후 1주</option>
+          <option value="익월말">익월말</option>
+          <option value="세금계산서">세금계산서</option>
+          <option value="2.2% 원천징수">2.2% 원천징수</option>
+        </select>
+      </div>
+      <div class="filter-tools">
+        <button type="button" class="toggle-pill" id="hideClosedBtn" aria-pressed="false">마감 숨기기</button>
+        <button type="button" class="toggle-pill" id="resetFiltersBtn">필터 초기화</button>
+      </div>
     </div>
   </section>
 
@@ -460,12 +492,12 @@
       <div class="app-title">등록·지원은 피클 앱에서 바로</div>
       <div class="app-desc">이 웹페이지는 누구나 앱 설치 없이 입찰·구인·장비 정보를 바로 볼 수 있는 열람용 페이지예요. 새 글 등록과 지원·문의 접수는 실시간 저장과 개인정보 보호를 위해 피클 앱에서 처리합니다.</div>
       <a class="btn btn-app btn-block" id="composeAppLink" href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg" target="_blank" rel="noopener">피클 앱에서 등록·지원하기 →</a>
-      <button type="button" class="btn btn-secondary btn-block" id="copySiteLinkBtn">공유 링크 복사 (단톡방·카톡용)</button>
+      <button type="button" class="btn btn-secondary btn-block" id="copySiteLinkBtn">큐 온 링크 복사</button>
       <div class="modal-note">※ 이 페이지에는 입력 폼이 없으며, 어떤 내용도 저장되지 않습니다.</div>
     </div>
     <div class="guide-row">
       <strong>어떤 글을 올릴 수 있나요?</strong>
-      <span>• <b>인력·턴키 구인</b>: 오퍼·크루·알바·총감독·턴키 발주<br>
+      <span>• <b>인력·턴키 구인</b>: 턴키(일괄)·총감독·무대감독(SM)·파트별 감독·오퍼레이터·설치·철거 크루·운행·장비 기사<br>
       • <b>장비·부대시설</b>: 발전차·미니트러스·텐트·에어조형물·의자 등 렌탈<br>
       • <b>푸드트럭·입점</b>: 푸드트럭·케이터링·플리마켓·체험부스<br>
       • <b>행사 입찰 정보</b>: 공개된 나라장터 공고 요약 + 공식 원문 링크</span>
@@ -488,14 +520,7 @@
       <a class="btn btn-secondary btn-block" id="dOfficialLink" href="https://www.g2b.go.kr/" target="_blank" rel="noopener">공식 공고 원문 열기 ↗</a>
     </div>
 
-    <div class="field">
-      <div class="label">공유용 요약 (단톡방·카톡 공유용)</div>
-      <div class="detail-box" id="dShareBox" style="font-size:12px;white-space:pre-wrap;user-select:all;"></div>
-      <div class="d-share-actions">
-        <button type="button" class="btn btn-secondary" id="copyShareBtn">요약·링크 복사</button>
-        <button type="button" class="btn btn-secondary" id="copyLinkBtn">이 글 링크만 복사</button>
-      </div>
-    </div>
+    <button type="button" class="btn btn-secondary btn-block" id="copyDetailLinkBtn">🔗 이 글 링크 복사</button>
 
     <div class="notice-bar" id="dClosedNote" style="display:none;margin-top:0;">섭외가 마감된 글이에요. 새 지원·문의는 받지 않습니다.</div>
 
@@ -520,19 +545,25 @@
       <button type="button" class="icon-btn" id="closeGuideBtn" aria-label="닫기">✕</button>
     </div>
     <div class="guide-row">
-      <strong>역할 7단계 구분</strong>
-      <span>• <b>턴키(일괄)</b>: 기획~무대·레이어·트러스·음향·조명·LED·중계·특효 원스톱 일괄 수주·발주<br>
-      • <b>총감독</b>: 전체 큐시트·연출·전 파트 현장 총괄 지휘<br>
-      • <b>오퍼</b>: 음향·조명·LED·중계 등 콘솔·장비 직접 운영<br>
-      • <b>크루</b>: 기술팀 소속 설치·철수·세팅 직원<br>
-      • <b>알바</b>: 당일 상하차·운반·현장 보조 인력<br>
-      • <b>장비·렌탈 공급</b>: 발전차·거치형 발전기·텐트·의자·미니트러스·에어조형물 등 렌탈 공급<br>
+      <strong>역할 체계 (현장 표준)</strong>
+      <span>• <b>턴키(일괄)</b>: 코어 시스템 6파트(무대·음향·조명·LED·중계·영상) 통합 팀<br>
+      • <b>총감독</b>: 개·폐막식·대형 행사 연출·전체 지휘<br>
+      • <b>무대감독(SM)·조감독(AD)</b>: 큐시트·무대 전환·출연진·현장 진행 총괄<br>
+      • <b>음향감독·오퍼레이터</b>: FOH / 모니터 / IEM / 콘솔(Yamaha CL·QL, Behringer WING, Midas M32 등)<br>
+      • <b>조명감독·오퍼레이터</b>: DMX 패치·씬/큐·콘솔(Avolites Titan, grandMA2·MA3 등)<br>
+      • <b>LED·영상감독·오퍼레이터</b>: LED 월·NovaStar·vMix/Resolume 송출<br>
+      • <b>중계감독·TD/PD</b>: 스위처(ATEM/vMix)·카메라·SDI/광케이블·인터컴<br>
+      • <b>설치·철거 크루</b>: 셋업·철거·보조·케이블 정리(팔자 감기)<br>
+      • <b>운행·장비 기사</b>: 창고 상차·운행·하차·복귀<br>
+      • <b>진행·MC·공연</b> / <b>악기·백라인</b> / <b>경호·안전·주차</b> / <b>기타</b><br>
+      • <b>장비·렌탈 공급</b>: 발전차·거치형 발전기·텐트·의자·에어조형물 등 부대시설 렌탈<br>
       • <b>입점·셀러</b>: 푸드트럭·케이터링·플리마켓·체험부스 입점 파트너</span>
     </div>
     <div class="guide-row">
-      <strong>진행·공연 · 악기·백라인 분야</strong>
-      <span>• <b>진행·MC·공연</b>: MC·사회자, 통역·수어통역, 공연팀·버스킹·축가 섭외<br>
-      • <b>악기·백라인 세팅/철수</b>: 드럼·앰프·건반(신디) 세팅·철수, 악기 운반, 스테이지핸드</span>
+      <strong>투입 범위 · 레이어(고소) 작업 · 5단 공고문</strong>
+      <span>• <b>투입 범위</b>: 몸만 출근(오퍼·진행만) / 설치만 / 철거만 / 창고 상차·운행·복귀 포함<br>
+      • <b>레이어(고소) 작업</b>: 없음 / 있음(사전 고지) / 해당 없음 — 안전벨트·안전화 등 준비물 확인<br>
+      • <b>5단 공고문</b>: ① 행사 소개 ② 역할/조건 ③ 우대 ④ 대우/정산 ⑤ 진행 방식(미팅 후 계약서 작성)</span>
     </div>
     <div class="guide-row">
       <strong>급구 · 💳 결제 조건 · 🌧️ 우천·취소 기준</strong>
@@ -570,12 +601,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=fb91f75a"></script>
+<script src="data/listings.js?v=42912f03"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
-  const CATS = ["전체", "턴키(일괄)", "총감독", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "특수효과", "경호·안전·주차", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수"];
+  const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "특수효과", "경호·안전·주차", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
+  const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독·오퍼레이터", "조명감독·오퍼레이터", "LED·영상감독·오퍼레이터", "중계감독·TD/PD", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "장비·렌탈 공급", "입점·셀러", "기타"];
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, txt) => {
@@ -584,6 +616,45 @@
     if (txt !== undefined) n.textContent = txt;
     return n;
   };
+
+  function normalizeRole(role, category, kind) {
+    const r = (role || "").trim();
+    const c = (category || "").trim();
+    if (ROLE_OPTIONS.indexOf(r) >= 0) return r;
+    if (["턴키 수주·발주", "턴키", "턴키 수주 발주", "턴키(일괄) 수주"].indexOf(r) >= 0) return "턴키(일괄)";
+    if (["무대감독", "무대감독(SM)", "SM", "조감독", "조감독(AD)", "무대감독·조감독", "무대감독(SM) · 조감독(AD)"].indexOf(r) >= 0) return "무대감독(SM)·조감독(AD)";
+    if (["음향감독", "음향 오퍼", "음향 오퍼레이터", "음향감독·오퍼", "음향 엔지니어"].indexOf(r) >= 0) return "음향감독·오퍼레이터";
+    if (["조명감독", "조명 오퍼", "조명 오퍼레이터"].indexOf(r) >= 0) return "조명감독·오퍼레이터";
+    if (["LED·영상감독", "LED 오퍼", "LED·영상 오퍼레이터", "LED 오퍼레이터", "영상감독·오퍼레이터", "영상 오퍼"].indexOf(r) >= 0) return "LED·영상감독·오퍼레이터";
+    if (["중계감독", "중계 오퍼", "TD", "PD", "TD/PD", "스위처"].indexOf(r) >= 0) return "중계감독·TD/PD";
+    if (["크루", "설치 크루", "철거 크루", "알바", "스태프", "설치·철거", "설치·철거 크루"].indexOf(r) >= 0) {
+      if (c === "경호·안전·주차") return "경호·안전·주차";
+      if (c === "악기·백라인 세팅/철수") return "악기·백라인";
+      return "설치·철거 크루";
+    }
+    if (["운행기사", "장비기사", "운행·장비기사", "차량기사", "운행·장비 기사"].indexOf(r) >= 0) return "운행·장비 기사";
+    if (["MC·사회자", "통역·수어", "공연팀·버스킹", "진행·MC", "MC", "사회자", "진행·MC·공연"].indexOf(r) >= 0) return "진행·MC·공연";
+    if (["악기·백라인", "백라인", "스테이지핸드"].indexOf(r) >= 0) return "악기·백라인";
+    if (["경호·안전", "경호·안전·주차", "경호", "주차"].indexOf(r) >= 0) return "경호·안전·주차";
+    if (["장비·렌탈 공급", "장비·렌탈", "렌탈 공급"].indexOf(r) >= 0) return "장비·렌탈 공급";
+    if (["입점·셀러", "입점", "셀러"].indexOf(r) >= 0) return "입점·셀러";
+    if (r === "오퍼") {
+      if (c === "음향") return "음향감독·오퍼레이터";
+      if (c === "조명") return "조명감독·오퍼레이터";
+      if (c === "LED(영상)") return "LED·영상감독·오퍼레이터";
+      if (c === "중계") return "중계감독·TD/PD";
+      if (c === "무대·트러스") return "설치·철거 크루";
+      return "기타";
+    }
+    if (r === "총감독") return "총감독";
+    if (!r) {
+      if (kind === "equip") return "장비·렌탈 공급";
+      if (kind === "food") return "입점·셀러";
+      return "기타";
+    }
+    return "기타";
+  }
+  const roleOf = (p) => p.role_norm || normalizeRole(p.role_level, p.category, p.kind);
 
   let board = { listings: [], meta: {} };
   let state = {
@@ -636,22 +707,17 @@
 
   async function copyWithToast(text, okMsg) {
     const ok = await copyText(text);
-    if (ok) toast(okMsg || "복사했어요. 단톡방·카톡에 붙여넣어 공유하세요");
-    else toast("자동 복사가 안 됐어요. 내용을 길게 눌러 직접 복사해 주세요");
+    if (ok) toast(okMsg || "복사했어요");
+    else toast("자동 복사가 안 됐어요. 주소창의 주소를 직접 복사해 주세요");
   }
 
   function renderChips() {
     const box = $("catChips");
     box.textContent = "";
-    const hot = el("button", "chip hot" + (state.urgentOnly ? " active" : ""), "급구");
-    hot.type = "button";
-    hot.setAttribute("aria-pressed", state.urgentOnly ? "true" : "false");
-    hot.addEventListener("click", () => { state.urgentOnly = !state.urgentOnly; renderChips(); renderList(); });
-    box.appendChild(hot);
     CATS.forEach((c) => {
       const b = el("button", "chip" + (state.cat === c ? " active" : ""), c);
       b.type = "button";
-      b.addEventListener("click", () => { state.cat = c; renderChips(); renderList(); });
+      b.addEventListener("click", () => { state.cat = c; renderChips(); renderList(); updateFilterUi(); });
       box.appendChild(b);
     });
   }
@@ -712,13 +778,13 @@
     const list = (board.listings || []).filter((p) => {
       if (state.kind !== "all" && p.kind !== state.kind) return false;
       if (state.cat !== "전체" && p.category !== state.cat) return false;
-      if (state.level !== "전체" && p.role_level !== state.level) return false;
+      if (state.level !== "전체" && roleOf(p) !== state.level) return false;
       if (state.region !== "전체" && p.region !== state.region) return false;
       if (state.hideClosed && p.status !== "open") return false;
       if (state.urgentOnly && !p.is_urgent) return false;
       if (state.payFilter !== "전체" && !matchesPay(p, state.payFilter)) return false;
       if (q) {
-        const hay = [p.title, p.category, p.role_level, p.region, p.gear_text, p.perks_text, p.org_name, p.summary, p.pay_text, p.pay_timing, p.weather_policy].join(" ").toLowerCase();
+        const hay = [p.title, p.category, roleOf(p), p.role_level, p.region, p.gear_text, p.perks_text, p.org_name, p.summary, p.pay_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -728,6 +794,17 @@
     }
     const pin = (p) => (p.is_urgent && p.status === "open") ? 1 : 0;
     return list.slice().sort((a, b) => (pin(b) - pin(a)) || (b.id - a.id));
+  }
+
+  function updateFilterUi() {
+    const count = (state.cat !== "전체" ? 1 : 0) + (state.level !== "전체" ? 1 : 0) + (state.region !== "전체" ? 1 : 0) +
+      (state.payFilter !== "전체" ? 1 : 0) + (state.hideClosed ? 1 : 0);
+    const btn = $("filterToggleBtn");
+    btn.textContent = (count > 0 ? "필터 " + count : "필터") + " ▾";
+    btn.classList.toggle("active", count > 0);
+    btn.setAttribute("aria-expanded", $("filterPanel").classList.contains("open") ? "true" : "false");
+    $("urgentChip").classList.toggle("active", state.urgentOnly);
+    $("urgentChip").setAttribute("aria-pressed", state.urgentOnly ? "true" : "false");
   }
 
   function cardBadges(p, badges) {
@@ -759,6 +836,7 @@
       card.type = "button";
       card.dataset.id = String(p.id);
       card.dataset.source = p.source || "sample";
+      card.dataset.deepKey = p.deep_key || "";
 
       const badges = el("div", "badges");
       cardBadges(p, badges);
@@ -766,7 +844,8 @@
         badges.appendChild(el("span", p.is_official_domain ? "tag talent" : "tag turnkey", p.is_official_domain ? "공식 도메인 확인" : "외부 링크 확인"));
       }
       badges.appendChild(el("span", "tag" + (p.category === "턴키(일괄)" ? " turnkey" : ""), p.category));
-      if (p.role_level) badges.appendChild(el("span", "tag", p.role_level));
+      const rn = roleOf(p);
+      if (rn) badges.appendChild(el("span", "tag", rn));
       paymentBadges(p).forEach((b) => badges.appendChild(el("span", "tag pay", b)));
 
       card.appendChild(badges);
@@ -790,46 +869,34 @@
     });
   }
 
-  function detailUrl(id) {
-    return SITE_URL + "?id=" + id;
+  function detailUrl(p) {
+    if (p && p.deep_key) return SITE_URL + "?k=" + encodeURIComponent(p.deep_key);
+    return SITE_URL + "?id=" + (p ? p.id : "");
   }
 
-  function formatShare(p) {
-    const kindTxt = p.kind === "equip" ? "장비·부대시설" : (p.kind === "food" ? "푸드트럭·입점" : (p.kind === "public" ? "행사 입찰 정보" : "구인"));
-    return [
-      "[" + kindTxt + " / " + p.category + " / " + p.region + "]",
-      p.title,
-      p.schedule_text ? "일정: " + p.schedule_text : "",
-      p.pay_text ? "페이·예산: " + p.pay_text : "",
-      p.is_urgent ? "급구" : "",
-      payLineOf(p).length ? "결제·세무: " + payLineOf(p).join(" · ") : "",
-      p.weather_policy ? "🌧️ 우천·취소: " + p.weather_policy : "",
-      p.gear_text ? "장비·범위: " + p.gear_text : "",
-      p.org_name ? "기관·업체: " + p.org_name : "",
-      p.official_url ? "공식 공고: " + p.official_url : "",
-      "🔗 " + detailUrl(p.id)
-    ].filter(Boolean).join("\n");
-  }
-
-  function setUrlId(id) {
+  function setUrlParam(key, val, idVal) {
     try {
       const u = new URL(window.location.href);
-      if (id === null) u.searchParams.delete("id");
-      else u.searchParams.set("id", String(id));
+      u.searchParams.delete("k");
+      u.searchParams.delete("id");
+      if (val !== null && val !== undefined) u.searchParams.set(key, val);
+      else if (idVal !== null && idVal !== undefined) u.searchParams.set("id", String(idVal));
       history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
     } catch (_) {}
   }
 
   function openDetail(id) {
     state.activeId = id;
+    const p = (board.listings || []).find((x) => x.id === id);
     renderDetail();
     $("detailBackdrop").classList.add("open");
-    setUrlId(id);
+    if (p && p.deep_key) setUrlParam("k", p.deep_key, null);
+    else if (p) setUrlParam("id", null, p.id);
   }
 
   function closeDetail() {
     $("detailBackdrop").classList.remove("open");
-    setUrlId(null);
+    setUrlParam(null, null, null);
   }
 
   function renderDetail() {
@@ -841,23 +908,30 @@
     badges.textContent = "";
     cardBadges(p, badges);
     badges.appendChild(el("span", "tag" + (p.category === "턴키(일괄)" ? " turnkey" : ""), p.category));
-    badges.appendChild(el("span", "tag", p.role_level));
+    const rn = roleOf(p);
+    if (rn) badges.appendChild(el("span", "tag", rn));
     paymentBadges(p).forEach((b) => badges.appendChild(el("span", "tag pay", b)));
     if (p.weather_policy) badges.appendChild(el("span", "tag rain", "🌧️ 우천·취소: " + p.weather_policy));
 
     const meta = $("dMeta");
     meta.textContent = "";
-    [
+    const metaRows = [
       ["지역", p.region],
+      ["역할", rn || "-"],
       ["일정", p.schedule_text || "협의"],
       ["페이·예산", p.pay_text || "협의"],
       ["결제·세무 조건", payLineOf(p).join(" · ") || "-"],
       ["🌧️ 우천·취소 기준", p.weather_policy || "-"],
-      ["장비·범위", p.gear_text || "-"],
+      ["장비·범위", p.gear_text || "-"]
+    ];
+    if (p.scope_text) metaRows.push(["투입 범위", p.scope_text]);
+    if (p.layer_work) metaRows.push(["레이어(고소) 작업", p.layer_work]);
+    metaRows.push(
       ["조건", p.perks_text || "-"],
       ["업체·기관", p.org_name || "-"],
       ["연락 안내", p.contact_hint || (p.kind === "public" ? "공식 공고 원문 확인" : "피클 앱에서 지원·문의")]
-    ].forEach(([k, v]) => {
+    );
+    metaRows.forEach(([k, v]) => {
       const row = el("div", "");
       const s = el("strong", "", k + "  ");
       row.appendChild(s);
@@ -881,8 +955,6 @@
       $("dOfficialWrap").style.display = "none";
     }
 
-    $("dShareBox").textContent = formatShare(p);
-
     const isClosed = p.status !== "open";
     $("dClosedNote").style.display = isClosed ? "block" : "none";
 
@@ -903,6 +975,7 @@
     renderKpis();
     renderChips();
     renderList();
+    updateFilterUi();
     if ($("detailBackdrop").classList.contains("open")) renderDetail();
   }
 
@@ -919,15 +992,21 @@
     });
   });
   $("searchInput").addEventListener("input", (e) => { state.q = e.target.value; renderList(); });
-  $("levelSelect").addEventListener("change", (e) => { state.level = e.target.value; renderList(); });
-  $("regionSelect").addEventListener("change", (e) => { state.region = e.target.value; renderList(); });
+  $("urgentChip").addEventListener("click", () => { state.urgentOnly = !state.urgentOnly; renderList(); updateFilterUi(); });
+  $("filterToggleBtn").addEventListener("click", () => {
+    const pn = $("filterPanel");
+    pn.classList.toggle("open");
+    $("filterToggleBtn").setAttribute("aria-expanded", pn.classList.contains("open") ? "true" : "false");
+  });
+  $("levelSelect").addEventListener("change", (e) => { state.level = e.target.value; renderList(); updateFilterUi(); });
+  $("regionSelect").addEventListener("change", (e) => { state.region = e.target.value; renderList(); updateFilterUi(); });
   $("sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; renderList(); });
-  $("paySelect").addEventListener("change", (e) => { state.payFilter = e.target.value; renderList(); });
+  $("paySelect").addEventListener("change", (e) => { state.payFilter = e.target.value; renderList(); updateFilterUi(); });
   $("hideClosedBtn").addEventListener("click", () => {
     state.hideClosed = !state.hideClosed;
     $("hideClosedBtn").classList.toggle("active", state.hideClosed);
     $("hideClosedBtn").setAttribute("aria-pressed", state.hideClosed ? "true" : "false");
-    renderList();
+    renderList(); updateFilterUi();
   });
   $("resetFiltersBtn").addEventListener("click", () => {
     state.kind = "all"; state.cat = "전체"; state.level = "전체"; state.region = "전체";
@@ -956,7 +1035,7 @@
     $(id).addEventListener("click", (e) => {
       if (e.target !== $(id)) return;
       $(id).classList.remove("open");
-      if (id === "detailBackdrop") setUrlId(null);
+      if (id === "detailBackdrop") setUrlParam(null, null, null);
     });
   });
   document.addEventListener("keydown", (e) => {
@@ -967,12 +1046,12 @@
   });
 
   $("copySiteLinkBtn").addEventListener("click", () => {
-    copyWithToast("큐 온 — 전국 행사 입찰·인력·장비 올인원\n" + SITE_URL);
+    copyWithToast(SITE_URL);
   });
-  $("copyShareBtn").addEventListener("click", () => copyWithToast($("dShareBox").textContent));
-  $("copyLinkBtn").addEventListener("click", () => {
-    if (state.activeId == null) return;
-    copyWithToast("[" + "큐 온" + "] " + (board.listings.find((x) => x.id === state.activeId) || {}).title + "\n" + detailUrl(state.activeId));
+  $("copyDetailLinkBtn").addEventListener("click", () => {
+    const p = (board.listings || []).find((x) => x.id === state.activeId);
+    if (!p) return;
+    copyWithToast(detailUrl(p), "이 글 링크를 복사했어요");
   });
 
   // ── 초기 데이터 ─────────────────────────────────────────
@@ -1001,8 +1080,13 @@
       grid.appendChild(el("div", "empty", "데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요."));
       return;
     }
-    const idParam = new URLSearchParams(window.location.search).get("id");
-    if (idParam && /^\d+$/.test(idParam)) {
+    const params = new URLSearchParams(window.location.search);
+    const kParam = params.get("k");
+    const idParam = params.get("id");
+    if (kParam) {
+      const hit = board.listings.find((p) => p.deep_key === kParam);
+      if (hit) openDetail(hit.id);
+    } else if (idParam && /^\d+$/.test(idParam)) {
       const id = Number(idParam);
       if (board.listings.some((p) => p.id === id)) openDetail(id);
     }
