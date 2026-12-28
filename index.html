@@ -171,6 +171,7 @@
   .chip.hot { color: var(--danger); border-color: var(--danger); font-weight: 800; }
   .chip.hot.active { background: var(--danger-weak); color: var(--danger); border-color: var(--danger); }
   .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .region-pair { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .filter-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
   .hint-txt { font-size: 11px; color: var(--muted); }
   .label-sub { font-weight: 600; color: var(--muted); font-size: 11px; }
@@ -416,10 +417,11 @@
           <option value="턴키(일괄)">턴키(일괄)</option>
           <option value="총감독">총감독</option>
           <option value="무대감독(SM)·조감독(AD)">무대감독(SM)·조감독(AD)</option>
-          <option value="음향감독·오퍼레이터">음향감독·오퍼레이터</option>
-          <option value="조명감독·오퍼레이터">조명감독·오퍼레이터</option>
-          <option value="LED·영상감독·오퍼레이터">LED·영상감독·오퍼레이터</option>
-          <option value="중계감독·TD/PD">중계감독·TD/PD</option>
+          <option value="음향감독">음향감독</option>
+          <option value="조명감독">조명감독</option>
+          <option value="LED·영상감독">LED·영상감독</option>
+          <option value="중계감독(PD·TD)">중계감독(PD·TD)</option>
+          <option value="드론·항공촬영">드론·항공촬영</option>
           <option value="설치·철거 크루">설치·철거 크루</option>
           <option value="운행·장비 기사">운행·장비 기사</option>
           <option value="진행·MC·공연">진행·MC·공연</option>
@@ -429,16 +431,14 @@
           <option value="입점·셀러">입점·셀러</option>
           <option value="기타">기타</option>
         </select>
-        <select class="select" id="regionSelect" aria-label="지역 필터">
-          <option value="전체">전국 전체</option>
-          <option value="서울·수도권">서울·수도권</option>
-          <option value="대전·충청">대전·충청</option>
-          <option value="대구·경북">대구·경북</option>
-          <option value="부산·경남">부산·경남</option>
-          <option value="광주·전라">광주·전라</option>
-          <option value="강원·제주">강원·제주</option>
-          <option value="전국">전국 출장</option>
-        </select>
+        <div class="region-pair">
+          <select class="select" id="sidoSelect" aria-label="시·도 필터">
+            <option value="전체">시·도 전체</option>
+          </select>
+          <select class="select" id="sggSelect" aria-label="시·군·구 필터">
+            <option value="전체">시·군·구 전체</option>
+          </select>
+        </div>
         <select class="select" id="sortSelect" aria-label="정렬">
           <option value="urgent">급구·최신순</option>
           <option value="latest">최신순</option>
@@ -498,7 +498,7 @@
     <div class="guide-row">
       <strong>어떤 글을 올릴 수 있나요?</strong>
       <span>• <b>인력·턴키 구인</b>: 턴키(일괄)·총감독·무대감독(SM)·파트별 감독·오퍼레이터·설치·철거 크루·운행·장비 기사<br>
-      • <b>장비·부대시설</b>: 발전차·미니트러스·텐트·에어조형물·의자 등 렌탈<br>
+      • <b>장비·부대시설</b>: 발전차·천막·집기·전시 부스·안전펜스·화장실·냉난방기·에어조형물·의자 등 렌탈<br>
       • <b>푸드트럭·입점</b>: 푸드트럭·케이터링·플리마켓·체험부스<br>
       • <b>행사 입찰 정보</b>: 공개된 나라장터 공고 요약 + 공식 원문 링크</span>
     </div>
@@ -549,14 +549,15 @@
       <span>• <b>턴키(일괄)</b>: 코어 시스템 6파트(무대·음향·조명·LED·중계·영상) 통합 팀<br>
       • <b>총감독</b>: 개·폐막식·대형 행사 연출·전체 지휘<br>
       • <b>무대감독(SM)·조감독(AD)</b>: 큐시트·무대 전환·출연진·현장 진행 총괄<br>
-      • <b>음향감독·오퍼레이터</b>: FOH / 모니터 / IEM / 콘솔(Yamaha CL·QL, Behringer WING, Midas M32 등)<br>
-      • <b>조명감독·오퍼레이터</b>: DMX 패치·씬/큐·콘솔(Avolites Titan, grandMA2·MA3 등)<br>
-      • <b>LED·영상감독·오퍼레이터</b>: LED 월·NovaStar·vMix/Resolume 송출<br>
-      • <b>중계감독·TD/PD</b>: 스위처(ATEM/vMix)·카메라·SDI/광케이블·인터컴<br>
+      • <b>음향감독</b>: FOH / 모니터 / IEM / 콘솔(Yamaha CL·QL, Behringer WING, Midas M32 등)<br>
+      • <b>조명감독</b>: DMX 패치·씬/큐·콘솔(Avolites Titan, grandMA2·MA3 등)<br>
+      • <b>LED·영상감독</b>: LED 월·NovaStar·vMix/Resolume 송출<br>
+      • <b>중계감독(PD·TD)</b>: 스위처(ATEM/vMix)·카메라·SDI·광케이블·인터컴<br>
+      • <b>드론·항공촬영</b>: 드론 항공촬영·비행·야간비행 특별승인·초경량비행장치사용사업<br>
       • <b>설치·철거 크루</b>: 셋업·철거·보조·케이블 정리(팔자 감기)<br>
       • <b>운행·장비 기사</b>: 창고 상차·운행·하차·복귀<br>
       • <b>진행·MC·공연</b> / <b>악기·백라인</b> / <b>경호·안전·주차</b> / <b>기타</b><br>
-      • <b>장비·렌탈 공급</b>: 발전차·거치형 발전기·텐트·의자·에어조형물 등 부대시설 렌탈<br>
+      • <b>장비·렌탈 공급</b>: 발전차·천막·집기·전시 부스·안전펜스·화장실·냉난방기·에어조형물 등 부대시설 렌탈<br>
       • <b>입점·셀러</b>: 푸드트럭·케이터링·플리마켓·체험부스 입점 파트너</span>
     </div>
     <div class="guide-row">
@@ -601,13 +602,78 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=42912f03"></script>
+<script src="data/listings.js?v=71e15fe8"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
-  const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "특수효과", "경호·안전·주차", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
-  const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독·오퍼레이터", "조명감독·오퍼레이터", "LED·영상감독·오퍼레이터", "중계감독·TD/PD", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "장비·렌탈 공급", "입점·셀러", "기타"];
+  const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
+  const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "장비·렌탈 공급", "입점·셀러", "기타"];
+  const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
+  const SGG = {
+    "서울": ["종로구", "중구", "용산구", "성동구", "광진구", "동대문구", "중랑구", "성북구", "강북구", "도봉구", "노원구", "은평구", "서대문구", "마포구", "양천구", "강서구", "구로구", "금천구", "영등포구", "동작구", "관악구", "서초구", "강남구", "송파구", "강동구"],
+    "경기": ["수원시", "성남시", "의정부시", "안양시", "부천시", "광명시", "평택시", "동두천시", "안산시", "고양시", "과천시", "구리시", "남양주시", "오산시", "시흥시", "군포시", "의왕시", "하남시", "용인시", "파주시", "이천시", "안성시", "김포시", "화성시", "광주시", "양주시", "포천시", "여주시", "연천군", "가평군", "양평군"],
+    "인천": ["중구", "동구", "미추홀구", "연수구", "남동구", "부평구", "계양구", "서구", "강화군", "옹진군"],
+    "부산": ["중구", "서구", "동구", "영도구", "부산진구", "동래구", "남구", "북구", "해운대구", "사하구", "금정구", "강서구", "연제구", "수영구", "사상구", "기장군"],
+    "대구": ["중구", "동구", "서구", "남구", "북구", "수성구", "달서구", "달성군", "군위군"],
+    "광주": ["동구", "서구", "남구", "북구", "광산구"],
+    "대전": ["동구", "중구", "서구", "유성구", "대덕구"],
+    "울산": ["중구", "남구", "동구", "북구", "울주군"],
+    "세종": ["세종시"],
+    "강원": ["춘천시", "원주시", "강릉시", "동해시", "태백시", "속초시", "삼척시", "홍천군", "횡성군", "영월군", "평창군", "정선군", "철원군", "화천군", "양구군", "인제군", "고성군", "양양군"],
+    "충북": ["청주시", "충주시", "제천시", "보은군", "옥천군", "영동군", "증평군", "진천군", "괴산군", "음성군", "단양군"],
+    "충남": ["천안시", "공주시", "보령시", "아산시", "서산시", "논산시", "계룡시", "당진시", "금산군", "부여군", "서천군", "청양군", "홍성군", "예산군", "태안군"],
+    "전북": ["전주시", "군산시", "익산시", "정읍시", "남원시", "김제시", "완주군", "진안군", "무주군", "장수군", "임실군", "순창군", "고창군", "부안군"],
+    "전남": ["목포시", "여수시", "순천시", "나주시", "광양시", "담양군", "곡성군", "구례군", "고흥군", "보성군", "화순군", "장흥군", "강진군", "해남군", "영암군", "무안군", "함평군", "영광군", "장성군", "완도군", "진도군", "신안군"],
+    "경북": ["포항시", "경주시", "김천시", "안동시", "구미시", "영주시", "영천시", "상주시", "문경시", "경산시", "의성군", "청송군", "영양군", "영덕군", "청도군", "고령군", "성주군", "칠곡군", "예천군", "봉화군", "울진군", "울릉군"],
+    "경남": ["창원시", "진주시", "통영시", "사천시", "김해시", "밀양시", "거제시", "양산시", "의령군", "함안군", "창녕군", "고성군", "남해군", "하동군", "산청군", "함양군", "거창군", "합천군"],
+    "제주": ["제주시", "서귀포시"]
+  };
+  const LEGACY_SIDO = {
+    "서울·수도권": ["서울", "경기", "인천"],
+    "대전·충청": ["대전", "세종", "충북", "충남"],
+    "대구·경북": ["대구", "경북"],
+    "부산·경남": ["부산", "울산", "경남"],
+    "광주·전라": ["광주", "전북", "전남"],
+    "강원·제주": ["강원", "제주"],
+    "전국": []
+  };
+  function parseRegion(r) {
+    const v = (r || "").trim();
+    if (!v) return { sido: "", sgg: "", legacy: "" };
+    if (Object.prototype.hasOwnProperty.call(LEGACY_SIDO, v)) return { sido: v, sgg: "", legacy: v };
+    const sp = v.indexOf(" ");
+    const sd = sp > 0 ? v.slice(0, sp) : v;
+    const sg = sp > 0 ? v.slice(sp + 1).trim() : "";
+    if (SIDO_LIST.indexOf(sd) >= 0) return { sido: sd, sgg: sg, legacy: "" };
+    if (LEGACY_SIDO[sd]) return { sido: sd, sgg: sg, legacy: sd };
+    return { sido: sd, sgg: sg, legacy: "" };
+  }
+  function regionMatchesSido(r, sido) {
+    const info = parseRegion(r);
+    if (info.legacy) return info.legacy === sido || (LEGACY_SIDO[info.legacy] || []).indexOf(sido) >= 0;
+    return info.sido === sido;
+  }
+  function regionMatchesSgg(r, sgg) {
+    if (!sgg || sgg === "전체" || sgg === "전체/미정") return true;
+    return parseRegion(r).sgg === sgg;
+  }
+  function fillSidoSelect(sel) {
+    if (!sel) return;
+    sel.textContent = "";
+    const all = el("option", "", "시·도 전체"); all.value = "전체"; sel.appendChild(all);
+    const nat = el("option", "", "전국(지역무관)"); nat.value = "전국"; sel.appendChild(nat);
+    SIDO_LIST.forEach((sd) => { const o = el("option", "", sd); o.value = sd; sel.appendChild(o); });
+  }
+  function populateSgg(sel, sido, cur) {
+    if (!sel) return;
+    sel.textContent = "";
+    const o0 = el("option", "", "시·군·구 전체"); o0.value = "전체"; sel.appendChild(o0);
+    if (sido && SIDO_LIST.indexOf(sido) >= 0 && SGG[sido]) {
+      SGG[sido].forEach((sg) => { const o = el("option", "", sg); o.value = sg; sel.appendChild(o); });
+    }
+    sel.value = cur && Array.from(sel.options).some((o) => o.value === cur) ? cur : "전체";
+  }
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, txt) => {
@@ -620,13 +686,15 @@
   function normalizeRole(role, category, kind) {
     const r = (role || "").trim();
     const c = (category || "").trim();
+    if (r === "기타" && c === "드론·항공촬영") return "드론·항공촬영";
     if (ROLE_OPTIONS.indexOf(r) >= 0) return r;
     if (["턴키 수주·발주", "턴키", "턴키 수주 발주", "턴키(일괄) 수주"].indexOf(r) >= 0) return "턴키(일괄)";
     if (["무대감독", "무대감독(SM)", "SM", "조감독", "조감독(AD)", "무대감독·조감독", "무대감독(SM) · 조감독(AD)"].indexOf(r) >= 0) return "무대감독(SM)·조감독(AD)";
-    if (["음향감독", "음향 오퍼", "음향 오퍼레이터", "음향감독·오퍼", "음향 엔지니어"].indexOf(r) >= 0) return "음향감독·오퍼레이터";
-    if (["조명감독", "조명 오퍼", "조명 오퍼레이터"].indexOf(r) >= 0) return "조명감독·오퍼레이터";
-    if (["LED·영상감독", "LED 오퍼", "LED·영상 오퍼레이터", "LED 오퍼레이터", "영상감독·오퍼레이터", "영상 오퍼"].indexOf(r) >= 0) return "LED·영상감독·오퍼레이터";
-    if (["중계감독", "중계 오퍼", "TD", "PD", "TD/PD", "스위처"].indexOf(r) >= 0) return "중계감독·TD/PD";
+    if (["음향감독", "음향감독·오퍼레이터", "음향 오퍼", "음향 오퍼레이터", "음향감독·오퍼", "음향 엔지니어", "음향 오퍼레이터(엔지니어)"].indexOf(r) >= 0) return "음향감독";
+    if (["조명감독", "조명감독·오퍼레이터", "조명 오퍼", "조명 오퍼레이터"].indexOf(r) >= 0) return "조명감독";
+    if (["LED·영상감독", "LED·영상감독·오퍼레이터", "LED 오퍼", "LED·영상 오퍼레이터", "LED 오퍼레이터", "영상감독·오퍼레이터", "영상 오퍼"].indexOf(r) >= 0) return "LED·영상감독";
+    if (["중계감독", "중계감독(PD·TD)", "중계감독·TD/PD", "중계감독·PD/TD", "중계감독·TD", "중계 오퍼", "TD", "PD", "TD/PD", "스위처"].indexOf(r) >= 0) return "중계감독(PD·TD)";
+    if (["드론·항공촬영", "드론", "항공촬영", "드론 촬영", "드론촬영", "드론·영상"].indexOf(r) >= 0 || (r === "기타" && c === "드론·항공촬영")) return "드론·항공촬영";
     if (["크루", "설치 크루", "철거 크루", "알바", "스태프", "설치·철거", "설치·철거 크루"].indexOf(r) >= 0) {
       if (c === "경호·안전·주차") return "경호·안전·주차";
       if (c === "악기·백라인 세팅/철수") return "악기·백라인";
@@ -639,10 +707,10 @@
     if (["장비·렌탈 공급", "장비·렌탈", "렌탈 공급"].indexOf(r) >= 0) return "장비·렌탈 공급";
     if (["입점·셀러", "입점", "셀러"].indexOf(r) >= 0) return "입점·셀러";
     if (r === "오퍼") {
-      if (c === "음향") return "음향감독·오퍼레이터";
-      if (c === "조명") return "조명감독·오퍼레이터";
-      if (c === "LED(영상)") return "LED·영상감독·오퍼레이터";
-      if (c === "중계") return "중계감독·TD/PD";
+      if (c === "음향") return "음향감독";
+      if (c === "조명") return "조명감독";
+      if (c === "LED(영상)") return "LED·영상감독";
+      if (c === "중계") return "중계감독(PD·TD)";
       if (c === "무대·트러스") return "설치·철거 크루";
       return "기타";
     }
@@ -661,7 +729,8 @@
     kind: "all",
     cat: "전체",
     level: "전체",
-    region: "전체",
+    sido: "전체",
+    sgg: "전체",
     sort: "urgent",
     q: "",
     hideClosed: false,
@@ -779,12 +848,13 @@
       if (state.kind !== "all" && p.kind !== state.kind) return false;
       if (state.cat !== "전체" && p.category !== state.cat) return false;
       if (state.level !== "전체" && roleOf(p) !== state.level) return false;
-      if (state.region !== "전체" && p.region !== state.region) return false;
+      if (state.sido !== "전체" && !regionMatchesSido(p.region, state.sido)) return false;
+      if (state.sido !== "전체" && state.sgg !== "전체" && !regionMatchesSgg(p.region, state.sgg)) return false;
       if (state.hideClosed && p.status !== "open") return false;
       if (state.urgentOnly && !p.is_urgent) return false;
       if (state.payFilter !== "전체" && !matchesPay(p, state.payFilter)) return false;
       if (q) {
-        const hay = [p.title, p.category, roleOf(p), p.role_level, p.region, p.gear_text, p.perks_text, p.org_name, p.summary, p.pay_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work].join(" ").toLowerCase();
+        const hay = [p.title, p.category, roleOf(p), p.role_level, p.region, p.place_text, p.gear_text, p.perks_text, p.org_name, p.summary, p.pay_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -797,7 +867,7 @@
   }
 
   function updateFilterUi() {
-    const count = (state.cat !== "전체" ? 1 : 0) + (state.level !== "전체" ? 1 : 0) + (state.region !== "전체" ? 1 : 0) +
+    const count = (state.cat !== "전체" ? 1 : 0) + (state.level !== "전체" ? 1 : 0) + (state.sido !== "전체" ? 1 : 0) + (state.sgg !== "전체" ? 1 : 0) +
       (state.payFilter !== "전체" ? 1 : 0) + (state.hideClosed ? 1 : 0);
     const btn = $("filterToggleBtn");
     btn.textContent = (count > 0 ? "필터 " + count : "필터") + " ▾";
@@ -852,7 +922,7 @@
       card.appendChild(el("h3", "card-title", p.title));
 
       const meta = el("div", "card-meta");
-      meta.appendChild(el("span", "", p.region));
+      meta.appendChild(el("span", "", p.region + (p.place_text ? " · " + p.place_text : "")));
       if (p.schedule_text) meta.appendChild(el("span", "", p.schedule_text));
       card.appendChild(meta);
 
@@ -915,17 +985,20 @@
 
     const meta = $("dMeta");
     meta.textContent = "";
+    const isDirMeta = rn === "총감독" || rn === "무대감독(SM)·조감독(AD)";
+    const isTkMeta = rn === "턴키(일괄)";
     const metaRows = [
-      ["지역", p.region],
+      ["지역", p.region + (p.place_text ? " · " + p.place_text : "")],
       ["역할", rn || "-"],
       ["일정", p.schedule_text || "협의"],
-      ["페이·예산", p.pay_text || "협의"],
+      [isDirMeta ? "보수·프로젝트비" : (isTkMeta ? "턴키 일괄 예산" : "페이·예산"), p.pay_text || "협의"],
       ["결제·세무 조건", payLineOf(p).join(" · ") || "-"],
-      ["🌧️ 우천·취소 기준", p.weather_policy || "-"],
-      ["장비·범위", p.gear_text || "-"]
+      ["🌧️ 우천·취소 기준", p.weather_policy || "-"]
     ];
-    if (p.scope_text) metaRows.push(["투입 범위", p.scope_text]);
-    if (p.layer_work) metaRows.push(["레이어(고소) 작업", p.layer_work]);
+    if (p.gear_text) metaRows.push([isDirMeta ? "담당 역할·업무" : (isTkMeta ? "필요 파트" : "장비·범위"), p.gear_text]);
+    if (p.duty_text) metaRows.push([isTkMeta ? "역할·세부 조건" : "담당 역할·업무", p.duty_text]);
+    if (!isDirMeta && !isTkMeta && p.scope_text) metaRows.push(["투입 범위", p.scope_text]);
+    if (!isDirMeta && !isTkMeta && p.layer_work) metaRows.push(["레이어(고소) 작업", p.layer_work]);
     metaRows.push(
       ["조건", p.perks_text || "-"],
       ["업체·기관", p.org_name || "-"],
@@ -999,7 +1072,12 @@
     $("filterToggleBtn").setAttribute("aria-expanded", pn.classList.contains("open") ? "true" : "false");
   });
   $("levelSelect").addEventListener("change", (e) => { state.level = e.target.value; renderList(); updateFilterUi(); });
-  $("regionSelect").addEventListener("change", (e) => { state.region = e.target.value; renderList(); updateFilterUi(); });
+  $("sidoSelect").addEventListener("change", (e) => {
+    state.sido = e.target.value; state.sgg = "전체";
+    populateSgg($("sggSelect"), state.sido === "전체" ? "" : state.sido, "전체");
+    renderList(); updateFilterUi();
+  });
+  $("sggSelect").addEventListener("change", (e) => { state.sgg = e.target.value; renderList(); updateFilterUi(); });
   $("sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; renderList(); });
   $("paySelect").addEventListener("change", (e) => { state.payFilter = e.target.value; renderList(); updateFilterUi(); });
   $("hideClosedBtn").addEventListener("click", () => {
@@ -1009,11 +1087,12 @@
     renderList(); updateFilterUi();
   });
   $("resetFiltersBtn").addEventListener("click", () => {
-    state.kind = "all"; state.cat = "전체"; state.level = "전체"; state.region = "전체";
+    state.kind = "all"; state.cat = "전체"; state.level = "전체"; state.sido = "전체"; state.sgg = "전체";
     state.sort = "urgent"; state.q = "";
     state.hideClosed = false; state.urgentOnly = false; state.payFilter = "전체";
     $("searchInput").value = ""; $("levelSelect").value = "전체";
-    $("regionSelect").value = "전체"; $("sortSelect").value = "urgent";
+    $("sidoSelect").value = "전체"; populateSgg($("sggSelect"), "", "전체");
+    $("sortSelect").value = "urgent";
     $("paySelect").value = "전체";
     document.querySelectorAll("#kindTabs .tab").forEach((x) => {
       const on = x.dataset.kind === "all";
@@ -1072,6 +1151,8 @@
       ? meta.generated_at + " 기준 · 실제 나라장터 공공입찰 " + (counts.g2b || 0) + "건 + 예시 " + (counts.sample || 0) + "건 (총 " + (counts.total || 0) + "건). 공고 금액·마감·자격은 나라장터 공고서 원문에서 최신 내용을 확인하세요."
       : "-";
 
+    fillSidoSelect($("sidoSelect"));
+    populateSgg($("sggSelect"), "", "전체");
     renderAll();
 
     if (!board.listings.length) {
