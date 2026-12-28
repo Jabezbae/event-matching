@@ -87,7 +87,7 @@ d = ImageDraw.Draw(canvas)
 d.rectangle([0, 0, SW, sc(6) - 1], fill=GOLD)
 
 # ── 3. gold badge pill ────────────────────────────────────────────────────────
-badge_text = "급구 · 구인 · 구직 · 턴키 한곳에"
+badge_text = "급구 · 구인 · 입찰 · 장비 한곳에"
 b_font = F("Bold", 24.7)
 bx0, by0, bx1, by1 = 64, 64, 396, 105
 d.rounded_rectangle([sc(bx0), sc(by0), sc(bx1), sc(by1)], radius=sc(21), fill=GOLD)
@@ -153,7 +153,7 @@ ty = sc((cy0 + cy1) / 2 + 1.5) - th / 2 - bb[1]
 d.text((tx, ty), cta_text, font=cta_font, fill=CTA_INK)
 
 # ── 8. bottom-right watermark ─────────────────────────────────────────────────
-wm_text = "피클 미니앱 · 무료 매칭"
+wm_text = "큐 온 · 무료 매칭"
 wm_font = F("Medium", 21)
 tracking = 4.85
 wm_w = text_w(d, wm_text, wm_font, tracking)

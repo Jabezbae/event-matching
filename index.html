@@ -3,195 +3,1011 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>전국 행사·시스템 인력·턴키 매칭 | 피클 미니앱</title>
-<meta name="description" content="턴키·총감독·오퍼·크루·알바 급구부터 전국 행사 입찰 정보까지 한곳에. 무료 매칭 · 섭외마감까지 한 번에.">
+<title>큐 온 — 전국 행사 입찰·인력·장비 올인원</title>
+<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 43건과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구·지역·분야·결제 조건 필터, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
 <link rel="canonical" href="https://jabezbae.github.io/event-matching/">
-<meta name="theme-color" content="#081123">
+<meta name="theme-color" content="#0f172a">
 <meta name="robots" content="index,follow">
+<meta name="author" content="큐 온">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피클 미니앱 · 행사 매칭">
+<meta property="og:site_name" content="큐 온">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="전국 행사·시스템 인력·턴키 매칭">
-<meta property="og:description" content="턴키·총감독·오퍼·크루·알바 급구부터 전국 행사 입찰 정보까지 한곳에. 무료 매칭 · 섭외마감까지 한 번에.">
+<meta property="og:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
+<meta property="og:description" content="전국 행사 입찰 공고 43건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구·지역·분야 필터, 나라장터 공고 원문 링크.">
 <meta property="og:url" content="https://jabezbae.github.io/event-matching/">
 <meta property="og:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="전국 행사·시스템 인력·턴키 매칭 — 급구·구인·구직·턴키 한곳에. 자유 양식 3초 등록 · 섭외마감까지 한곳에">
+<meta property="og:image:alt" content="큐 온 — 전국 행사 입찰·인력·장비 올인원. 급구·구인·입찰·장비 한곳에.">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="전국 행사·시스템 인력·턴키 매칭">
-<meta name="twitter:description" content="턴키·총감독·오퍼·크루·알바 급구부터 전국 행사 입찰 정보까지 한곳에. 무료 매칭 · 섭외마감까지 한 번에.">
+<meta name="twitter:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
+<meta name="twitter:description" content="전국 행사 입찰 공고 43건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구·지역·분야 필터, 나라장터 공고 원문 링크.">
 <meta name="twitter:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
-<meta name="twitter:image:alt" content="전국 행사·시스템 인력·턴키 매칭 — 급구·구인·구직·턴키 한곳에">
+<meta name="twitter:image:alt" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
 
-<!-- 사람이 링크를 누르면 피클 미니앱으로 바로 이동 -->
-<meta http-equiv="refresh" content="1;url=https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23F59E0B'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%230f172a'/%3E%3C/svg%3E">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081123'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23F59E0B'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23081123'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"큐 온","alternateName":"Q ON","url":"https://jabezbae.github.io/event-matching/","inLanguage":"ko-KR","description":"전국 행사 입찰·인력·장비 올인원 — 나라장터 공공입찰 공고, 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 바로 열람."}
+</script>
 
 <style>
-:root{
-  --navy-950:#050B18;
-  --navy-900:#081123;
-  --navy-800:#0E1A30;
-  --gold:#F59E0B;
-  --gold-soft:#FFC84A;
-  --blue:#225BD7;
-  --blue-soft:#7DBEFF;
-  --line:rgba(148,163,184,0.20);
-  --text:#E8EEF9;
-  --muted:#A9B8D0;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html{scroll-behavior:smooth;}
-body{
-  margin:0;min-height:100vh;
-  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif;
-  color:var(--text);line-height:1.5;letter-spacing:-0.01em;
-  background:
-    radial-gradient(900px 480px at 12% -10%, rgba(34,91,215,0.30), transparent 62%),
-    radial-gradient(760px 420px at 96% 4%, rgba(245,158,11,0.16), transparent 60%),
-    radial-gradient(900px 520px at 50% 118%, rgba(34,91,215,0.20), transparent 62%),
-    linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
-  background-attachment:fixed;
-  display:flex;align-items:center;justify-content:center;
-  padding:28px 16px 36px;
-}
-a{color:inherit;}
-.wrap{width:100%;max-width:860px;}
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-bottom:14px;padding:0 4px;
-  font-size:12.5px;font-weight:700;letter-spacing:0.08em;color:#8FA5C4;text-transform:uppercase;
-}
-.brand{display:inline-flex;align-items:center;gap:9px;}
-.brand .dot{
-  width:22px;height:22px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%, #FFD36B, var(--gold) 70%);
-  box-shadow:0 0 0 4px rgba(245,158,11,0.16);
-}
-.pill{
-  font-size:11.5px;letter-spacing:0;color:#FFD98A;
-  border:1px solid rgba(245,158,11,0.42);background:rgba(245,158,11,0.12);
-  padding:5px 11px;border-radius:999px;white-space:nowrap;
-}
-.card{
-  position:relative;
-  background:linear-gradient(180deg, rgba(18,32,58,0.92), rgba(10,20,38,0.94));
-  border:1px solid var(--line);
-  border-radius:24px;
-  padding:14px;
-  box-shadow:0 30px 70px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
-  overflow:hidden;
-}
-.card::before{
-  content:"";position:absolute;left:0;right:0;top:0;height:5px;
-  background:linear-gradient(90deg, var(--gold), #FFD36B 50%, var(--gold));
-}
-.shot{
-  display:block;width:100%;aspect-ratio:1200/630;height:auto;
-  border-radius:16px;border:1px solid rgba(255,255,255,0.08);
-  background:#081123;object-fit:cover;
-}
-.body{padding:22px 10px 10px;text-align:center;}
-h1{
-  margin:0;font-size:clamp(22px,4.6vw,32px);font-weight:900;letter-spacing:-0.035em;line-height:1.22;color:#fff;
-  word-break:keep-all;
-}
-h1 .accent{color:var(--gold-soft);}
-.lead{
-  margin:10px auto 0;max-width:620px;font-size:clamp(14px,2.3vw,16.5px);color:var(--muted);
-  word-break:keep-all;
-}
-.lead b{color:#fff;font-weight:800;}
-.cta{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  margin-top:22px;padding:16px 34px;min-width:min(100%,320px);
-  font-size:clamp(17px,2.8vw,20px);font-weight:900;letter-spacing:-0.02em;
-  color:#0B1836;text-decoration:none;
-  background:linear-gradient(180deg,#FFE08A 0%, #FFC84A 55%, #F59E0B 100%);
-  border-radius:999px;
-  box-shadow:0 14px 34px rgba(245,158,11,0.34), inset 0 1px 0 rgba(255,255,255,0.55);
-  transition:transform .15s ease, box-shadow .15s ease;
-}
-.cta:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(245,158,11,0.44), inset 0 1px 0 rgba(255,255,255,0.55);}
-.cta:active{transform:translateY(0);}
-.cta .arrow{font-weight:900;}
-.note{
-  margin:14px 0 0;font-size:12.5px;color:#7F93B2;
-  display:inline-flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;
-}
-.note .spinner{
-  width:13px;height:13px;border-radius:50%;
-  border:2px solid rgba(125,190,255,0.35);border-top-color:var(--blue-soft);
-  animation:spin 0.9s linear infinite;flex:none;
-}
-@keyframes spin{to{transform:rotate(360deg);}}
-.chips{
-  display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:18px;
-}
-.chip{
-  font-size:12px;font-weight:700;color:#DCE6F6;
-  border:1px solid rgba(125,190,255,0.30);background:rgba(34,91,215,0.14);
-  padding:5px 11px;border-radius:9px;white-space:nowrap;
-}
-.chip.on{background:var(--blue);border-color:var(--blue-soft);color:#fff;}
-.foot{margin-top:16px;text-align:center;font-size:11.5px;color:#6C7F9C;letter-spacing:0;}
-@media (prefers-reduced-motion: reduce){
-  .note .spinner{animation:none;}
-  .cta{transition:none;}
-}
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --card-2: #f8faff;
+    --text: #111827;
+    --muted: #5b6475;
+    --line: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-weak: #eff6ff;
+    --accent: #d97706;
+    --accent-weak: #fffbeb;
+    --danger: #dc2626;
+    --danger-weak: #fef2f2;
+    --ok: #047857;
+    --ok-weak: #ecfdf5;
+    --public: #6d28d9;
+    --public-weak: #f5f3ff;
+    --sky: #0369a1;
+    --sky-weak: #e0f2fe;
+    --hero-a: #0f172a;
+    --hero-b: #1e3a8a;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #19243d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #253352;
+      --primary: #60a5fa;
+      --primary-weak: rgba(59, 130, 246, 0.16);
+      --accent: #fbbf24;
+      --accent-weak: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-weak: rgba(239, 68, 68, 0.18);
+      --ok: #34d399;
+      --ok-weak: rgba(16, 185, 129, 0.16);
+      --public: #a78bfa;
+      --public-weak: rgba(139, 92, 246, 0.18);
+      --sky: #7dd3fc;
+      --sky-weak: rgba(14, 165, 233, 0.16);
+      --hero-a: #020617;
+      --hero-b: #172554;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 1080px; margin: 0 auto;
+    padding: 14px 14px calc(32px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+    color: #fff; border-radius: 20px; padding: 20px;
+    box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .hero-brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; min-width: 0; }
+  .hero h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; flex: 0 0 auto; }
+  .hero p { margin: 0; font-size: 13px; color: #dbeafe; }
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px;
+  }
+  .kpi {
+    background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px; padding: 10px 8px; text-align: center;
+  }
+  .kpi strong { display: block; font-size: 18px; font-weight: 800; color: #fde68a; }
+  .kpi span { font-size: 11px; color: #e2e8f0; }
+  .hero-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .btn {
+    min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0;
+    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform .08s ease, opacity .12s ease;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn-amber { background: #f59e0b; color: #0f172a; }
+  .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--line); }
+  .btn-danger { background: var(--danger-weak); color: var(--danger); border: 1px solid transparent; }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 12px; margin-bottom: 14px;
+    box-shadow: var(--shadow); min-width: 0;
+  }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+  .tag.equip { background: #e0f2fe; color: #0369a1; }
+  .tag.food { background: #ffedd5; color: #c2410c; }
+  .tab {
+    min-height: 44px; border-radius: 11px; border: 1px solid var(--line);
+    background: var(--card-2); color: var(--muted);
+    font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .chips-scroll {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px;
+    scrollbar-width: none; min-width: 0;
+  }
+  .chips-scroll::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
+  .chip.hot { color: var(--danger); border-color: var(--danger); font-weight: 800; }
+  .chip.hot.active { background: var(--danger-weak); color: var(--danger); border-color: var(--danger); }
+  .filters { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; gap: 8px; }
+  .filter-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+  .warn-box {
+    font-size: 12px; color: var(--accent); background: var(--accent-weak);
+    border-radius: 9px; padding: 7px 10px; display: none;
+  }
+  .warn-box.show { display: block; }
+  .hint-txt { font-size: 11px; color: var(--muted); }
+  .inq-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .inq-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+  .mini-btn {
+    min-height: 30px; padding: 0 9px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--card); color: var(--text); font-family: inherit;
+    font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .mini-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .mini-btn.danger { color: var(--danger); background: var(--danger-weak); border-color: transparent; }
+  .input, .select, .textarea {
+    width: 100%; min-height: 44px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+    font-family: inherit; font-size: 14px; padding: 10px 12px;
+  }
+  .textarea { min-height: 80px; resize: vertical; }
+  .toggle-pill {
+    min-height: 44px; padding: 0 12px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--muted);
+    font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .toggle-pill.active { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
+  details.opt-more { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); }
+  details.opt-more summary {
+    cursor: pointer; list-style: none; padding: 12px; font-size: 13px; font-weight: 700;
+    color: var(--muted); min-height: 44px; display: flex; align-items: center;
+    justify-content: space-between; gap: 8px;
+  }
+  details.opt-more summary::-webkit-details-marker { display: none; }
+  details.opt-more summary::after { content: "▼"; font-size: 10px; transition: transform .15s ease; flex: 0 0 auto; }
+  details.opt-more[open] summary::after { transform: rotate(180deg); }
+  details.opt-more .opt-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .filters { grid-template-columns: 1fr 1fr; }
+    .filters .search-box { grid-column: 1 / -1; }
+    .tabs { grid-template-columns: repeat(2, 1fr); }
+    .tabs .tab:first-child { grid-column: 1 / -1; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 15px; display: flex; flex-direction: column; gap: 8px;
+    box-shadow: var(--shadow); cursor: pointer; text-align: left; width: 100%;
+    transition: transform .08s ease;
+  }
+  .card:active { transform: scale(0.99); }
+  .card.closed { opacity: 0.62; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .tag {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    background: var(--primary-weak); color: var(--primary);
+  }
+  .tag.urgent { background: var(--danger-weak); color: var(--danger); }
+  .tag.pay { background: var(--ok-weak); color: var(--ok); }
+  .tag.rain { background: var(--sky-weak); color: var(--sky); }
+  .card-weather {
+    font-size: 12px; font-weight: 700; color: var(--sky); background: var(--sky-weak);
+    padding: 6px 9px; border-radius: 9px; border: 1px solid transparent;
+  }
+  .card-weather.outdoor { border-color: var(--sky); }
+  .tag.talent { background: var(--ok-weak); color: var(--ok); }
+  .tag.public { background: var(--public-weak); color: var(--public); }
+  .tag.turnkey { background: var(--accent-weak); color: var(--accent); }
+  .tag.closed { background: var(--line); color: var(--muted); }
+  .card-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--text); }
+  .card-meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  .card-gear { font-size: 12px; color: var(--text); background: var(--card-2); padding: 6px 9px; border-radius: 9px; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .pay { font-weight: 800; color: var(--primary); font-size: 13px; }
+  .empty {
+    grid-column: 1 / -1; text-align: center; padding: 40px 16px;
+    background: var(--card); border: 1px dashed var(--line); border-radius: 16px; color: var(--muted);
+  }
+  .notice-bar {
+    font-size: 12px; color: var(--muted); background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 16px;
+  }
+
+  .backdrop {
+    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.55);
+    display: none; align-items: flex-end; justify-content: center; z-index: 50;
+    padding: 0;
+  }
+  .backdrop.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto;
+    background: var(--card); color: var(--text);
+    border-radius: 22px 22px 0 0; padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .backdrop { align-items: center; padding: 16px; }
+    .sheet { border-radius: 20px; }
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sheet-title { margin: 0; font-size: 17px; font-weight: 800; }
+  .icon-btn {
+    min-width: 44px; min-height: 44px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--card-2); color: var(--text); font-size: 16px; cursor: pointer;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg.seg-2x2 { grid-template-columns: repeat(2, 1fr); }
+  .seg-btn {
+    min-height: 44px; border-radius: 11px; border: 1px solid var(--line);
+    background: var(--card-2); color: var(--muted); font-family: inherit;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .seg-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .parse-box {
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .detail-box {
+    background: var(--card-2); border-radius: 12px; padding: 12px;
+    font-size: 14px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .inq-item {
+    background: var(--card-2); border: 1px solid var(--line);
+    border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 3px;
+    font-size: 13px;
+  }
+  .pick-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pick-chip {
+    min-height: 36px; padding: 0 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+    font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .pick-chip.active { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); background: #0f172a; color: #fff;
+    padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity .18s ease; z-index: 90;
+  }
+  .toast.show { opacity: 1; }
+  .guide-row { background: var(--card-2); border-radius: 12px; padding: 11px; font-size: 13px; }
+  .guide-row strong { display: block; margin-bottom: 4px; }
+  .check-line { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; min-height: 44px; cursor: pointer; }
+  .check-line input { width: 20px; height: 20px; }
+
+  /* ── 독립 웹 버전 추가 스타일 ───────────────────────── */
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; color: #fde68a;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+  }
+  .hero-pill::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: #34d399; display: inline-block; flex: 0 0 auto;
+  }
+  .tag.sample { background: var(--card-2); color: var(--muted); border: 1px dashed var(--line); }
+  .result-line {
+    display: flex; justify-content: space-between; align-items: center; gap: 4px 10px;
+    flex-wrap: wrap; font-size: 12.5px; color: var(--muted);
+    margin: 0 2px 10px;
+  }
+  .result-line strong { color: var(--text); font-size: 14px; }
+  .btn-block { width: 100%; }
+  .btn-app { background: #f59e0b; color: #0f172a; }
+  .app-box {
+    background: var(--primary-weak); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px; display: flex; flex-direction: column; gap: 9px; font-size: 13px;
+  }
+  .app-box .app-title { font-weight: 800; font-size: 14px; color: var(--text); }
+  .app-box .app-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .modal-note { font-size: 11.5px; color: var(--muted); }
+  .d-share-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .d-share-actions .btn { flex: 1 1 140px; }
+  @media (max-width: 720px) {
+    .hero-pill { font-size: 11px; padding: 5px 10px; }
+    .d-share-actions .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tag.sample { background: var(--card-2); color: var(--muted); border-color: var(--line); }
+  }
+
 </style>
-<script>
-  // 크롤러(페이스북·카톡·X·스레드)는 위 <meta>만 읽고, 사람은 바로 피클로 이동
-  (function () {
-    var TARGET = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
-    window.setTimeout(function () { window.location.replace(TARGET); }, 800);
-  })();
-</script>
 </head>
 <body>
-  <main class="wrap">
-    <div class="topbar">
-      <span class="brand"><span class="dot" aria-hidden="true"></span>PICKLE MINI APP</span>
-      <span class="pill">무료 매칭 · 회원가입 없이 시작</span>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-brand">
+        <h1>큐 온</h1>
+        <p>전국 행사 입찰·인력·장비 올인원</p>
+      </div>
+      <span class="hero-pill">앱 설치 없이 바로 열람</span>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><strong id="kpiOpen">0</strong><span>모집중</span></div>
+      <div class="kpi"><strong id="kpiUrgent">0</strong><span>급구</span></div>
+      <div class="kpi"><strong id="kpiTurnkey">0</strong><span>턴키(일괄)</span></div>
+      <div class="kpi"><strong id="kpiPublic">0</strong><span>행사 입찰 정보</span></div>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-amber" id="openComposeBtn">+ 글 올리기</button>
+      <button type="button" class="btn btn-ghost" id="openGuideBtn">현장 용어 · 이용 기준</button>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="tabs" id="kindTabs" role="tablist" aria-label="글 종류">
+      <button type="button" class="tab active" data-kind="all" role="tab" aria-selected="true">전체 보기</button>
+      <button type="button" class="tab" data-kind="recruit" role="tab" aria-selected="false">인력·턴키 구인</button>
+      <button type="button" class="tab" data-kind="equip" role="tab" aria-selected="false">장비·부대시설</button>
+      <button type="button" class="tab" data-kind="food" role="tab" aria-selected="false">푸드트럭·입점</button>
+      <button type="button" class="tab" data-kind="public" role="tab" aria-selected="false">행사 입찰 정보</button>
+    </div>
+    <div class="chips-scroll" id="catChips" aria-label="분야 필터"></div>
+    <div class="filters">
+      <input type="search" class="input search-box" id="searchInput" placeholder="지역, 콘솔(M32, 타이탄, MA), 턴키 키워드" aria-label="검색">
+      <select class="select" id="levelSelect" aria-label="역할 필터">
+        <option value="전체">전체 역할</option>
+        <option value="턴키 수주·발주">턴키 수주·발주</option>
+        <option value="총감독">총감독</option>
+        <option value="오퍼">오퍼</option>
+        <option value="크루">크루 (직원)</option>
+        <option value="알바">알바</option>
+        <option value="장비·렌탈 공급">장비·렌탈 공급</option>
+        <option value="입점·셀러">입점·셀러</option>
+        <option value="MC·사회자">MC·사회자</option>
+        <option value="통역·수어">통역·수어</option>
+        <option value="공연팀·버스킹">공연팀·버스킹</option>
+        <option value="악기·백라인">악기·백라인</option>
+      </select>
+      <select class="select" id="regionSelect" aria-label="지역 필터">
+        <option value="전체">전국 전체</option>
+        <option value="서울·수도권">서울·수도권</option>
+        <option value="대전·충청">대전·충청</option>
+        <option value="대구·경북">대구·경북</option>
+        <option value="부산·경남">부산·경남</option>
+        <option value="광주·전라">광주·전라</option>
+        <option value="강원·제주">강원·제주</option>
+        <option value="전국">전국 출장</option>
+      </select>
+      <select class="select" id="sortSelect" aria-label="정렬">
+        <option value="urgent">급구·최신순</option>
+        <option value="latest">최신순</option>
+      </select>
+      <select class="select" id="paySelect" aria-label="결제 조건 필터">
+        <option value="전체">결제 조건 전체</option>
+        <option value="당일·익일 지급">당일·익일 지급</option>
+        <option value="행사 후 1주">행사 후 1주</option>
+        <option value="익월말">익월말</option>
+        <option value="세금계산서">세금계산서</option>
+        <option value="2.2% 원천징수">2.2% 원천징수</option>
+      </select>
+    </div>
+    <div class="filter-tools">
+      <button type="button" class="toggle-pill" id="hideClosedBtn" aria-pressed="false">마감 숨기기</button>
+      <button type="button" class="toggle-pill" id="resetFiltersBtn">필터 초기화</button>
+    </div>
+  </section>
+
+  <div class="result-line">
+    <span><strong id="resultCount">0</strong>건 표시 <span id="resultSummary"></span></span>
+    <span id="dataAsOf"></span>
+  </div>
+
+  <section class="grid" id="listGrid" aria-live="polite"></section>
+
+  <footer class="notice-bar">
+    • <strong>행사 입찰 정보 원칙:</strong> 계약·입찰은 반드시 나라장터 등 공식 절차로 진행하며, 이 보드는 공개 공고 정보 요약 및 파트너·인력 탐색용입니다. 금액·마감·자격은 공고서 원문에서 최종 확인하세요.<br>
+    • <strong>원천징수 2.2% (2027년~):</strong> 지급일 기준 2027년 1월 1일부터 일반 인적용역 사업소득 원천징수세율(지방소득세 포함)이 3.3%에서 <strong>2.2%</strong>로 인하됩니다(소득세법 개정, 법률 제22151호).<br>
+    • <strong>개인정보 보호:</strong> 이 웹페이지는 공개 정보 열람 전용이며 개인 연락처를 수집·표시하지 않습니다. 지원·문의 연락처는 앱에서 해당 글 작성자와 운영자만 열람할 수 있습니다.<br>
+    • <strong>데이터 기준:</strong> <span id="footData">불러오는 중…</span>
+  </footer>
+
+  <noscript>
+    <div class="notice-bar" style="margin-top:12px;">
+      이 페이지는 자바스크립트로 목록을 표시합니다. 브라우저에서 자바스크립트를 허용해 주세요.<br>
+      공공입찰 공고 원문은 나라장터(https://www.g2b.go.kr)에서 확인할 수 있습니다.
+    </div>
+  </noscript>
+</div>
+
+<!-- 글 올리기 안내 모달 -->
+<div class="backdrop" id="composeBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="composeTitle">글 올리기</h2>
+      <button type="button" class="icon-btn" id="closeComposeBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="app-box">
+      <div class="app-title">등록·지원은 피클 앱에서 바로</div>
+      <div class="app-desc">이 웹페이지는 누구나 앱 설치 없이 입찰·구인·장비 정보를 바로 볼 수 있는 열람용 페이지예요. 새 글 등록과 지원·문의 접수는 실시간 저장과 개인정보 보호를 위해 피클 앱에서 처리합니다.</div>
+      <a class="btn btn-app btn-block" id="composeAppLink" href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg" target="_blank" rel="noopener">피클 앱에서 등록·지원하기 →</a>
+      <button type="button" class="btn btn-secondary btn-block" id="copySiteLinkBtn">공유 링크 복사 (단톡방·카톡용)</button>
+      <div class="modal-note">※ 이 페이지에는 입력 폼이 없으며, 어떤 내용도 저장되지 않습니다.</div>
+    </div>
+    <div class="guide-row">
+      <strong>어떤 글을 올릴 수 있나요?</strong>
+      <span>• <b>인력·턴키 구인</b>: 오퍼·크루·알바·총감독·턴키 발주<br>
+      • <b>장비·부대시설</b>: 발전차·미니트러스·텐트·에어조형물·의자 등 렌탈<br>
+      • <b>푸드트럭·입점</b>: 푸드트럭·케이터링·플리마켓·체험부스<br>
+      • <b>행사 입찰 정보</b>: 공개된 나라장터 공고 요약 + 공식 원문 링크</span>
+    </div>
+  </div>
+</div>
+
+<!-- 상세 시트 -->
+<div class="backdrop" id="detailBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="dTitle">상세 정보</h2>
+      <button type="button" class="icon-btn" id="closeDetailBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="badges" id="dBadges"></div>
+    <div class="detail-box" id="dMeta"></div>
+    <div class="detail-box" id="dSummary"></div>
+    <div id="dOfficialWrap" style="display:none;">
+      <div class="badges" id="dDomainBadge" style="margin-bottom:6px;"></div>
+      <a class="btn btn-secondary btn-block" id="dOfficialLink" href="https://www.g2b.go.kr/" target="_blank" rel="noopener">공식 공고 원문 열기 ↗</a>
     </div>
 
-    <section class="card">
-      <img class="shot" src="og-cover.png" width="1200" height="630"
-           alt="전국 행사·시스템 인력·턴키 매칭 — 급구·구인·구직·턴키 한곳에. 자유 양식 3초 등록 · 섭외마감까지 한곳에">
-      <div class="body">
-        <h1>전국 행사·시스템 <span class="accent">인력·턴키 매칭</span></h1>
-        <p class="lead">
-          <b>턴키·총감독·오퍼·크루·알바 급구</b>부터 전국 행사 입찰 정보까지 한곳에.<br>
-          무료 매칭 · 섭외마감까지 한 번에.
-        </p>
-
-        <a class="cta" href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg" rel="noopener">
-          피클에서 바로 열기 <span class="arrow" aria-hidden="true">→</span>
-        </a>
-
-        <div class="chips" aria-hidden="true">
-          <span class="chip on">턴키(일괄)</span>
-          <span class="chip">총감독</span>
-          <span class="chip">음향</span>
-          <span class="chip">조명</span>
-          <span class="chip">무대 · 트러스</span>
-          <span class="chip">LED(영상)</span>
-          <span class="chip">중계</span>
-          <span class="chip">특수효과</span>
-        </div>
-
-        <p class="note"><span class="spinner" aria-hidden="true"></span>잠시 후 피클 미니앱으로 자동 이동합니다.</p>
+    <div class="field">
+      <div class="label">공유용 요약 (단톡방·카톡 공유용)</div>
+      <div class="detail-box" id="dShareBox" style="font-size:12px;white-space:pre-wrap;user-select:all;"></div>
+      <div class="d-share-actions">
+        <button type="button" class="btn btn-secondary" id="copyShareBtn">요약·링크 복사</button>
+        <button type="button" class="btn btn-secondary" id="copyLinkBtn">이 글 링크만 복사</button>
       </div>
-    </section>
+    </div>
 
-    <p class="foot">버튼이 열리지 않으면 <a href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg" rel="noopener">피클 미니앱 링크</a>를 눌러 주세요.</p>
-  </main>
+    <div class="notice-bar" id="dClosedNote" style="display:none;margin-top:0;">섭외가 마감된 글이에요. 새 지원·문의는 받지 않습니다.</div>
+
+    <div class="app-box" id="dAppBox">
+      <div class="app-title" id="dAppTitle">지원 · 문의하기</div>
+      <div class="app-desc" id="dAppDesc">지원·문의 접수는 피클 앱에서 로그인 후 할 수 있어요. 연락처는 작성자와 운영자만 볼 수 있습니다.</div>
+      <a class="btn btn-app btn-block" id="dAppLink" href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg" target="_blank" rel="noopener">피클 앱에서 지원·문의하기 →</a>
+    </div>
+
+    <div class="app-box" id="dSampleBox" style="display:none;">
+      <div class="app-title">예시 데이터 안내</div>
+      <div class="app-desc">서비스 구성을 보여드리기 위한 예시 글이에요. 실제 등록·지원은 피클 앱에서 할 수 있습니다.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 가이드 시트 -->
+<div class="backdrop" id="guideBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="guideTitle">현장 용어 · 이용 기준</h2>
+      <button type="button" class="icon-btn" id="closeGuideBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="guide-row">
+      <strong>역할 7단계 구분</strong>
+      <span>• <b>턴키(일괄)</b>: 기획~무대·레이어·트러스·음향·조명·LED·중계·특효 원스톱 일괄 수주·발주<br>
+      • <b>총감독</b>: 전체 큐시트·연출·전 파트 현장 총괄 지휘<br>
+      • <b>오퍼</b>: 음향·조명·LED·중계 등 콘솔·장비 직접 운영<br>
+      • <b>크루</b>: 기술팀 소속 설치·철수·세팅 직원<br>
+      • <b>알바</b>: 당일 상하차·운반·현장 보조 인력<br>
+      • <b>장비·렌탈 공급</b>: 발전차·거치형 발전기·텐트·의자·미니트러스·에어조형물 등 렌탈 공급<br>
+      • <b>입점·셀러</b>: 푸드트럭·케이터링·플리마켓·체험부스 입점 파트너</span>
+    </div>
+    <div class="guide-row">
+      <strong>진행·공연 · 악기·백라인 분야</strong>
+      <span>• <b>진행·MC·공연</b>: MC·사회자, 통역·수어통역, 공연팀·버스킹·축가 섭외<br>
+      • <b>악기·백라인 세팅/철수</b>: 드럼·앰프·건반(신디) 세팅·철수, 악기 운반, 스테이지핸드</span>
+    </div>
+    <div class="guide-row">
+      <strong>급구 · 💳 결제 조건 · 🌧️ 우천·취소 기준</strong>
+      <span>• <b>급구</b>: 당일·전날 노쇼 등으로 인력이 급히 필요한 글. 기본 정렬(급구·최신순)에서 상단에 먼저 보입니다.<br>
+      • <b>💳 결제 조건</b>: 당일지급·익일지급·행사 후 1주·익월말·협의 및 세금계산서·2.2% 원천징수 여부<br>
+      • <b>🌧️ 우천·취소 기준</b>: 우천 시 진행 여부, 취소·대기료(철수비) 기준을 미리 확인하세요.</span>
+    </div>
+    <div class="guide-row">
+      <strong>원천징수 · 지급 기준 안내 (소득세법 개정)</strong>
+      <span><b>지급일 기준</b>으로 일반 인적용역 사업소득 원천징수세율(지방소득세 포함)이 <b>2026년 12월 31일까지 3.3%</b>, <b>2027년 1월 1일부터 2.2%</b>로 인하됩니다(법률 제22151호). 단, 의료보건·보험모집인·방문판매·음료품 계약배달 판매원은 3.3%가 유지됩니다.</span>
+    </div>
+    <div class="guide-row">
+      <strong>드론·항공촬영 안전 기준 (필수)</strong>
+      <span>영리 드론 촬영은 <b>초경량비행장치사용사업</b> 등록이 필요하며, <b>야외·야간 드론 촬영은 관계 기관(국토교통부·드론원스톱 등)으로부터 야간비행 특별승인 및 비행·항공촬영 허가를 사전 취득한 팀만 촬영을 허가</b>합니다.</span>
+    </div>
+    <div class="guide-row">
+      <strong>경호·푸드트럭 법적 구분</strong>
+      <span>• <b>경호·행사 경비</b>(신변보호·질서유지): <b>경비업법</b> 허가업체 소속 필수 / 일반 주차·동선 안내 스태프와 구분<br>
+      • <b>푸드트럭</b>: 이동용 음식점 <b>영업신고증·보건증</b> 보유 및 전기·가스(발전차) 지원 여부 필수 확인</span>
+    </div>
+    <div class="guide-row">
+      <strong>행사 입찰 정보 안내 원칙</strong>
+      <span>지자체·문화재단·대학·준정부기관의 계약·투찰은 반드시 나라장터 등 공식 절차로 진행해야 합니다. 이 보드는 이미 공개된 공고의 요약과 공식 원문 링크를 공유해 파트너·인력을 찾는 정보 공간입니다.</span>
+    </div>
+    <div class="guide-row">
+      <strong>개인정보 보호 안내</strong>
+      <span>이 웹페이지는 공개된 글과 공고만 열람하는 용도이며 개인 연락처를 수집·표시하지 않습니다. 지원·문의 시 남기는 연락처는 피클 앱에서 해당 글 작성자와 운영자만 열람할 수 있습니다.</span>
+    </div>
+    <div class="guide-row">
+      <strong>문의 · 운영 안내</strong>
+      <span>글 등록·지원·문의와 상태 변경(접수 → 검토중 → 섭외확정)은 피클 앱에서 로그인 후 이용할 수 있습니다. 이 페이지는 열람 전용입니다.</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/listings.js"></script>
+<script>
+(function () {
+  const SITE_URL = "https://jabezbae.github.io/event-matching/";
+  const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
+  const CATS = ["전체", "턴키(일괄)", "총감독", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "특수효과", "경호·안전·주차", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수"];
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, txt) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt !== undefined) n.textContent = txt;
+    return n;
+  };
+
+  let board = { listings: [], meta: {} };
+  let state = {
+    kind: "all",
+    cat: "전체",
+    level: "전체",
+    region: "전체",
+    sort: "urgent",
+    q: "",
+    hideClosed: false,
+    urgentOnly: false,
+    payFilter: "전체",
+    activeId: null
+  };
+
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function copyWithToast(text, okMsg) {
+    const ok = await copyText(text);
+    if (ok) toast(okMsg || "복사했어요. 단톡방·카톡에 붙여넣어 공유하세요");
+    else toast("자동 복사가 안 됐어요. 내용을 길게 눌러 직접 복사해 주세요");
+  }
+
+  function renderChips() {
+    const box = $("catChips");
+    box.textContent = "";
+    const hot = el("button", "chip hot" + (state.urgentOnly ? " active" : ""), "급구");
+    hot.type = "button";
+    hot.setAttribute("aria-pressed", state.urgentOnly ? "true" : "false");
+    hot.addEventListener("click", () => { state.urgentOnly = !state.urgentOnly; renderChips(); renderList(); });
+    box.appendChild(hot);
+    CATS.forEach((c) => {
+      const b = el("button", "chip" + (state.cat === c ? " active" : ""), c);
+      b.type = "button";
+      b.addEventListener("click", () => { state.cat = c; renderChips(); renderList(); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderKpis() {
+    const items = board.listings || [];
+    $("kpiOpen").textContent = items.filter((p) => p.status === "open").length;
+    $("kpiUrgent").textContent = items.filter((p) => p.status === "open" && p.is_urgent).length;
+    $("kpiTurnkey").textContent = items.filter((p) => p.category === "턴키(일괄)").length;
+    $("kpiPublic").textContent = items.filter((p) => p.kind === "public").length;
+  }
+
+  function paymentBadges(p) {
+    const out = [];
+    const pt = p.pay_timing || "";
+    const per = p.perks_text || "";
+    const pay = p.pay_text || "";
+    if (pt && pt !== "협의") out.push(pt);
+    else if (!pt) {
+      if (/당일\s*지급/.test(per)) out.push("당일지급");
+      else if (/익일\s*지급/.test(per)) out.push("익일지급");
+    }
+    if (/세금계산서/.test(per)) out.push("세금계산서");
+    if (/2\.2\s*%/.test(per) || /2\.2\s*%/.test(pay)) out.push("2.2%");
+    else if (/3\.3\s*%/.test(per) || /3\.3\s*%/.test(pay)) out.push("3.3%");
+    return Array.from(new Set(out));
+  }
+
+  function payLineOf(p) {
+    const out = [];
+    if (p.pay_timing) out.push(p.pay_timing);
+    paymentBadges(p).forEach((b) => { if (!out.includes(b)) out.push(b); });
+    return out;
+  }
+
+  function matchesPay(p, f) {
+    const per = p.perks_text || "";
+    const pay = p.pay_text || "";
+    const sum = p.summary || "";
+    const pt = p.pay_timing || "";
+    if (f === "당일·익일 지급") {
+      return pt === "당일지급" || pt === "익일지급" || /당일\s*지급/.test(per) || /익일\s*지급/.test(per) || /당일\s*지급|당일\s*정산|익일\s*지급/.test(pay);
+    }
+    if (f === "행사 후 1주") return pt === "행사 후 1주";
+    if (f === "익월말") return pt === "익월말";
+    if (f === "세금계산서") return /세금계산서/.test(per);
+    if (f === "2.2% 원천징수") return /2\.2\s*%/.test(per) || /2\.2\s*%/.test(pay) || /2\.2\s*%/.test(sum) || /2\.2/.test(pt);
+    return true;
+  }
+
+  function isOutdoor(p) {
+    if (p.kind === "food" || p.kind === "equip") return true;
+    return /야외|실외|야외무대|공원|광장|야외\s*행사/.test([p.perks_text, p.gear_text, p.summary, p.title].join(" "));
+  }
+
+  function filtered() {
+    const q = state.q.trim().toLowerCase();
+    const list = (board.listings || []).filter((p) => {
+      if (state.kind !== "all" && p.kind !== state.kind) return false;
+      if (state.cat !== "전체" && p.category !== state.cat) return false;
+      if (state.level !== "전체" && p.role_level !== state.level) return false;
+      if (state.region !== "전체" && p.region !== state.region) return false;
+      if (state.hideClosed && p.status !== "open") return false;
+      if (state.urgentOnly && !p.is_urgent) return false;
+      if (state.payFilter !== "전체" && !matchesPay(p, state.payFilter)) return false;
+      if (q) {
+        const hay = [p.title, p.category, p.role_level, p.region, p.gear_text, p.perks_text, p.org_name, p.summary, p.pay_text, p.pay_timing, p.weather_policy].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if (state.sort === "latest") {
+      return list.slice().sort((a, b) => b.id - a.id);
+    }
+    const pin = (p) => (p.is_urgent && p.status === "open") ? 1 : 0;
+    return list.slice().sort((a, b) => (pin(b) - pin(a)) || (b.id - a.id));
+  }
+
+  function cardBadges(p, badges) {
+    if (p.is_urgent && p.status === "open") badges.appendChild(el("span", "tag urgent", "급구"));
+    if (p.status !== "open") badges.appendChild(el("span", "tag closed", "섭외마감"));
+    if (p.is_sample) badges.appendChild(el("span", "tag sample", "예시"));
+    if (p.kind === "equip") badges.appendChild(el("span", "tag equip", "장비·부대시설"));
+    else if (p.kind === "food") badges.appendChild(el("span", "tag food", "푸드트럭·입점"));
+    else if (p.kind === "public") badges.appendChild(el("span", "tag public", "행사 입찰 정보"));
+  }
+
+  function renderList() {
+    const grid = $("listGrid");
+    grid.textContent = "";
+    const rows = filtered();
+    const all = (board.listings || []).length;
+    const counts = (board.meta && board.meta.counts) || {};
+    $("resultCount").textContent = rows.length;
+    $("resultSummary").textContent = rows.length === all
+      ? "· 전체 " + all + "건 (실제 입찰 공고 " + (counts.g2b || 0) + " · 예시 " + (counts.sample || 0) + ")"
+      : "· 전체 " + all + "건 중";
+
+    if (!rows.length) {
+      grid.appendChild(el("div", "empty", "조건에 맞는 글이 없어요. 필터를 넓히거나 '필터 초기화'를 눌러 보세요."));
+      return;
+    }
+    rows.forEach((p) => {
+      const card = el("button", "card" + (p.status !== "open" ? " closed" : ""));
+      card.type = "button";
+      card.dataset.id = String(p.id);
+      card.dataset.source = p.source || "sample";
+
+      const badges = el("div", "badges");
+      cardBadges(p, badges);
+      if (p.official_url) {
+        badges.appendChild(el("span", p.is_official_domain ? "tag talent" : "tag turnkey", p.is_official_domain ? "공식 도메인 확인" : "외부 링크 확인"));
+      }
+      badges.appendChild(el("span", "tag" + (p.category === "턴키(일괄)" ? " turnkey" : ""), p.category));
+      if (p.role_level) badges.appendChild(el("span", "tag", p.role_level));
+      paymentBadges(p).forEach((b) => badges.appendChild(el("span", "tag pay", b)));
+
+      card.appendChild(badges);
+      card.appendChild(el("h3", "card-title", p.title));
+
+      const meta = el("div", "card-meta");
+      meta.appendChild(el("span", "", p.region));
+      if (p.schedule_text) meta.appendChild(el("span", "", p.schedule_text));
+      card.appendChild(meta);
+
+      if (p.gear_text) card.appendChild(el("div", "card-gear", p.gear_text));
+      if (p.weather_policy) card.appendChild(el("div", "card-weather" + (isOutdoor(p) ? " outdoor" : ""), "🌧️ 우천·취소: " + p.weather_policy));
+
+      const foot = el("div", "card-foot");
+      foot.appendChild(el("span", "pay", p.pay_text || "협의"));
+      foot.appendChild(el("span", "", (p.org_name || "") + (p.official_url ? " · 원문 ↗" : "")));
+      card.appendChild(foot);
+
+      card.addEventListener("click", () => openDetail(p.id));
+      grid.appendChild(card);
+    });
+  }
+
+  function detailUrl(id) {
+    return SITE_URL + "?id=" + id;
+  }
+
+  function formatShare(p) {
+    const kindTxt = p.kind === "equip" ? "장비·부대시설" : (p.kind === "food" ? "푸드트럭·입점" : (p.kind === "public" ? "행사 입찰 정보" : "구인"));
+    return [
+      "[" + kindTxt + " / " + p.category + " / " + p.region + "]",
+      p.title,
+      p.schedule_text ? "일정: " + p.schedule_text : "",
+      p.pay_text ? "페이·예산: " + p.pay_text : "",
+      p.is_urgent ? "급구" : "",
+      payLineOf(p).length ? "결제·세무: " + payLineOf(p).join(" · ") : "",
+      p.weather_policy ? "🌧️ 우천·취소: " + p.weather_policy : "",
+      p.gear_text ? "장비·범위: " + p.gear_text : "",
+      p.org_name ? "기관·업체: " + p.org_name : "",
+      p.official_url ? "공식 공고: " + p.official_url : "",
+      "🔗 " + detailUrl(p.id)
+    ].filter(Boolean).join("\n");
+  }
+
+  function setUrlId(id) {
+    try {
+      const u = new URL(window.location.href);
+      if (id === null) u.searchParams.delete("id");
+      else u.searchParams.set("id", String(id));
+      history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
+    } catch (_) {}
+  }
+
+  function openDetail(id) {
+    state.activeId = id;
+    renderDetail();
+    $("detailBackdrop").classList.add("open");
+    setUrlId(id);
+  }
+
+  function closeDetail() {
+    $("detailBackdrop").classList.remove("open");
+    setUrlId(null);
+  }
+
+  function renderDetail() {
+    const p = (board.listings || []).find((x) => x.id === state.activeId);
+    if (!p) { closeDetail(); return; }
+    $("dTitle").textContent = p.title;
+
+    const badges = $("dBadges");
+    badges.textContent = "";
+    cardBadges(p, badges);
+    badges.appendChild(el("span", "tag" + (p.category === "턴키(일괄)" ? " turnkey" : ""), p.category));
+    badges.appendChild(el("span", "tag", p.role_level));
+    paymentBadges(p).forEach((b) => badges.appendChild(el("span", "tag pay", b)));
+    if (p.weather_policy) badges.appendChild(el("span", "tag rain", "🌧️ 우천·취소: " + p.weather_policy));
+
+    const meta = $("dMeta");
+    meta.textContent = "";
+    [
+      ["지역", p.region],
+      ["일정", p.schedule_text || "협의"],
+      ["페이·예산", p.pay_text || "협의"],
+      ["결제·세무 조건", payLineOf(p).join(" · ") || "-"],
+      ["🌧️ 우천·취소 기준", p.weather_policy || "-"],
+      ["장비·범위", p.gear_text || "-"],
+      ["조건", p.perks_text || "-"],
+      ["업체·기관", p.org_name || "-"],
+      ["연락 안내", p.contact_hint || (p.kind === "public" ? "공식 공고 원문 확인" : "피클 앱에서 지원·문의")]
+    ].forEach(([k, v]) => {
+      const row = el("div", "");
+      const s = el("strong", "", k + "  ");
+      row.appendChild(s);
+      row.appendChild(el("span", "", v));
+      meta.appendChild(row);
+    });
+
+    $("dSummary").textContent = p.summary || "등록된 상세 설명이 없습니다.";
+
+    if (p.official_url && /^https?:\/\//.test(p.official_url)) {
+      $("dOfficialWrap").style.display = "block";
+      $("dOfficialLink").href = p.official_url;
+      const db = $("dDomainBadge");
+      db.textContent = "";
+      if (p.is_official_domain) {
+        db.appendChild(el("span", "tag talent", "공식 도메인 확인 (.go.kr / .ac.kr / .or.kr 등)"));
+      } else {
+        db.appendChild(el("span", "tag turnkey", "외부 링크 · 열기 전 출처를 꼭 확인하세요"));
+      }
+    } else {
+      $("dOfficialWrap").style.display = "none";
+    }
+
+    $("dShareBox").textContent = formatShare(p);
+
+    const isClosed = p.status !== "open";
+    $("dClosedNote").style.display = isClosed ? "block" : "none";
+
+    if (p.kind === "public") {
+      $("dAppTitle").textContent = "이 공고에 참여·협업하기";
+      $("dAppDesc").textContent = "계약·투찰은 반드시 나라장터 공식 절차로 진행합니다. 이 공고의 파트너·인력 탐색이나 컨소시엄 논의는 피클 앱에서 이어갈 수 있어요.";
+      $("dAppLink").textContent = "피클 앱에서 지원·문의하기 →";
+    } else {
+      $("dAppTitle").textContent = "지원 · 문의하기";
+      $("dAppDesc").textContent = "지원·문의 접수는 피클 앱에서 로그인 후 할 수 있어요. 연락처는 작성자와 운영자만 볼 수 있습니다.";
+      $("dAppLink").textContent = "피클 앱에서 지원·문의하기 →";
+    }
+    $("dAppBox").style.display = "flex";
+    $("dSampleBox").style.display = p.is_sample ? "flex" : "none";
+  }
+
+  function renderAll() {
+    renderKpis();
+    renderChips();
+    renderList();
+    if ($("detailBackdrop").classList.contains("open")) renderDetail();
+  }
+
+  // ── 이벤트 ──────────────────────────────────────────────
+  document.querySelectorAll("#kindTabs .tab").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.kind = b.dataset.kind;
+      document.querySelectorAll("#kindTabs .tab").forEach((x) => {
+        const on = x === b;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      renderList();
+    });
+  });
+  $("searchInput").addEventListener("input", (e) => { state.q = e.target.value; renderList(); });
+  $("levelSelect").addEventListener("change", (e) => { state.level = e.target.value; renderList(); });
+  $("regionSelect").addEventListener("change", (e) => { state.region = e.target.value; renderList(); });
+  $("sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; renderList(); });
+  $("paySelect").addEventListener("change", (e) => { state.payFilter = e.target.value; renderList(); });
+  $("hideClosedBtn").addEventListener("click", () => {
+    state.hideClosed = !state.hideClosed;
+    $("hideClosedBtn").classList.toggle("active", state.hideClosed);
+    $("hideClosedBtn").setAttribute("aria-pressed", state.hideClosed ? "true" : "false");
+    renderList();
+  });
+  $("resetFiltersBtn").addEventListener("click", () => {
+    state.kind = "all"; state.cat = "전체"; state.level = "전체"; state.region = "전체";
+    state.sort = "urgent"; state.q = "";
+    state.hideClosed = false; state.urgentOnly = false; state.payFilter = "전체";
+    $("searchInput").value = ""; $("levelSelect").value = "전체";
+    $("regionSelect").value = "전체"; $("sortSelect").value = "urgent";
+    $("paySelect").value = "전체";
+    document.querySelectorAll("#kindTabs .tab").forEach((x) => {
+      const on = x.dataset.kind === "all";
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $("hideClosedBtn").classList.remove("active");
+    $("hideClosedBtn").setAttribute("aria-pressed", "false");
+    renderAll();
+    toast("필터를 초기화했어요");
+  });
+
+  $("openComposeBtn").addEventListener("click", () => $("composeBackdrop").classList.add("open"));
+  $("closeComposeBtn").addEventListener("click", () => $("composeBackdrop").classList.remove("open"));
+  $("openGuideBtn").addEventListener("click", () => $("guideBackdrop").classList.add("open"));
+  $("closeGuideBtn").addEventListener("click", () => $("guideBackdrop").classList.remove("open"));
+  $("closeDetailBtn").addEventListener("click", closeDetail);
+  ["composeBackdrop", "detailBackdrop", "guideBackdrop"].forEach((id) => {
+    $(id).addEventListener("click", (e) => {
+      if (e.target !== $(id)) return;
+      $(id).classList.remove("open");
+      if (id === "detailBackdrop") setUrlId(null);
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if ($("detailBackdrop").classList.contains("open")) { closeDetail(); return; }
+    $("composeBackdrop").classList.remove("open");
+    $("guideBackdrop").classList.remove("open");
+  });
+
+  $("copySiteLinkBtn").addEventListener("click", () => {
+    copyWithToast("큐 온 — 전국 행사 입찰·인력·장비 올인원\n" + SITE_URL);
+  });
+  $("copyShareBtn").addEventListener("click", () => copyWithToast($("dShareBox").textContent));
+  $("copyLinkBtn").addEventListener("click", () => {
+    if (state.activeId == null) return;
+    copyWithToast("[" + "큐 온" + "] " + (board.listings.find((x) => x.id === state.activeId) || {}).title + "\n" + detailUrl(state.activeId));
+  });
+
+  // ── 초기 데이터 ─────────────────────────────────────────
+  async function boot() {
+    if (!window.CUEON_DATA) {
+      try {
+        const r = await fetch("data/listings.json", { cache: "no-cache" });
+        if (r.ok) window.CUEON_DATA = await r.json();
+      } catch (_) {}
+    }
+    board = (window.CUEON_DATA && Array.isArray(window.CUEON_DATA.listings))
+      ? window.CUEON_DATA
+      : { listings: [], meta: {} };
+    const meta = board.meta || {};
+    const counts = meta.counts || {};
+    $("dataAsOf").textContent = meta.generated_at ? "데이터 기준 " + meta.generated_at : "";
+    $("footData").textContent = meta.generated_at
+      ? meta.generated_at + " 기준 · 실제 나라장터 공공입찰 " + (counts.g2b || 0) + "건 + 예시 " + (counts.sample || 0) + "건 (총 " + (counts.total || 0) + "건). 공고 금액·마감·자격은 나라장터 공고서 원문에서 최신 내용을 확인하세요."
+      : "-";
+
+    renderAll();
+
+    if (!board.listings.length) {
+      const grid = $("listGrid");
+      grid.textContent = "";
+      grid.appendChild(el("div", "empty", "데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요."));
+      return;
+    }
+    const idParam = new URLSearchParams(window.location.search).get("id");
+    if (idParam && /^\d+$/.test(idParam)) {
+      const id = Number(idParam);
+      if (board.listings.some((p) => p.id === id)) openDetail(id);
+    }
+  }
+
+  boot();
+})();
+</script>
 </body>
 </html>
