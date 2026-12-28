@@ -1,0 +1,3020 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>큐 온</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --card-2: #f8faff;
+    --text: #111827;
+    --muted: #5b6475;
+    --line: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-weak: #eff6ff;
+    --accent: #d97706;
+    --accent-weak: #fffbeb;
+    --danger: #dc2626;
+    --danger-weak: #fef2f2;
+    --ok: #047857;
+    --ok-weak: #ecfdf5;
+    --public: #6d28d9;
+    --public-weak: #f5f3ff;
+    --sky: #0369a1;
+    --sky-weak: #e0f2fe;
+    --hero-a: #0f172a;
+    --hero-b: #1e3a8a;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #19243d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #253352;
+      --primary: #60a5fa;
+      --primary-weak: rgba(59, 130, 246, 0.16);
+      --accent: #fbbf24;
+      --accent-weak: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-weak: rgba(239, 68, 68, 0.18);
+      --ok: #34d399;
+      --ok-weak: rgba(16, 185, 129, 0.16);
+      --public: #a78bfa;
+      --public-weak: rgba(139, 92, 246, 0.18);
+      --sky: #7dd3fc;
+      --sky-weak: rgba(14, 165, 233, 0.16);
+      --hero-a: #020617;
+      --hero-b: #172554;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 1080px; margin: 0 auto;
+    padding: 10px 12px calc(30px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+    color: #fff; border-radius: 16px; padding: 12px 14px;
+    box-shadow: var(--shadow); margin-bottom: 9px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hero-brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+  .hero h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; flex: 0 0 auto; }
+  .hero p { margin: 0; font-size: 11.5px; color: #dbeafe; }
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px;
+  }
+  .kpi {
+    background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px; padding: 5px 3px; text-align: center; min-width: 0;
+  }
+  .kpi strong { display: block; font-size: 15px; font-weight: 800; color: #fde68a; line-height: 1.2; }
+  .kpi span { display: block; font-size: 10px; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .btn {
+    min-height: 44px; padding: 0 14px; border-radius: 11px; border: 0;
+    font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    transition: transform .08s ease, opacity .12s ease;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn-amber { background: #f59e0b; color: #0f172a; }
+  .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
+  .btn-ghost.active { background: #f59e0b; color: #0f172a; border-color: transparent; }
+  .hero-actions .btn { padding: 0 12px; white-space: nowrap; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--line); }
+  .btn-danger { background: var(--danger-weak); color: var(--danger); border: 1px solid transparent; }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 9px; margin-bottom: 9px;
+    box-shadow: var(--shadow); min-width: 0;
+  }
+  .tabs {
+    display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none;
+    margin-bottom: 7px; min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 1 0 auto; min-height: 44px; padding: 0 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--muted);
+    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .search-row { display: flex; gap: 6px; align-items: center; }
+  .search-row .input { flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 13.5px; padding: 8px 11px; }
+  .search-chip { flex: 0 0 auto; min-height: 44px; padding: 0 12px; border-radius: 11px; font-size: 13px; }
+  .filter-toggle {
+    flex: 0 0 auto; min-height: 44px; padding: 0 11px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .filter-toggle.active, .filter-toggle[aria-expanded="true"] { border-color: var(--primary); color: var(--primary); background: var(--primary-weak); }
+  .filter-panel { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .filter-panel.open { display: block; }
+  .filter-label { font-size: 11px; font-weight: 700; color: var(--muted); margin: 0 0 5px; }
+  .chips-scroll {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px;
+    scrollbar-width: none; min-width: 0;
+  }
+  .chips-scroll::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+    font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
+  .chip.hot { color: var(--danger); border-color: var(--danger); font-weight: 800; }
+  .chip.hot.active { background: var(--danger-weak); color: var(--danger); border-color: var(--danger); }
+  .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .region-pair { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .filter-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+  .hint-txt { font-size: 11px; color: var(--muted); }
+  .label-sub { font-weight: 600; color: var(--muted); font-size: 11px; }
+  .field-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .result-line {
+    display: flex; justify-content: space-between; align-items: center; gap: 4px 10px;
+    flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 0 2px 7px;
+  }
+  .result-line strong { color: var(--text); font-size: 13px; }
+  .inq-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .inq-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+  .mini-btn {
+    min-height: 30px; padding: 0 9px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--card); color: var(--text); font-family: inherit;
+    font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .mini-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .mini-btn.danger { color: var(--danger); background: var(--danger-weak); border-color: transparent; }
+  .input, .select, .textarea {
+    width: 100%; min-height: 44px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+    font-family: inherit; font-size: 14px; padding: 10px 12px;
+  }
+  .textarea { min-height: 80px; resize: vertical; }
+  .toggle-pill {
+    min-height: 44px; padding: 0 12px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--muted);
+    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .toggle-pill.active { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
+  details.opt-more { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); }
+  details.opt-more summary {
+    cursor: pointer; list-style: none; padding: 11px 12px; font-size: 13px; font-weight: 700;
+    color: var(--muted); min-height: 44px; display: flex; align-items: center;
+    justify-content: space-between; gap: 8px;
+  }
+  details.opt-more summary::-webkit-details-marker { display: none; }
+  details.opt-more summary::after { content: "▼"; font-size: 10px; transition: transform .15s ease; flex: 0 0 auto; }
+  details.opt-more[open] summary::after { transform: rotate(180deg); }
+  details.opt-more .opt-body { padding: 0 11px 12px; display: flex; flex-direction: column; gap: 10px; }
+  details.opt-more details.opt-more { background: var(--card); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .filters { grid-template-columns: 1fr 1fr; }
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 15px;
+    padding: 14px; display: flex; flex-direction: column; gap: 7px;
+    box-shadow: var(--shadow); cursor: pointer; text-align: left; width: 100%;
+    transition: transform .08s ease;
+  }
+  .card:active { transform: scale(0.99); }
+  .card.closed { opacity: 0.62; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .tag {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    background: var(--primary-weak); color: var(--primary);
+  }
+  .tag.urgent { background: var(--danger-weak); color: var(--danger); }
+  .tag.pay { background: var(--ok-weak); color: var(--ok); }
+  .tag.rain { background: var(--sky-weak); color: var(--sky); }
+  .card-weather {
+    font-size: 12px; font-weight: 700; color: var(--sky); background: var(--sky-weak);
+    padding: 6px 9px; border-radius: 9px; border: 1px solid transparent;
+  }
+  .card-weather.outdoor { border-color: var(--sky); }
+  .tag.talent { background: var(--ok-weak); color: var(--ok); }
+  .tag.public { background: var(--public-weak); color: var(--public); }
+  .tag.turnkey { background: var(--accent-weak); color: var(--accent); }
+  .tag.equip { background: #e0f2fe; color: #0369a1; }
+  .tag.food { background: #ffedd5; color: #c2410c; }
+  .tag.sample { background: var(--card-2); color: var(--muted); border: 1px dashed var(--line); }
+  .tag.closed { background: var(--line); color: var(--muted); }
+  .tag.venue-in { background: var(--public-weak); color: var(--public); }
+  .tag.venue-out { background: var(--ok-weak); color: var(--ok); }
+  .tag.venue-mix { background: var(--accent-weak); color: var(--accent); }
+  .card-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--text); }
+  .card-meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  .card-gear { font-size: 12px; color: var(--text); background: var(--card-2); padding: 6px 9px; border-radius: 9px; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-top: 2px; gap: 8px; }
+  .pay { font-weight: 800; color: var(--primary); font-size: 13px; }
+  .empty {
+    grid-column: 1 / -1; text-align: center; padding: 40px 16px;
+    background: var(--card); border: 1px dashed var(--line); border-radius: 16px; color: var(--muted);
+  }
+  .notice-bar {
+    font-size: 12px; color: var(--muted); background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 14px;
+  }
+
+  .backdrop {
+    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.55);
+    display: none; align-items: flex-end; justify-content: center; z-index: 50;
+    padding: 0;
+  }
+  .backdrop.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+    background: var(--card); color: var(--text);
+    border-radius: 22px 22px 0 0; padding: 16px 14px calc(20px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  @media (min-width: 720px) {
+    .backdrop { align-items: center; padding: 16px; }
+    .sheet { border-radius: 20px; max-width: 600px; }
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sheet-title { margin: 0; font-size: 17px; font-weight: 800; }
+  .icon-btn {
+    min-width: 44px; min-height: 44px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--card-2); color: var(--text); font-size: 16px; cursor: pointer;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 380px) { .two-col { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg.seg-2x2 { grid-template-columns: repeat(2, 1fr); }
+  .seg.seg-3 { grid-template-columns: repeat(3, 1fr); }
+  .seg-btn {
+    min-height: 44px; border-radius: 11px; border: 1px solid var(--line);
+    background: var(--card-2); color: var(--muted); font-family: inherit;
+    font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0 4px; line-height: 1.25;
+  }
+  .seg-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .parse-box {
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .detail-box {
+    background: var(--card-2); border-radius: 12px; padding: 12px;
+    font-size: 14px; display: flex; flex-direction: column; gap: 6px;
+  }
+  #dSummary { white-space: pre-wrap; line-height: 1.65; }
+  .inq-item {
+    background: var(--card-2); border: 1px solid var(--line);
+    border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 3px;
+    font-size: 13px;
+  }
+  .pick-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pick-chip {
+    min-height: 40px; padding: 0 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+    font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .pick-chip.active { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
+  .pick-chip.quick.on { background: var(--danger-weak); color: var(--danger); border-color: var(--danger); font-weight: 800; }
+  .pick-chip.quick.on.blue { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
+  .pick-chip.quick.on.green { background: var(--ok-weak); color: var(--ok); border-color: var(--ok); }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); background: #0f172a; color: #fff;
+    padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity .18s ease; z-index: 90;
+    max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; }
+  .guide-row { background: var(--card-2); border-radius: 12px; padding: 11px; font-size: 13px; }
+  .guide-row strong { display: block; margin-bottom: 4px; }
+  .check-line { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; min-height: 44px; cursor: pointer; }
+  .check-line input { width: 20px; height: 20px; }
+
+  /* ── 일정 달력 ── */
+  .days-badge { font-size: 11.5px; font-weight: 800; color: var(--primary); background: var(--primary-weak); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .sched-split { display: flex; flex-direction: column; gap: 6px; }
+  .sched-line { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; align-items: center; }
+  .sched-tag { font-size: 12px; font-weight: 800; color: var(--text); text-align: center; }
+  .sched-line .input { min-height: 42px; padding: 6px 8px; font-size: 13px; }
+  .legacy-sched { font-size: 12px; color: var(--muted); background: var(--card-2); border: 1px dashed var(--line); border-radius: 9px; padding: 7px 9px; }
+  .sched-preview { font-size: 12px; color: var(--primary); font-weight: 700; min-height: 0; }
+
+  /* ── 턴키 파트별 전문가 사양 힌트 ── */
+  .tk-hints { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+  .tk-hint { background: var(--card-2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 10px; display: flex; flex-direction: column; gap: 5px; }
+  .tk-hint-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+  .tk-hint-head strong { font-size: 13px; color: var(--primary); }
+  .tk-hint-sub { font-size: 11px; color: var(--muted); }
+  .tk-hint-list { margin: 0; padding-left: 16px; font-size: 12px; color: var(--text); display: flex; flex-direction: column; gap: 2px; }
+  .tk-hint .mini-btn { align-self: flex-start; }
+
+  /* ── 월별 축제 탭 ── */
+  .month-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin-bottom: 8px; }
+  .month-chip { min-height: 40px; padding: 0 2px; border-radius: 10px; border: 1px solid var(--line); background: var(--card-2); color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .month-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .fest-tools .select { flex: 0 0 92px; width: 92px; min-height: 44px; font-size: 13px; padding: 8px 6px; }
+  .fest-tools .toggle-pill { flex: 0 0 auto; }
+  .fest-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 720px) { .fest-list { grid-template-columns: 1fr; } }
+  .fest-card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 13px 14px; display: flex; flex-direction: column; gap: 7px; box-shadow: var(--shadow); text-align: left; min-width: 0; }
+  .tag.confirmed { background: var(--ok-weak); color: var(--ok); }
+  .tag.expected { background: var(--accent-weak); color: var(--accent); }
+  .fest-card .card-meta { flex-direction: column; gap: 2px; }
+  .fest-tip { font-size: 12px; color: var(--text); background: var(--accent-weak); border-radius: 9px; padding: 7px 9px; line-height: 1.5; }
+  .fest-tip strong { display: block; font-size: 11.5px; color: var(--accent); margin-bottom: 2px; }
+  .fest-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fest-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card-2); color: var(--primary); font-size: 12.5px; font-weight: 700; text-decoration: none; }
+  .fest-loading { grid-column: 1 / -1; text-align: center; padding: 32px 16px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-brand">
+        <h1>큐 온</h1>
+        <p>전국 행사 입찰·인력·장비 올인원</p>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><strong id="kpiOpen">0</strong><span>모집중</span></div>
+      <div class="kpi"><strong id="kpiUrgent">0</strong><span>급구</span></div>
+      <div class="kpi"><strong id="kpiTurnkey">0</strong><span>턴키</span></div>
+      <div class="kpi"><strong id="kpiPublic">0</strong><span>입찰 정보</span></div>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-amber" id="openComposeBtn">+ 글 올리기</button>
+      <button type="button" class="btn btn-ghost" id="openGuideBtn">현장 용어</button>
+      <button type="button" class="btn btn-ghost" id="festTabBtn" aria-pressed="false">📅 월별 축제</button>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="tabs" id="kindTabs" role="tablist" aria-label="글 종류">
+      <button type="button" class="tab active" data-kind="all" role="tab" aria-selected="true">전체</button>
+      <button type="button" class="tab" data-kind="recruit" role="tab" aria-selected="false">인력·턴키</button>
+      <button type="button" class="tab" data-kind="equip" role="tab" aria-selected="false">장비</button>
+      <button type="button" class="tab" data-kind="food" role="tab" aria-selected="false">푸드</button>
+      <button type="button" class="tab" data-kind="public" role="tab" aria-selected="false">입찰</button>
+    </div>
+    <div class="search-row" id="searchRow">
+      <input type="search" class="input" id="searchInput" placeholder="지역·콘솔·역할 검색" aria-label="검색">
+      <button type="button" class="chip hot search-chip" id="urgentChip" aria-pressed="false">급구</button>
+      <button type="button" class="filter-toggle" id="filterToggleBtn" aria-expanded="false" aria-controls="filterPanel">필터 ▾</button>
+    </div>
+    <div class="filter-panel" id="filterPanel">
+      <div class="filter-label">분야</div>
+      <div class="chips-scroll" id="catChips" aria-label="분야 필터"></div>
+      <div class="filters">
+        <select class="select" id="levelSelect" aria-label="역할 필터">
+          <option value="전체">전체 역할</option>
+          <option value="턴키(일괄)">턴키(일괄)</option>
+          <option value="총감독">총감독</option>
+          <option value="무대감독(SM)·조감독(AD)">무대감독(SM)·조감독(AD)</option>
+          <option value="음향감독">음향감독</option>
+          <option value="조명감독">조명감독</option>
+          <option value="LED·영상감독">LED·영상감독</option>
+          <option value="중계감독(PD·TD)">중계감독(PD·TD)</option>
+          <option value="드론·항공촬영">드론·항공촬영</option>
+          <option value="설치·철거 크루">설치·철거 크루</option>
+          <option value="운행·장비 기사">운행·장비 기사</option>
+          <option value="진행·MC·공연">진행·MC·공연</option>
+          <option value="악기·백라인">악기·백라인</option>
+          <option value="경호·안전·주차">경호·안전·주차</option>
+          <option value="장비·렌탈 공급">장비·렌탈 공급</option>
+          <option value="입점·셀러">입점·셀러</option>
+          <option value="기타">기타</option>
+        </select>
+        <div class="region-pair">
+          <select class="select" id="sidoSelect" aria-label="시·도 필터">
+            <option value="전체">시·도 전체</option>
+          </select>
+          <select class="select" id="sggSelect" aria-label="시·군·구 필터">
+            <option value="전체">시·군·구 전체</option>
+          </select>
+        </div>
+        <select class="select" id="sortSelect" aria-label="정렬">
+          <option value="urgent">급구·최신순</option>
+          <option value="latest">최신순</option>
+        </select>
+        <select class="select" id="paySelect" aria-label="결제 조건 필터">
+          <option value="전체">결제 조건 전체</option>
+          <option value="당일·익일 지급">당일·익일 지급</option>
+          <option value="행사 후 1주">행사 후 1주</option>
+          <option value="익월말">익월말</option>
+          <option value="세금계산서">세금계산서</option>
+          <option value="2.2% 원천징수">2.2% 원천징수</option>
+        </select>
+      </div>
+      <div class="filter-tools">
+        <button type="button" class="toggle-pill" id="hideClosedBtn" aria-pressed="false">마감 숨기기</button>
+        <button type="button" class="toggle-pill" id="myPostsBtn" aria-pressed="false">내 글</button>
+        <button type="button" class="toggle-pill" id="myInqBtn" aria-pressed="false">내 지원</button>
+        <button type="button" class="toggle-pill" id="resetFiltersBtn">필터 초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="result-line" id="resultLine">
+    <span><strong id="resultCount">0</strong>건 표시 <span id="resultSummary"></span></span>
+    <span id="activeFilterHint"></span>
+  </div>
+
+  <section class="grid" id="listGrid"></section>
+
+  <!-- 📅 월별 축제 (메인 목록과 완전 분리된 별도 탭, 데이터는 탭을 열 때만 lazy 로드) -->
+  <section id="festivalSection" style="display:none;" aria-label="월별 축제">
+    <div class="panel">
+      <div class="field-head" style="margin-bottom:7px;">
+        <div><strong style="font-size:15px;">📅 전국 월별 축제</strong> <span class="hint-txt" id="festMetaLine">2027 캘린더</span></div>
+        <button type="button" class="btn btn-secondary" id="festBackBtn" style="min-height:40px;padding:0 12px;font-size:12.5px;flex:0 0 auto;">← 목록으로</button>
+      </div>
+      <div class="month-grid" id="festMonthChips" role="group" aria-label="월 선택"></div>
+      <div class="search-row fest-tools">
+        <select class="select" id="festSido" aria-label="시·도 선택">
+          <option value="전체">시·도 전체</option>
+        </select>
+        <input type="search" class="input" id="festSearch" placeholder="축제명·지역 검색" aria-label="축제 검색">
+        <button type="button" class="toggle-pill" id="festConfirmedBtn" aria-pressed="false">2027 확정만</button>
+      </div>
+      <div class="result-line" style="margin:8px 2px 0;">
+        <span><strong id="festCount">0</strong>건 <span id="festCountAll" class="hint-txt"></span></span>
+        <span id="festActiveHint" class="hint-txt"></span>
+      </div>
+    </div>
+    <div class="fest-list" id="festList"></div>
+    <div class="notice-bar" id="festNote">
+      • <strong>출처:</strong> 공공데이터포털 전국문화축제표준데이터 · 문화체육관광부 지역축제 목록 · 지자체 공식 공고 (2026-12-28 수집)<br>
+      • <strong>매년 예정</strong>은 2026년 최근 회차 기준 일정이며, 2027년 일정이 발표되면 기간이 달라질 수 있습니다. 입찰·계약 전 공식 공고 원문에서 꼭 확인하세요.<br>
+      • <strong>활용 팁:</strong> 축제는 보통 개최 <strong>2~3개월 전</strong> 나라장터·지자체 입찰 공고와 업체 선정이 이뤄지므로, 카드의 준비 팁을 보고 미리 영업·견적을 준비하세요.
+    </div>
+  </section>
+
+  <footer class="notice-bar">
+    • <strong>행사 입찰 정보 원칙:</strong> 계약·입찰은 반드시 나라장터 등 공식 절차로 진행하며, 이 보드는 공개 공고 정보 요약 및 파트너·인력 탐색용입니다.<br>
+    • <strong>개인정보 보호:</strong> 지원·문의 연락처는 작성자 본인과 소유자만 열람할 수 있습니다. 운영 문의는 스토어의 <strong>내 메이커 프로필</strong>을 이용해 주세요.
+  </footer>
+</div>
+
+<!-- 글 올리기 시트 -->
+<div class="backdrop" id="composeBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="composeTitle">글 올리기</h2>
+      <button type="button" class="icon-btn" id="closeComposeBtn" aria-label="닫기">✕</button>
+    </div>
+
+    <form id="composeForm" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="seg seg-2x2" id="postKindSeg">
+        <button type="button" class="seg-btn active" data-val="recruit">인력·턴키 구인</button>
+        <button type="button" class="seg-btn" data-val="equip">장비·부대시설</button>
+        <button type="button" class="seg-btn" data-val="food">푸드트럭·입점</button>
+        <button type="button" class="seg-btn" data-val="public">행사 입찰 정보</button>
+      </div>
+      <div class="field">
+        <label class="label" for="fLevel">역할 *</label>
+        <select class="select" id="fLevel" required>
+          <option value="" disabled selected>역할을 선택하세요</option>
+          <option value="턴키(일괄)">턴키(일괄)</option>
+          <option value="총감독">총감독</option>
+          <option value="무대감독(SM)·조감독(AD)">무대감독(SM)·조감독(AD)</option>
+          <option value="음향감독">음향감독</option>
+          <option value="조명감독">조명감독</option>
+          <option value="LED·영상감독">LED·영상감독</option>
+          <option value="중계감독(PD·TD)">중계감독(PD·TD)</option>
+          <option value="드론·항공촬영">드론·항공촬영</option>
+          <option value="설치·철거 크루">설치·철거 크루</option>
+          <option value="운행·장비 기사">운행·장비 기사</option>
+          <option value="진행·MC·공연">진행·MC·공연</option>
+          <option value="악기·백라인">악기·백라인</option>
+          <option value="경호·안전·주차">경호·안전·주차</option>
+          <option value="장비·렌탈 공급">장비·렌탈 공급</option>
+          <option value="입점·셀러">입점·셀러</option>
+          <option value="기타">기타</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="fTitle">제목 *</label>
+        <input type="text" class="input" id="fTitle" required placeholder="예: 1월 대전 대학 축제 조명감독 급구">
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label class="label" for="fSido">지역 시·도</label>
+          <select class="select" id="fSido">
+            <option value="전국">전국</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="fSgg">시·군·구</label>
+          <select class="select" id="fSgg">
+            <option value="전체">전체/미정</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="fPlace">상세 장소명 <span class="label-sub">(선택)</span></label>
+        <input type="text" class="input" id="fPlace" placeholder="예: 킨텍스, 예술의전당, 충남대학교 대운동장">
+      </div>
+      <div class="field">
+        <div class="label">실내·야외 구분 <span class="label-sub">(탭해서 선택)</span></div>
+        <div class="seg seg-3" id="venueSeg">
+          <button type="button" class="seg-btn" data-val="실내" aria-pressed="false">실내</button>
+          <button type="button" class="seg-btn" data-val="야외" aria-pressed="false">야외</button>
+          <button type="button" class="seg-btn" data-val="실내+야외" aria-pressed="false">실내+야외</button>
+        </div>
+        <div class="pick-chips" id="venueTypeChips" style="display:none;"></div>
+      </div>
+      <div class="field" id="scheduleField">
+        <div class="field-head">
+          <label class="label" for="fStartDate">일정·시간 <span class="label-sub">(달력에서 날짜 선택)</span></label>
+          <span class="days-badge" id="fDaysBadge" style="display:none;"></span>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label class="label label-sub" for="fStartDate">시작일</label>
+            <input type="date" class="input" id="fStartDate">
+          </div>
+          <div class="field">
+            <label class="label label-sub" for="fEndDate">종료일</label>
+            <input type="date" class="input" id="fEndDate">
+          </div>
+        </div>
+        <div class="field" id="fTimeRangeWrap">
+          <label class="label label-sub" for="fTimeRange">시간 한 줄</label>
+          <input type="text" class="input" id="fTimeRange" placeholder="예: 08:00~21:00">
+        </div>
+        <label class="check-line" for="fSplitSchedule"><input type="checkbox" id="fSplitSchedule"> 설치·철거 일시 따로 입력</label>
+        <div class="sched-split" id="fSplitWrap" style="display:none;">
+          <div class="sched-line">
+            <span class="sched-tag">설치</span>
+            <input type="date" class="input" id="fSetupDate" aria-label="설치 날짜">
+            <input type="text" class="input" id="fSetupTime" placeholder="예: 14:00~22:00" aria-label="설치 시간">
+          </div>
+          <div class="sched-line">
+            <span class="sched-tag">철거</span>
+            <input type="date" class="input" id="fTeardownDate" aria-label="철거 날짜">
+            <input type="text" class="input" id="fTeardownTime" placeholder="예: 07:00~12:00" aria-label="철거 시간">
+          </div>
+        </div>
+        <div class="legacy-sched" id="fScheduleLegacy" style="display:none;"></div>
+        <div class="sched-preview" id="fSchedulePreview"></div>
+        <input type="hidden" id="fSchedule" value="">
+      </div>
+      <div class="field" id="payField">
+        <label class="label" id="fPayLabel" for="fPay">금액·페이</label>
+        <input type="text" class="input" id="fPay" placeholder="예: 일 40만 원 / 견적 협의">
+      </div>
+      <div class="field" id="dutyField" style="display:none;">
+        <label class="label" for="fDuty" id="fDutyLabel">담당 역할/업무</label>
+        <textarea class="textarea" id="fDuty" style="min-height:66px;" placeholder="개·폐막식 총괄, 큐시트·대본·리허설 지휘 등 — 세부 조건은 상담·협의 후 계약서 확정"></textarea>
+      </div>
+      <div class="field" id="turnkeyField" style="display:none;">
+        <div class="label">필요 파트 선택 <span class="label-sub">(7파트 · 여러 개 선택)</span></div>
+        <div class="pick-chips" id="turnkeyPartChips"></div>
+        <div class="tk-hints" id="turnkeyHints"></div>
+      </div>
+
+      <div class="field" id="quickField">
+        <div class="label">빠른 조건 (탭해서 선택)</div>
+        <div class="pick-chips" id="quickChips"></div>
+      </div>
+      <div class="field" id="extraPayField" style="display:none;">
+        <div class="label">추가 수당 (탭해서 선택) <span class="label-sub">현장 인력</span></div>
+        <div class="pick-chips" id="extraPayChips"></div>
+      </div>
+      <div class="field" id="scopeField">
+        <div class="label">투입 범위 <span class="label-sub">(하나 선택)</span></div>
+        <div class="pick-chips" id="scopeChips"></div>
+        <label class="check-line" for="fScopeTransport"><input type="checkbox" id="fScopeTransport"> 창고 상차·운행·복귀 포함 <span class="label-sub">(추가 선택)</span></label>
+      </div>
+      <div class="field" id="layerField">
+        <div class="label">레이어(고소) 작업</div>
+        <div class="seg seg-3" id="layerSeg">
+          <button type="button" class="seg-btn active" data-val="없음">없음</button>
+          <button type="button" class="seg-btn" data-val="있음(사전 고지)">있음(사전 고지)</button>
+          <button type="button" class="seg-btn" data-val="해당 없음">해당 없음</button>
+        </div>
+      </div>
+
+      <details class="opt-more" id="optMore">
+        <summary id="optMoreSummary">세부 조건 더 입력 (선택)</summary>
+        <div class="opt-body">
+          <div class="two-col">
+            <div class="field">
+              <label class="label" for="fCat">분야</label>
+              <select class="select" id="fCat">
+                <option value="턴키(일괄)">턴키(일괄)</option>
+                <option value="총감독">총감독</option>
+                <option value="무대감독(SM)">무대감독(SM)</option>
+                <option value="음향">음향</option>
+                <option value="조명">조명</option>
+                <option value="무대·트러스">무대·트러스</option>
+                <option value="LED(영상)">LED(영상)</option>
+                <option value="중계">중계</option>
+                <option value="특수효과">특수효과</option>
+                <option value="경호·안전·주차">경호·안전·주차</option>
+                <option value="안전·가설·펜스">안전·가설·펜스</option>
+                <option value="발전차·발전기">발전차·발전기</option>
+                <option value="천막·집기·미니트러스">천막·집기·미니트러스</option>
+                <option value="에어조형물·물놀이">에어조형물·물놀이</option>
+                <option value="전시·행사 부스">전시·행사 부스</option>
+                <option value="화장실·냉난방기">화장실·냉난방기</option>
+                <option value="푸드트럭·입점">푸드트럭·입점</option>
+                <option value="사진·영상·드론">사진·영상·드론</option>
+                <option value="드론·항공촬영">드론·항공촬영</option>
+                <option value="진행·MC·공연">진행·MC·공연</option>
+                <option value="악기·백라인 세팅/철수">악기·백라인 세팅/철수</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="fPayTiming">💳 결제·입금 조건</label>
+              <select class="select" id="fPayTiming">
+                <option value="">미지정</option>
+                <option value="당일지급">당일지급</option>
+                <option value="익일지급">익일지급</option>
+                <option value="행사 후 1주">행사 후 1주</option>
+                <option value="익월말">익월말</option>
+                <option value="협의">협의</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="gearField">
+            <label class="label" for="fGear">장비 · 콘솔 · 기본기</label>
+            <input type="text" class="input" id="fGear" list="gearList" placeholder="역할을 선택하면 맞춤 입력 안내가 표시됩니다">
+            <datalist id="gearList"></datalist>
+            <div class="pick-chips" id="gearChips"></div>
+          </div>
+          <div class="field">
+            <div class="label">현장 조건 배지</div>
+            <div class="pick-chips" id="perkChips"></div>
+          </div>
+          <div class="field">
+            <label class="label" for="fWeather">🌧️ 우천·취소 기준</label>
+            <select class="select" id="fWeather">
+              <option value="">미지정</option>
+              <option value="우천 시에도 진행">우천 시에도 진행</option>
+              <option value="전일 취소 시 50%">전일 취소 시 50%</option>
+              <option value="설치 전 0% · 철수비 별도">설치 전 0% · 철수비 별도</option>
+              <option value="협의">협의</option>
+              <option value="__custom__">직접 입력</option>
+            </select>
+          </div>
+          <div class="field" id="fWeatherCustomWrap" style="display:none;">
+            <label class="label" for="fWeatherText">우천·취소 기준 직접 입력</label>
+            <input type="text" class="input" id="fWeatherText" placeholder="예: 우천 시 30% 위약금, 강풍 시 취소">
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label class="label" for="fOrg">업체 · 팀 · 기관명</label>
+              <input type="text" class="input" id="fOrg" placeholder="예: OO시스템">
+            </div>
+            <div class="field">
+              <label class="label" for="fContact">연락 안내</label>
+              <input type="text" class="input" id="fContact" placeholder="예: 지원하기로 문의 남김">
+            </div>
+          </div>
+          <div class="field" id="officialUrlWrap" style="display:none;">
+            <label class="label" for="fUrl">공식 공고 원문 링크 (나라장터·기관 홈페이지)</label>
+            <input type="url" class="input" id="fUrl" placeholder="https://www.g2b.go.kr/...">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label class="label" for="fSummary">상세 내용 (5단 공고문)</label>
+              <button type="button" class="mini-btn" id="fillTemplateBtn">5단 틀 넣기</button>
+            </div>
+            <textarea class="textarea" id="fSummary" placeholder="1. 행사 소개 · 2. 담당 역할/작업 조건 · 3. 우대 경력 · 4. 대우·정산 · 5. 진행 방식(미팅 후 계약서 작성)&#10;비워 두면 입력값으로 5단 공고문을 자동으로 정리합니다."></textarea>
+            <div class="hint-txt">행사 소개 · 역할/조건 · 우대 · 대우/정산 · 미팅 후 계약서 작성 순서로 정리됩니다.</div>
+          </div>
+          <div class="hint-txt">신뢰도 높은 매칭(허위·먹튀 방지)을 위해 작성자의 실명·소속·업무용 연락처 표기는 선택적으로 권장합니다.</div>
+          <details class="opt-more" id="pasteMore">
+            <summary>자유 양식 글 붙여넣기 (자동 정리)</summary>
+            <div class="opt-body">
+              <textarea class="textarea" id="pasteBox" placeholder="올라온 구인·장비·입점·공고 글을 자유 양식 그대로 붙여넣고 '자동 채우기'를 눌러 보세요."></textarea>
+              <button type="button" class="btn btn-secondary" id="parseBtn">자동 채우기</button>
+            </div>
+          </details>
+        </div>
+      </details>
+      <button type="submit" class="btn btn-primary" id="composeSubmitBtn">등록하기</button>
+    </form>
+  </div>
+</div>
+
+<!-- 상세 시트 -->
+<div class="backdrop" id="detailBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="dTitle">상세 정보</h2>
+      <button type="button" class="icon-btn" id="closeDetailBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="badges" id="dBadges"></div>
+    <div class="detail-box" id="dMeta"></div>
+    <div class="detail-box" id="dSummary"></div>
+    <div class="notice-bar" id="dSampleNote" style="display:none;margin-top:0;">※ 예시 글이에요. 실제 공고·구인이 아닌 서비스 구성 안내용 샘플입니다.</div>
+    <div id="dOfficialWrap" style="display:none;">
+      <div class="badges" id="dDomainBadge" style="margin-bottom:6px;"></div>
+      <a class="btn btn-secondary" id="dOfficialLink" href="https://www.g2b.go.kr/" target="_blank" rel="noopener" style="width:100%;">공식 공고 원문 열기 ↗</a>
+    </div>
+
+    <button type="button" class="btn btn-secondary" id="copyLinkBtn" style="width:100%;">🔗 이 글 링크 복사</button>
+
+    <div class="field" id="inqListWrap" style="display:none;">
+      <div class="label" id="inqListTitle">접수된 지원 · 문의</div>
+      <div id="inqList" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+
+    <div class="notice-bar" id="inqClosedNote" style="display:none;margin-top:0;">섭외가 마감된 글이에요. 새 지원·문의를 받지 않습니다.</div>
+
+    <form id="inqForm" class="parse-box">
+      <div class="label">지원 · 문의 남기기 (연락처는 작성자·소유자만 열람)</div>
+      <div class="two-col">
+        <input type="text" class="input" id="iName" required placeholder="성함 / 팀명">
+        <input type="text" class="input" id="iRole" placeholder="포지션 (예: 조명감독·SM·드론 촬영)">
+      </div>
+      <input type="text" class="input" id="iContact" required placeholder="회신 연락 수단 (업무용 번호·이메일 등)">
+      <input type="text" class="input" id="iMemo" placeholder="나이 / 성별 / 거주지 / 경력 · 가능 콘솔·스킬">
+      <button type="submit" class="btn btn-primary">지원 · 문의 보내기</button>
+    </form>
+
+    <div class="hero-actions" id="manageRow" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- 가이드 시트 -->
+<div class="backdrop" id="guideBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="guideTitle">현장 용어 · 이용 기준</h2>
+      <button type="button" class="icon-btn" id="closeGuideBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="guide-row">
+      <strong>역할 체계 (현장 표준)</strong>
+      <span>• <b>턴키(일괄)</b>: 7파트(무대·레이어·트러스·음향·조명·LED·영상·중계) 통합 팀<br>
+      • <b>총감독</b>: 개·폐막식·대형 행사 연출·전체 지휘<br>
+      • <b>무대감독(SM)·조감독(AD)</b>: 큐시트·무대 전환·출연진·현장 진행 총괄<br>
+      • <b>음향감독</b>: FOH / 모니터 / IEM / 콘솔(Yamaha CL·QL, Behringer WING, Midas M32 등)<br>
+      • <b>조명감독</b>: DMX 패치·씬/큐·콘솔(Avolites Titan, grandMA2·MA3 등)<br>
+      • <b>LED·영상감독</b>: LED 월·NovaStar·vMix/Resolume 송출<br>
+      • <b>중계감독(PD·TD)</b>: 스위처(ATEM/vMix)·카메라·SDI/광케이블·인터컴<br>
+      • <b>드론·항공촬영</b>: 드론 항공촬영·비행·야간비행 특별승인·초경량비행장치사용사업<br>
+      • <b>설치·철거 크루</b>: 셋업·철거·보조·케이블 정리(팔자 감기)<br>
+      • <b>운행·장비 기사</b>: 창고 상차·운행·하차·복귀(자가용 흰 번호판 / 영업용 노란 번호판 · 화물운송종사자격은 영업용만)<br>
+      • <b>진행·MC·공연</b> / <b>악기·백라인</b> / <b>경호·안전·주차</b> / <b>기타</b><br>
+      • <b>장비·렌탈 공급</b>: 발전차·천막·집기·전시 부스·안전펜스·화장실·냉난방기·에어조형물 등 부대시설 렌탈<br>
+      • <b>입점·셀러</b>: 푸드트럭·케이터링·플리마켓·체험부스 입점 파트너</span>
+    </div>
+    <div class="guide-row">
+      <strong>실내 · 야외 구분과 행사장 유형</strong>
+      <span>• <b>실내</b>: 공연장·아트센터(예술의전당 등) / 컨벤션·전시센터(코엑스·킨텍스 등) / 호텔·연회장 / 강당·체육관<br>
+      • <b>야외</b>: 광장·공원 / 운동장·캠퍼스(대학 축제·대동제) / 거리·도로 / 야외무대·상설<br>
+      • <b>실내+야외</b>: 컨벤션+광장 / 캠퍼스·복합 — 글 올리기에서 구분을 고르면 목록·상세에 배지로 표시됩니다.</span>
+    </div>
+    <div class="guide-row">
+      <strong>투입 범위 · 레이어(고소) 작업 · 5단 공고문</strong>
+      <span>• <b>투입 범위</b>: 풀타임(설치·오퍼·철거) / 설치·철거 포함 / 몸만 출근(오퍼·진행만) / 설치만 / 철거만 중 <b>하나</b> + 원하면 <b>창고 상차·운행·복귀 포함</b> 추가 선택<br>
+      • <b>레이어(고소) 작업</b>: 없음 / 있음(사전 고지) / 해당 없음 — 안전벨트·안전화 등 준비물 확인<br>
+      • <b>5단 공고문</b>: ① 행사 소개 ② 역할/조건 ③ 우대 ④ 대우/정산 ⑤ 진행 방식(미팅 후 계약서 작성)</span>
+    </div>
+    <div class="guide-row">
+      <strong>급구 · 💳 결제 조건 · 🌧️ 우천·취소 기준</strong>
+      <span>• <b>급구</b>: 당일·전날 노쇼 등으로 인력이 급히 필요한 글. 기본 정렬(급구·최신순)에서 상단에 먼저 보입니다.<br>
+      • <b>💳 결제 조건</b>: 당일지급·익일지급·행사 후 1주·익월말·협의 및 세금계산서·2.2% 원천징수 여부<br>
+      • <b>🌧️ 우천·취소 기준</b>: 우천 시 진행 여부, 취소·대기료(철수비) 기준을 미리 확인하세요.</span>
+    </div>
+    <div class="guide-row">
+      <strong>원천징수 · 지급 기준 안내 (소득세법 개정)</strong>
+      <span><b>지급일 기준</b>으로 일반 인적용역 사업소득 원천징수세율(지방소득세 포함)이 <b>2026년 12월 31일까지 3.3%</b>, <b>2027년 1월 1일부터 2.2%</b>로 인하됩니다(법률 제22151호). 단, 의료보건·보험모집인·방문판매·음료품 계약배달 판매원은 3.3%가 유지됩니다.</span>
+    </div>
+    <div class="guide-row">
+      <strong>드론·항공촬영 안전 기준 (필수)</strong>
+      <span>영리 드론 촬영은 <b>초경량비행장치사용사업</b> 등록이 필요하며, <b>야외·야간 드론 촬영은 관계 기관(국토교통부·드론원스톱 등)으로부터 야간비행 특별승인 및 비행·항공촬영 허가를 사전 취득한 팀만 촬영을 허가</b>합니다.</span>
+    </div>
+    <div class="guide-row">
+      <strong>운행·장비 기사 차량·자격 기준</strong>
+      <span>• <b>자가용(흰 번호판)</b>: 개인·법인사업자가 자기(소속) 장비를 운송 → <b>화물운송종사자격 불필요</b>(차종별 1종 면허만). 단, 운행경비·기름값 포함 대가를 받고 남의 장비를 운송·임대하면 불법 유상운송(화물자동차 운수사업법 제56조).<br>
+      • <b>영업용(노란 번호판)</b>: 용달·지입·화물 배차 등 유상 운송 → <b>화물운송종사자격 필수</b>(같은 법 제8조).<br>
+      • 현장은 감독·오퍼레이터가 상하차·운행·설치·철거·복귀를 겸하는 경우가 많고, 자체 차량이 부족하면 외부 영업용 화물·용달을 배차합니다(대형 렌탈사는 창고 관리·회사 차량 운행 정규직, 특수차량 기사 별도).</span>
+    </div>
+    <div class="guide-row">
+      <strong>경호·푸드트럭 법적 구분</strong>
+      <span>• <b>경호·행사 경비</b>(신변보호·질서유지): <b>경비업법</b> 허가업체 소속 필수 / 일반 주차·동선 안내 스태프와 구분<br>
+      • <b>푸드트럭</b>: 이동용 음식점 <b>영업신고증·보건증</b> 보유 및 전기·가스(발전차) 지원 여부 필수 확인</span>
+    </div>
+    <div class="guide-row">
+      <strong>행사 입찰 정보 안내 원칙</strong>
+      <span>지자체·문화재단·대학·준정부기관의 계약·투찰은 반드시 나라장터 등 공식 절차로 진행해야 합니다. 이 보드는 이미 공개된 공고의 요약과 공식 원문 링크를 공유해 파트너·인력을 찾는 정보 공간입니다.</span>
+    </div>
+    <div class="guide-row">
+      <strong>개인정보 보호 안내</strong>
+      <span>지원·문의 시 남기는 연락처는 해당 글 작성자와 앱 소유자만 열람할 수 있으며, 다른 열람자에게는 지원 건수와 본인 내역만 표시됩니다.</span>
+    </div>
+    <div class="guide-row">
+      <strong>문의 · 운영 안내</strong>
+      <span>스토어 버전은 각 사용자의 계정에서 독립적으로 저장됩니다. 앱 관련 문의는 스토어의 <b>내 메이커 프로필</b>을 이용해 주세요.</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const WEB_SITE_URL = "https://jabezbae.github.io/event-matching/";
+  const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
+  const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
+  const SGG = {
+    "서울": ["종로구", "중구", "용산구", "성동구", "광진구", "동대문구", "중랑구", "성북구", "강북구", "도봉구", "노원구", "은평구", "서대문구", "마포구", "양천구", "강서구", "구로구", "금천구", "영등포구", "동작구", "관악구", "서초구", "강남구", "송파구", "강동구"],
+    "경기": ["수원시", "성남시", "의정부시", "안양시", "부천시", "광명시", "평택시", "동두천시", "안산시", "고양시", "과천시", "구리시", "남양주시", "오산시", "시흥시", "군포시", "의왕시", "하남시", "용인시", "파주시", "이천시", "안성시", "김포시", "화성시", "광주시", "양주시", "포천시", "여주시", "연천군", "가평군", "양평군"],
+    "인천": ["중구", "동구", "미추홀구", "연수구", "남동구", "부평구", "계양구", "서구", "강화군", "옹진군"],
+    "부산": ["중구", "서구", "동구", "영도구", "부산진구", "동래구", "남구", "북구", "해운대구", "사하구", "금정구", "강서구", "연제구", "수영구", "사상구", "기장군"],
+    "대구": ["중구", "동구", "서구", "남구", "북구", "수성구", "달서구", "달성군", "군위군"],
+    "광주": ["동구", "서구", "남구", "북구", "광산구"],
+    "대전": ["동구", "중구", "서구", "유성구", "대덕구"],
+    "울산": ["중구", "남구", "동구", "북구", "울주군"],
+    "세종": ["세종시"],
+    "강원": ["춘천시", "원주시", "강릉시", "동해시", "태백시", "속초시", "삼척시", "홍천군", "횡성군", "영월군", "평창군", "정선군", "철원군", "화천군", "양구군", "인제군", "고성군", "양양군"],
+    "충북": ["청주시", "충주시", "제천시", "보은군", "옥천군", "영동군", "증평군", "진천군", "괴산군", "음성군", "단양군"],
+    "충남": ["천안시", "공주시", "보령시", "아산시", "서산시", "논산시", "계룡시", "당진시", "금산군", "부여군", "서천군", "청양군", "홍성군", "예산군", "태안군"],
+    "전북": ["전주시", "군산시", "익산시", "정읍시", "남원시", "김제시", "완주군", "진안군", "무주군", "장수군", "임실군", "순창군", "고창군", "부안군"],
+    "전남": ["목포시", "여수시", "순천시", "나주시", "광양시", "담양군", "곡성군", "구례군", "고흥군", "보성군", "화순군", "장흥군", "강진군", "해남군", "영암군", "무안군", "함평군", "영광군", "장성군", "완도군", "진도군", "신안군"],
+    "경북": ["포항시", "경주시", "김천시", "안동시", "구미시", "영주시", "영천시", "상주시", "문경시", "경산시", "의성군", "청송군", "영양군", "영덕군", "청도군", "고령군", "성주군", "칠곡군", "예천군", "봉화군", "울진군", "울릉군"],
+    "경남": ["창원시", "진주시", "통영시", "사천시", "김해시", "밀양시", "거제시", "양산시", "의령군", "함안군", "창녕군", "고성군", "남해군", "하동군", "산청군", "함양군", "거창군", "합천군"],
+    "제주": ["제주시", "서귀포시"]
+  };
+  const LEGACY_SIDO = {
+    "서울·수도권": ["서울", "경기", "인천"],
+    "대전·충청": ["대전", "세종", "충북", "충남"],
+    "대구·경북": ["대구", "경북"],
+    "부산·경남": ["부산", "울산", "경남"],
+    "광주·전라": ["광주", "전북", "전남"],
+    "강원·제주": ["강원", "제주"],
+    "전국": []
+  };
+  function parseRegion(r) {
+    const v = (r || "").trim();
+    if (!v) return { sido: "", sgg: "", legacy: "" };
+    if (Object.prototype.hasOwnProperty.call(LEGACY_SIDO, v)) return { sido: v, sgg: "", legacy: v };
+    const sp = v.indexOf(" ");
+    const sd = sp > 0 ? v.slice(0, sp) : v;
+    const sg = sp > 0 ? v.slice(sp + 1).trim() : "";
+    if (SIDO_LIST.indexOf(sd) >= 0) return { sido: sd, sgg: sg, legacy: "" };
+    if (LEGACY_SIDO[sd]) return { sido: sd, sgg: sg, legacy: sd };
+    return { sido: sd, sgg: sg, legacy: "" };
+  }
+  function regionMatchesSido(r, sido) {
+    const info = parseRegion(r);
+    if (info.legacy) return info.legacy === sido || (LEGACY_SIDO[info.legacy] || []).indexOf(sido) >= 0;
+    return info.sido === sido;
+  }
+  function regionMatchesSgg(r, sgg) {
+    if (!sgg || sgg === "전체" || sgg === "전체/미정") return true;
+    return parseRegion(r).sgg === sgg;
+  }
+  function composeRegion(sido, sgg) {
+    if (!sido || sido === "전국") return "전국";
+    if (SIDO_LIST.indexOf(sido) < 0 && LEGACY_SIDO[sido]) return sido;
+    if (sgg && sgg !== "전체" && sgg !== "전체/미정") return sido + " " + sgg;
+    return sido;
+  }
+  function fillSidoSelect(sel) {
+    if (!sel) return;
+    sel.textContent = "";
+    const all = el("option", "", sel.id === "sidoSelect" ? "시·도 전체" : "전국");
+    all.value = sel.id === "sidoSelect" ? "전체" : "전국";
+    sel.appendChild(all);
+    if (sel.id === "sidoSelect") {
+      const nat = el("option", "", "전국(지역무관)");
+      nat.value = "전국";
+      sel.appendChild(nat);
+    }
+    SIDO_LIST.forEach((sd) => { const o = el("option", "", sd); o.value = sd; sel.appendChild(o); });
+  }
+  function ensureLegacySido(v) {
+    const sel = $("fSido");
+    if (!sel || !v || Array.from(sel.options).some((o) => o.value === v)) return;
+    const o = el("option", "", v + " (기존 광역)");
+    o.value = v;
+    sel.appendChild(o);
+  }
+  function populateSgg(sel, sido, cur, filterMode) {
+    if (!sel) return;
+    sel.textContent = "";
+    const hasList = !!(sido && SIDO_LIST.indexOf(sido) >= 0 && SGG[sido]);
+    const baseVal = filterMode ? "전체" : "전체/미정";
+    const baseLabel = filterMode ? "시·군·구 전체" : "전체/미정";
+    const o0 = el("option", "", baseLabel); o0.value = baseVal; sel.appendChild(o0);
+    if (hasList) SGG[sido].forEach((sg) => { const o = el("option", "", sg); o.value = sg; sel.appendChild(o); });
+    const ok = cur && Array.from(sel.options).some((o) => o.value === cur);
+    sel.value = ok ? cur : baseVal;
+  }
+  function setFormRegion(sido, sgg) {
+    ensureLegacySido(sido);
+    $("fSido").value = sido;
+    populateSgg($("fSgg"), sido, sgg || "", false);
+  }
+  function guessRegion(raw) {
+    const hits = [];
+    Object.keys(SGG).forEach((sd) => {
+      SGG[sd].forEach((sg) => { if (raw.indexOf(sg) >= 0) hits.push([sd, sg]); });
+    });
+    if (hits.length) {
+      const sidos = Array.from(new Set(hits.map((h) => h[0])));
+      if (sidos.length === 1) { setFormRegion(hits[0][0], hits[0][1]); return; }
+    }
+    for (let i = 0; i < SIDO_LIST.length; i++) {
+      const sd = SIDO_LIST[i];
+      if (raw.indexOf(sd) >= 0) { setFormRegion(sd, sd === "세종" ? "세종시" : ""); return; }
+    }
+    if (/서울|여의도|판교|수원|부평|인하대|한남동|서초|대방/.test(raw)) setFormRegion("서울·수도권", "");
+    else if (/대전|충남|충북|천안|청주|아산/.test(raw)) setFormRegion("대전·충청", "");
+    else if (/대구|경북|포항|성주/.test(raw)) setFormRegion("대구·경북", "");
+    else if (/부산|경남|울산|창원/.test(raw)) setFormRegion("부산·경남", "");
+    else if (/광주|전남|전북|전주/.test(raw)) setFormRegion("광주·전라", "");
+    else if (/강원|제주|강릉|철원|인제|도계/.test(raw)) setFormRegion("강원·제주", "");
+  }
+  const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "장비·렌탈 공급", "입점·셀러", "기타"];
+  const ROLE_CAT = {
+    "턴키(일괄)": "턴키(일괄)",
+    "총감독": "총감독",
+    "무대감독(SM)·조감독(AD)": "무대감독(SM)",
+    "음향감독": "음향",
+    "조명감독": "조명",
+    "LED·영상감독": "LED(영상)",
+    "중계감독(PD·TD)": "중계",
+    "드론·항공촬영": "드론·항공촬영",
+    "설치·철거 크루": "무대·트러스",
+    "운행·장비 기사": "기타",
+    "진행·MC·공연": "진행·MC·공연",
+    "악기·백라인": "악기·백라인 세팅/철수",
+    "경호·안전·주차": "경호·안전·주차",
+    "장비·렌탈 공급": "천막·집기·미니트러스",
+    "입점·셀러": "푸드트럭·입점",
+    "기타": "기타"
+  };
+  const ROLE_HINTS = {
+    "턴키(일괄)": "무대·레이어·트러스·음향·조명·LED·영상·중계 7파트 일괄 · 파트별 전문 규격",
+    "총감독": "큐시트·대본·리허설 콜 · 전 파트 통합 지휘 · VIP 의전",
+    "무대감독(SM)·조감독(AD)": "큐시트·콜시트 · 무대 전환 · 출연진 케어 · 인터컴",
+    "음향감독": "Yamaha(CL/QL/DM7/DM3/TF/PM) · Allen & Heath(dLive/Avantis/SQ/QU) · Behringer(WING/X32) · Midas(M32/PRO) · DiGiCo(SD/Quantum) · Soundcraft(Vi/Si) · Avid(VENUE S6L) · Mackie + 직접 입력",
+    "조명감독": "grandMA2/grandMA3 · Avolites(Titan/Quartz/Arena) · ChamSys(MagicQ) · Hog 4 · ETC(Eos/Ion) · Wolfmix W1 · Sunlite + 직접 입력",
+    "LED·영상감독": "NovaStar(MX/VX/H) · Brompton · Colorlight · Resolume Arena · vMix · Barco E2/S3 · Watchout · Millumin · ProPresenter · Analog Way + 직접 입력",
+    "중계감독(PD·TD)": "Blackmagic ATEM · vMix · TriCaster · Sony XVS/MVS · Roland V-시리즈 · Clear-Com/Hollyland 인터컴 + 직접 입력",
+    "드론·항공촬영": "비행·항공촬영 승인 · 야간비행 특별승인 · 기체·보험 · 초경량비행장치사용사업",
+    "설치·철거 크루": "레이어·사각트러스 · 체인호이스트 · 케이블 팔자 감기",
+    "운행·장비 기사": "창고 상차·하차 · 운행·복귀 · 자가용(흰 번호판)/영업용(노란 번호판) · 화물운송종사자격(영업용) · 지게차",
+    "진행·MC·공연": "MC·사회자 · 행사 진행 · 통역·수어 · 버스킹",
+    "악기·백라인": "드럼·앰프·건반 세팅 · DI·케이블 정리 · 스테이지핸드",
+    "경호·안전·주차": "경비업 허가업체 · 질서유지 · 주차·교통통제",
+    "장비·렌탈 공급": "예: 캐노피 천막 3×3 10동, 안내데스크 4개 — 설치·철수 포함",
+    "입점·셀러": "예: 푸드트럭 메뉴, 필요 전력(kW), 영업신고증·보건증",
+    "기타": "장비 · 콘솔 · 현장 조건"
+  };
+  const ROLE_GEAR = {
+    "음향감독": ["Yamaha(CL/QL/DM7/DM3/TF/PM)", "Allen & Heath(dLive/Avantis/SQ/QU)", "Behringer(WING/X32)", "Midas(M32/PRO)", "DiGiCo(SD/Quantum)", "Soundcraft(Vi/Si)", "Avid(VENUE S6L)", "Mackie", "단테(Dante)", "IEM", "무선 16ch RF", "핀마이크", "패치표"],
+    "조명감독": ["grandMA2", "grandMA3", "Avolites(Titan/Quartz/Arena)", "ChamSys(MagicQ)", "Hog 4", "ETC(Eos/Ion)", "Wolfmix W1", "Sunlite", "DMX 패치", "씬·큐 프로그래밍", "8:8(빔8·워시8)"],
+    "LED·영상감독": ["NovaStar(MX/VX/H)", "Brompton", "Colorlight", "Resolume Arena", "vMix", "Barco E2/S3", "Watchout", "Millumin", "ProPresenter", "Analog Way", "리시빙카드"],
+    "중계감독(PD·TD)": ["Blackmagic ATEM", "vMix", "TriCaster", "Sony XVS/MVS", "Roland V-시리즈", "Clear-Com 인터컴", "Hollyland 인터컴", "SDI 카메라 3대", "광케이블"],
+    "드론·항공촬영": ["드론 항공촬영", "비행·항공촬영 허가", "야간비행 특별승인", "기체·보험", "초경량비행장치사용사업", "주간·야간 항공촬영", "하이라이트 편집"],
+    "악기·백라인": ["백라인(드럼·앰프·건반)", "드럼 세팅·철수", "기타 앰프", "건반·신디 세팅", "악기 운반·상하차", "스테이지핸드", "DI·케이블 정리"],
+    "설치·철거 크루": ["미니트러스 200x200", "사각트러스 400x400", "레이어 무대", "체인호이스트", "케이블 팔자 감기", "오케스트라 세팅·철수"],
+    "운행·장비 기사": ["5톤 윙바디", "2.5톤 화물", "창고 상차·하차", "운행·복귀", "자가용(흰 번호판)", "영업용(노란 번호판)", "화물운송종사자격(영업용)", "외부 용달·배차", "창고 관리·운행", "지게차 자격", "유류비 정산"],
+    "경호·안전·주차": ["경비업 허가업체", "연예인·VIP 경호", "행사 질서유지", "주차·교통통제", "안내 스태프"],
+    "진행·MC·공연": ["MC·사회자", "행사 진행·리허설", "외국어 통역", "수어통역", "공연팀(밴드·댄스·국악)", "버스킹 공연", "축가·초청가수"],
+    "입점·셀러": ["푸드트럭", "케이터링(고정비)", "플리마켓", "체험부스", "입점비·수수료", "무료 입점"]
+  };
+  const ROLE_TITLE_PH = {
+    "턴키(일괄)": "예: 5월 충남대학교 대동제 축제 시스템 턴키(일괄)",
+    "총감독": "예: 5월 충남 도민체육대회 개·폐막식 총감독",
+    "무대감독(SM)·조감독(AD)": "예: 5월 서울 컨퍼런스 무대감독(SM)·조감독(AD)",
+    "음향감독": "예: 5월 대전 야외음악회 음향감독",
+    "조명감독": "예: 5월 강릉 야외축제 조명감독",
+    "LED·영상감독": "예: 5월 대구 실내체육관 LED·영상감독",
+    "중계감독(PD·TD)": "예: 5월 세종 포럼 유튜브 생중계 중계감독(PD·TD)",
+    "드론·항공촬영": "예: 5월 지역축제 야간 드론 항공촬영",
+    "설치·철거 크루": "예: 5월 서울 컨벤션 LED 설치·철거 크루 2명",
+    "운행·장비 기사": "예: 5월 대전 행사 장비 5톤 윙바디 운송 배차(영업용·노란 번호판)",
+    "진행·MC·공연": "예: 5월 대전 대학 축제 MC·공연팀 모집",
+    "악기·백라인": "예: 5월 서울 공연장 악기·백라인 세팅·철수",
+    "경호·안전·주차": "예: 5월 대전 야외축제 경호·안전·주차 요원",
+    "장비·렌탈 공급": "예: 5월 충남 천안 야외축제 캐노피 천막·의자 렌탈",
+    "입점·셀러": "예: 5월 서울 동작구 야외 축제 푸드트럭·플리마켓 입점",
+    "기타": "예: 5월 대전 야외 축제 현장 스태프 모집"
+  };
+  const EXTRA_PAY_CHIPS = ["오버타임(시간 초과) 추가", "야간·심야 할증", "주말·공휴일·명절 할증"];
+  const PAY_PERKS = ["당일지급", "익일 지급", "14일 이내 지급", "2.2% 원천징수(27년~)", "3.3% 원천징수(~26년)", "공제 없음", "세금계산서 가능"];
+  const MEAL_PERKS = ["식사 제공", "숙박 제공", "유류비 지원", "자차 보유"];
+  function allowedPerksBase() {
+    const role = $("fLevel") ? $("fLevel").value : "";
+    const mode = formMode();
+    const payMeal = PAY_PERKS.concat(MEAL_PERKS);
+    if (!role && mode === "field") return null;
+    if (mode === "public") return ["세금계산서 가능", "공식 입찰 절차"];
+    if (mode === "food" || role === "입점·셀러") return ["영업신고증·보건증", "입점비·수수료", "고정비 지급", "전기·가스 지원", "세금계산서 가능"];
+    if (mode === "equip" || role === "장비·렌탈 공급") return ["세금계산서 가능", "2.2% 원천징수(27년~)", "3.3% 원천징수(~26년)", "식사 제공", "유류비 지원", "유류비 별도", "전력(kW) 확인", "지게차 하차 필요", "지게차 진입 가능", "반입구 높이 확인", "안전화 필수"];
+    if (mode === "director") return ["식사 제공", "숙박 제공", "유류비 지원", "세금계산서 가능", "2.2% 원천징수(27년~)", "3.3% 원천징수(~26년)"];
+    if (mode === "turnkey") return ["식사 제공", "숙박 제공", "세금계산서 가능"];
+    if (role === "음향감독" || role === "조명감독") return payMeal;
+    if (role === "LED·영상감독" || role === "중계감독(PD·TD)") return PAY_PERKS.concat(["식사 제공", "숙박 제공", "유류비 지원"]);
+    if (role === "드론·항공촬영") return PAY_PERKS.concat(["야간비행 특별승인", "비행·촬영 허가 완료", "초경량비행장치사용사업", "기체·보험 포함"]);
+    if (role === "악기·백라인") return payMeal.concat(["개인장갑 필수", "안전화 필수", "악기 세팅·철수 포함"]);
+    if (role === "설치·철거 크루") return payMeal.concat(["개인장갑 필수", "안전화 필수", "픽업 가능", "픽업 없음(개별이동)", "셋업·철수 일괄 필수"]);
+    if (role === "운행·장비 기사") return PAY_PERKS.concat(["식사 제공", "유류비 지원", "유류비 별도", "지게차 하차 필요", "지게차 진입 가능", "반입구 높이 확인"]);
+    if (role === "경호·안전·주차") return payMeal.concat(["경비업 허가업체", "안전화 필수"]);
+    if (role === "진행·MC·공연") return payMeal.concat(["수어통역", "통역 지원"]);
+    return null;
+  }
+  // 현장 인력 모드(오퍼레이터·크루·기사·백라인 등)에서만 추가 수당 원탭 칩 3종을 허용한다.
+  // 총감독·무대감독·턴키(일괄)·장비·푸드·입찰 모드에서는 숨김.
+  function allowedPerks() {
+    const base = allowedPerksBase();
+    if (base && formMode() === "field") return base.concat(EXTRA_PAY_CHIPS);
+    return base;
+  }
+  const SCOPE_MAIN_OPTIONS = ["풀타임(설치·오퍼·철거)", "설치·철거 포함", "몸만 출근(오퍼·진행만)", "설치만", "철거만"];
+  const SCOPE_TRANSPORT = "창고 상차·운행·복귀 포함";
+  // 기존 글의 모순된 "~만" 나열도 하나의 일관된 투입 범위로 정규화한다.
+  function parseScopeText(text) {
+    const raw = (text || "").trim();
+    const out = { main: "", transport: false };
+    if (!raw) return out;
+    out.transport = /창고\s*상차|차량\s*운행|운행·복귀|복귀\s*포함/.test(raw);
+    const hasOffOnly = /몸만\s*출근|현장\s*오퍼만|오퍼·진행만/.test(raw);
+    const hasSet = /설치만/.test(raw);
+    const hasTear = /철거만/.test(raw);
+    if (/풀타임/.test(raw) || (hasOffOnly && (hasSet || hasTear))) out.main = "풀타임(설치·오퍼·철거)";
+    else if ((hasSet && hasTear) || /설치\s*[·\/,]\s*철거\s*포함/.test(raw)) out.main = "설치·철거 포함";
+    else if (hasOffOnly) out.main = "몸만 출근(오퍼·진행만)";
+    else if (hasSet) out.main = "설치만";
+    else if (hasTear) out.main = "철거만";
+    else if (/일괄|운영\s*포함/.test(raw)) out.main = "풀타임(설치·오퍼·철거)";
+    return out;
+  }
+  function currentScopeText() {
+    const parts = [];
+    if (state.scopeMain) parts.push(state.scopeMain);
+    if (state.scopeTransport) parts.push(SCOPE_TRANSPORT);
+    return parts.join(", ");
+  }
+  const QUICK_OPTIONS = [
+    { key: "급구", label: "⚡ 급구", cls: "" },
+    { key: "당일지급", label: "💳 당일지급", cls: "blue" },
+    { key: "세금계산서", label: "🧾 세금계산서", cls: "green" }
+  ];
+  const GEAR = {
+    "턴키(일괄)": ["무대·트러스·음향·조명 일괄", "LED·중계·영상 포함 풀시스템", "관공서·지자체 축제 턴키", "학교·기업 행사 원스톱"],
+    "총감독": ["큐시트·대본 총괄", "리허설 콜", "전 파트 현장 지휘", "VIP 의전", "안전계획 총괄"],
+    "무대감독(SM)": ["큐시트·콜시트", "무대 전환", "출연진 케어", "인터컴", "오프닝·세션 진행", "리허설 콜"],
+    "음향": ["Allen & Heath(SQ/Avantis/dLive)", "DiGiCo", "Soundcraft", "Yamaha(CL/QL/DM7)", "Behringer(WING/X32)", "Midas(M32)", "단테(Dante)", "IEM", "무선 16ch RF", "핀마이크", "패치표"],
+    "조명": ["Avolites Titan", "grandMA2·MA3", "Chamsys", "Hog", "Wolfmix", "DMX 패치", "유니버스·스플리터", "씬·큐 프로그래밍", "무빙·워시"],
+    "무대·트러스": ["미니트러스 200x200", "사각트러스 400x400", "레이어 무대", "체인호이스트", "케이블 팔자 감기", "오케스트라 세팅·철수"],
+    "LED(영상)": ["NovaStar VX1000", "Resolume Arena", "vMix / VJ", "실외 P3.91", "실내 P2.6", "캐비닛 설치"],
+    "중계": ["ATEM 스위처", "vMix 생중계", "SDI 카메라 3대", "광케이블", "인터컴", "유튜브 라이브"],
+    "특수효과": ["CO2", "스모그·포그", "컨페티", "스파큘라", "에어샷", "화약·불꽃", "상하차·현장 배치"],
+    "경호·안전·주차": ["경비업 허가업체", "연예인·VIP 경호", "행사 질서유지", "주차·교통통제", "안내 스태프"],
+    "안전·가설·펜스": ["안전펜스", "크라우드 바리케이드", "라인벨트·스탠드", "출입 게이트", "철제 가설", "설치·철거"],
+    "발전차·발전기": ["발전차(차량형)", "거치형 발전기(지게차 하차)", "100kW·200kW·500kW", "소형·인버터 발전기", "분전함·케이블 포설", "ATS"],
+    "천막·집기·미니트러스": ["미니트러스·포토존", "몽골텐트(MQ)", "캐노피", "플라스틱 의자", "접이식 의자", "접이식 테이블", "듀라테이블", "팔걸이 의자", "차단봉", "안내데스크"],
+    "에어조형물·물놀이": ["에어바운스", "워터슬라이드", "에어아치", "에어간판", "물놀이 풀장"],
+    "전시·행사 부스": ["옥타늄 부스", "목공 부스", "홍보·체험 부스", "상부 간판", "카운터·선반", "설치·철거"],
+    "화장실·냉난방기": ["이동식 화장실", "세면대", "오수 처리", "냉난방기", "열풍기·온풍기", "대형 선풍기", "미스트 쿨링"],
+    "푸드트럭·입점": ["푸드트럭", "케이터링(고정비)", "플리마켓", "체험부스", "입점비·수수료", "무료 입점"],
+    "드론·항공촬영": ["드론 항공촬영", "비행·항공촬영 허가", "야간비행 특별승인", "초경량비행장치사용사업", "주간·야간 항공촬영", "하이라이트 편집"],
+    "사진·영상·드론": ["행사 스케치·사진", "영상 촬영 2캠", "하이라이트·릴스 편집", "사진 300장 보정", "기업·컨퍼런스 촬영"],
+    "진행·MC·공연": ["MC·사회자", "행사 진행·리허설", "외국어 통역", "수어통역", "공연팀(밴드·댄스·국악)", "버스킹 공연", "축가·초청가수"],
+    "악기·백라인 세팅/철수": ["백라인(드럼·앰프·건반)", "드럼 세팅·철수", "기타 앰프", "건반·신디 세팅", "악기 운반·상하차", "스테이지핸드", "DI·케이블 정리"],
+    "기타": ["장비·콘솔", "현장 조건", "행사 스태프", "운행·장비 기사"]
+  };
+  const PERKS = [
+    "당일지급", "익일 지급", "14일 이내 지급",
+    "2.2% 원천징수(27년~)", "3.3% 원천징수(~26년)", "공제 없음",
+    "식사 제공", "숙박 제공", "유류비 지원",
+    "픽업 가능", "픽업 없음(개별이동)",
+    "개인장갑 필수", "안전화 필수", "자차 보유",
+    "셋업·철수 일괄 필수", "세금계산서 가능", "공식 입찰 절차",
+    "경비업 허가업체", "지게차 하차 필요", "지게차 진입 가능", "반입구 높이 확인",
+    "전력(kW) 확인", "유류비 별도",
+    "영업신고증·보건증", "입점비·수수료", "고정비 지급", "전기·가스 지원",
+    "야간비행 특별승인", "비행·촬영 허가 완료", "초경량비행장치사용사업", "기체·보험 포함",
+    "수어통역", "통역 지원", "악기 세팅·철수 포함"
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, txt) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt !== undefined) n.textContent = txt;
+    return n;
+  };
+
+  // ── 실내·야외 구분 + 행사장 유형 (서버 스키마 무변경: perks_text 태그로 저장) ──
+  const VENUE_TYPES = {
+    "실내": ["공연장·아트센터", "컨벤션·전시센터", "호텔·연회장", "강당·체육관", "기타 실내"],
+    "야외": ["광장·공원", "운동장·캠퍼스", "거리·도로", "야외무대·상설", "기타 야외"],
+    "실내+야외": ["컨벤션+광장", "캠퍼스·복합", "기타 복합"]
+  };
+  const VENUE_KIND_TAG = { "실내": "실내 행사", "야외": "야외 행사", "실내+야외": "실내+야외 행사" };
+  const VENUE_ALL_TYPES = [].concat(VENUE_TYPES["실내"], VENUE_TYPES["야외"], VENUE_TYPES["실내+야외"]);
+  function isVenueToken(t) {
+    return t === "실내 행사" || t === "야외 행사" || t === "실내+야외 행사" || t === "실내 공연장" || t === "실내 체육관" || VENUE_ALL_TYPES.indexOf(t) >= 0;
+  }
+  function venueKindOfToken(t) {
+    if (t === "실내+야외" || t === "실내+야외 행사" || t === "실내외" || t === "실내외 공연장") return "실내+야외";
+    if (t === "실내" || t === "실내 행사" || t === "실내 공연장" || t === "실내 체육관") return "실내";
+    if (t === "야외" || t === "야외 행사") return "야외";
+    return "";
+  }
+  // weather_policy 맨 앞의 "실내 · 공연장·아트센터 · " 같은 행사장 표기를 우천 기준과 분리한다.
+  // 유형 이름 안에 '·'가 들어가므로(공연장·아트센터 등) 통째로 잘라 쓰지 않고 알려진 유형을 앞에서부터 맞춘다.
+  function splitWeather(weather) {
+    const w = (weather || "").trim();
+    const out = { kind: "", type: "", policy: "" };
+    if (!w) return out;
+    let rest = w;
+    const m = rest.match(/^(실내\s*\+\s*야외|실내외|야외|실내)(?:\s*(행사|공연장|체육관))?\s*·\s*/);
+    if (m) {
+      const head = m[1].replace(/\s+/g, "");
+      out.kind = (head === "실내+야외" || head === "실내외") ? "실내+야외" : head;
+      if (m[2] === "공연장" && out.kind === "실내") out.type = "공연장·아트센터";
+      else if (m[2] === "체육관" && out.kind === "실내") out.type = "강당·체육관";
+      rest = rest.slice(m[0].length);
+    }
+    if (out.kind && !out.type) {
+      for (let i = 0; i < VENUE_ALL_TYPES.length; i++) {
+        const t = VENUE_ALL_TYPES[i];
+        if (rest === t) { out.type = t; rest = ""; break; }
+        if (rest.indexOf(t + " · ") === 0) { out.type = t; rest = rest.slice(t.length + 3); break; }
+      }
+    }
+    out.policy = rest.trim();
+    return out;
+  }
+  function weatherOnly(p) { return splitWeather(p.weather_policy || "").policy; }
+  function venuePrefix(kind, type) { return [kind, type].filter(Boolean).join(" · "); }
+  function inferVenueType(text, kind) {
+    const txt = text || "";
+    const rules = [
+      [/공연장|아트센터|예술의전당|콘서트홀|라이브홀|극장|공연홀/, "공연장·아트센터"],
+      [/컨벤션|컨퍼런스|코엑스|킨텍스|전시장|전시관|박람회|학술대회|포럼/, "컨벤션·전시센터"],
+      [/호텔|연회장|웨딩홀/, "호텔·연회장"],
+      [/체육관|강당/, "강당·체육관"],
+      [/광장|공원|분수대/, "광장·공원"],
+      [/운동장|대학교|대학\s*축제|대동제|캠퍼스/, "운동장·캠퍼스"],
+      [/거리|도로/, "거리·도로"],
+      [/야외\s*무대|특설\s*무대|상설\s*무대/, "야외무대·상설"]
+    ];
+    const allowed = VENUE_TYPES[kind] || [];
+    for (let i = 0; i < rules.length; i++) {
+      if (rules[i][0].test(txt) && allowed.indexOf(rules[i][1]) >= 0) return rules[i][1];
+    }
+    return "";
+  }
+  function venueOf(p) {
+    const sw = splitWeather(p.weather_policy || "");
+    let kind = sw.kind || "";
+    let type = sw.type || "";
+    // 예전 데이터(perks_text 태그) 호환
+    const per = (p.perks_text || "").split(",").map((s) => s.trim()).filter(Boolean);
+    if (!kind) {
+      if (per.indexOf("실내+야외 행사") >= 0) kind = "실내+야외";
+      else if (per.indexOf("실내 행사") >= 0 || per.indexOf("실내 공연장") >= 0) kind = "실내";
+      else if (per.indexOf("야외 행사") >= 0) kind = "야외";
+    }
+    if (!type) {
+      for (let i = 0; i < per.length; i++) {
+        if (VENUE_ALL_TYPES.indexOf(per[i]) >= 0) { type = per[i]; break; }
+      }
+    }
+    const titlePlace = [p.title, p.place_text].join(" ");
+    const w = weatherOnly(p);
+    if (!kind) {
+      if (/^실내\s*\+\s*야외|^실내·야외|^실내\/야외/.test(w) || /실내\s*\+\s*야외|실내·야외|실내\/야외|실내외|부분 실내/.test(titlePlace + " " + (p.summary || ""))) kind = "실내+야외";
+      else if (/^실내/.test(w)) kind = "실내";
+      else if (/^야외/.test(w)) kind = "야외";
+      else if (/실내|공연장|아트센터|컨벤션|컨퍼런스|호텔|연회장|강당|체육관|극장|박람회|전시장/.test(titlePlace)) kind = "실내";
+      else if (/야외|실외|축제|페스티벌|대동제|광장|공원|운동장|캠퍼스/.test(titlePlace)) kind = "야외";
+      else if (/실내/.test(w)) kind = "실내";
+      else if (/야외|실외/.test(w)) kind = "야외";
+      else if (p.kind === "equip" || p.kind === "food") kind = "야외";
+    }
+    if (kind && !type) type = inferVenueType(titlePlace + " " + w, kind);
+    if (type && VENUE_TYPES[kind] && VENUE_TYPES[kind].indexOf(type) < 0) type = "";
+    return { kind: kind, type: type };
+  }
+  function venueLabel(v) {
+    if (!v || !v.kind) return "";
+    return v.kind + (v.type ? " · " + v.type : "");
+  }
+  function venueBadgeClass(kind) {
+    return kind === "실내" ? "venue-in" : (kind === "야외" ? "venue-out" : "venue-mix");
+  }
+  function perksWithoutVenue(p) {
+    return (p.perks_text || "").split(",").map((s) => s.trim()).filter((t) => t && !isVenueToken(t)).join(", ");
+  }
+  function renderVenueTypeChips() {
+    const box = $("venueTypeChips");
+    if (!box) return;
+    box.textContent = "";
+    const types = VENUE_TYPES[state.venue] || [];
+    if (!types.length) { box.style.display = "none"; return; }
+    box.style.display = "flex";
+    types.forEach((t) => {
+      const on = state.venueType === t;
+      const b = el("button", "pick-chip" + (on ? " active" : ""), t);
+      b.type = "button";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.addEventListener("click", () => {
+        state.venueType = state.venueType === t ? "" : t;
+        renderVenueTypeChips();
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderVenueSeg() {
+    const seg = $("venueSeg");
+    if (seg) {
+      seg.querySelectorAll(".seg-btn").forEach((b) => {
+        const on = b.dataset.val === state.venue;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    renderVenueTypeChips();
+  }
+  function setVenue(kind, type) {
+    state.venue = VENUE_TYPES[kind] ? kind : "";
+    state.venueType = (state.venue && type && VENUE_TYPES[state.venue].indexOf(type) >= 0) ? type : "";
+    renderVenueSeg();
+  }
+
+  function normalizeRole(role, category, kind) {
+    const r = (role || "").trim();
+    const c = (category || "").trim();
+    if (r === "기타" && c === "드론·항공촬영") return "드론·항공촬영";
+    if (ROLE_OPTIONS.indexOf(r) >= 0) return r;
+    if (["턴키 수주·발주", "턴키", "턴키 수주 발주", "턴키(일괄) 수주"].indexOf(r) >= 0) return "턴키(일괄)";
+    if (["무대감독", "무대감독(SM)", "SM", "조감독", "조감독(AD)", "무대감독·조감독", "무대감독(SM) · 조감독(AD)"].indexOf(r) >= 0) return "무대감독(SM)·조감독(AD)";
+    if (["음향감독", "음향감독·오퍼레이터", "음향 오퍼", "음향 오퍼레이터", "음향감독·오퍼", "음향 엔지니어", "음향 오퍼레이터(엔지니어)"].indexOf(r) >= 0) return "음향감독";
+    if (["조명감독", "조명감독·오퍼레이터", "조명 오퍼", "조명 오퍼레이터"].indexOf(r) >= 0) return "조명감독";
+    if (["LED·영상감독", "LED·영상감독·오퍼레이터", "LED 오퍼", "LED·영상 오퍼레이터", "LED 오퍼레이터", "영상감독·오퍼레이터", "영상 오퍼"].indexOf(r) >= 0) return "LED·영상감독";
+    if (["중계감독", "중계감독(PD·TD)", "중계감독·TD/PD", "중계감독·PD/TD", "중계감독·TD", "중계 오퍼", "TD", "PD", "TD/PD", "스위처"].indexOf(r) >= 0) return "중계감독(PD·TD)";
+    if (["드론·항공촬영", "드론", "항공촬영", "드론 촬영", "드론촬영", "드론·영상"].indexOf(r) >= 0 || (r === "기타" && c === "드론·항공촬영")) return "드론·항공촬영";
+    if (["크루", "설치 크루", "철거 크루", "알바", "스태프", "설치·철거", "설치·철거 크루"].indexOf(r) >= 0) {
+      if (c === "경호·안전·주차") return "경호·안전·주차";
+      if (c === "악기·백라인 세팅/철수") return "악기·백라인";
+      return "설치·철거 크루";
+    }
+    if (["운행기사", "장비기사", "운행·장비기사", "차량기사", "운행·장비 기사"].indexOf(r) >= 0) return "운행·장비 기사";
+    if (["MC·사회자", "통역·수어", "공연팀·버스킹", "진행·MC", "MC", "사회자", "진행·MC·공연"].indexOf(r) >= 0) return "진행·MC·공연";
+    if (["악기·백라인", "백라인", "스테이지핸드"].indexOf(r) >= 0) return "악기·백라인";
+    if (["경호·안전", "경호·안전·주차", "경호", "주차"].indexOf(r) >= 0) return "경호·안전·주차";
+    if (["장비·렌탈 공급", "장비·렌탈", "렌탈 공급"].indexOf(r) >= 0) return "장비·렌탈 공급";
+    if (["입점·셀러", "입점", "셀러"].indexOf(r) >= 0) return "입점·셀러";
+    if (r === "오퍼") {
+      if (c === "음향") return "음향감독";
+      if (c === "조명") return "조명감독";
+      if (c === "LED(영상)") return "LED·영상감독";
+      if (c === "중계") return "중계감독(PD·TD)";
+      if (c === "무대·트러스") return "설치·철거 크루";
+      return "기타";
+    }
+    if (r === "총감독") return "총감독";
+    if (!r) {
+      if (kind === "equip") return "장비·렌탈 공급";
+      if (kind === "food") return "입점·셀러";
+      return "기타";
+    }
+    return "기타";
+  }
+  const roleOf = (p) => p.role_norm || normalizeRole(p.role_level, p.category, p.kind);
+
+  let board = (window.initialData && Array.isArray(window.initialData.listings)) ? window.initialData : { listings: [] };
+  let me = { user_id: "", role: "owner" };
+  let detailCache = {};
+  let detailPending = {};
+  let detailLoaded = {};
+  let state = {
+    kind: "all",
+    cat: "전체",
+    level: "전체",
+    sido: "전체",
+    sgg: "전체",
+    sort: "urgent",
+    q: "",
+    hideClosed: false,
+    myPostsOnly: false,
+    myInqOnly: false,
+    urgentOnly: false,
+    payFilter: "전체",
+    postKind: "recruit",
+    venue: "",
+    venueType: "",
+    pickedPerks: new Set(),
+    quick: new Set(),
+    scopeMain: "",
+    scopeTransport: false,
+    parts: new Set(),
+    layer: "없음",
+    activeId: null,
+    confirmDelete: false,
+    editingId: null,
+    legacySchedule: ""
+  };
+
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function copyText(text) {
+    // 피클 앱 화면(Android WebView 등)에서는 클립보드 API를 쓸 수 없으므로
+    // textarea 선택 + execCommand('copy') 방식만 사용한다.
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function refresh() {
+    try {
+      const [lr, mr] = await Promise.all([fetch("api/load"), fetch("api/me")]);
+      if (lr.ok) board = await lr.json();
+      if (mr.ok) me = await mr.json();
+    } catch (_) {}
+    renderAll();
+  }
+
+  function renderChips() {
+    const box = $("catChips");
+    box.textContent = "";
+    CATS.forEach((c) => {
+      const b = el("button", "chip" + (state.cat === c ? " active" : ""), c);
+      b.type = "button";
+      b.addEventListener("click", () => { state.cat = c; renderAll(); });
+      box.appendChild(b);
+    });
+  }
+
+  function isDirectorRole(role) {
+    return role === "총감독" || role === "무대감독(SM)·조감독(AD)";
+  }
+  const TURNKEY_PARTS = ["무대", "레이어·트러스", "음향", "조명", "LED", "영상", "중계"];
+  // 파트별 전문가 사양 힌트 (비전문가도 한 줄씩 그대로 따라 적을 수 있게)
+  const TURNKEY_PART_HINTS = {
+    "무대": { sub: "목공·합판·계단·백월", lines: [
+      "규모: 가로 × 세로 × 높이(m) · 야외/실내 · 관객 규모",
+      "구조: 합판 12~18T + 각재/철제 프레임 · 계단 폭·단수",
+      "백월: 폭 × 높이 · 도장/카펫 마감 · 안전난간",
+      "우천 대비: 방수·배수·미끄럼 방지 · 철수 동선"
+    ] },
+    "레이어·트러스": { sub: "레이어(비계·타워·백월/LED 지지) · 사각 트러스(지붕 루프·대형) · 외줄 트러스(조명용·소형) · 윈치/리깅", lines: [
+      "레이어(비계): 타워 수량·높이 · 백월/LED/스피커 지지대",
+      "사각 트러스: 지붕 루프(가로×세로×높이) · 메인 구조 스팬 · 풍하중",
+      "외줄 트러스: 조명 거치용 높이·길이(m) · 소형 행사",
+      "리깅: 체인호이스트(1t/2t) 수량 · 윈치 · 안전하중·안전계획"
+    ] },
+    "음향": { sub: "라인어레이·서브우퍼·콘솔(Yamaha/Allen & Heath/WING/Midas)·단테·IEM·무선마이크", lines: [
+      "메인: 라인어레이(박스 수) · 서브우퍼 · 야외 커버리지 거리",
+      "콘솔: FOH Yamaha(CL/QL/DM7) · Allen & Heath(dLive/Avantis/SQ) · WING · Midas(M32/PRO) · DiGiCo",
+      "시스템: 앰프·프로세서 · 단테(Dante) 네트워크 · 스테이지박스",
+      "마이크: 무선 16ch RF · 핀마이크 · IEM·모니터 · 패치표"
+    ] },
+    "조명": { sub: "빔·워시·LED PAR·스트로브·grandMA2·3/Avolites Titan·유니버스·DMX 패치·씬/큐", lines: [
+      "무빙: 빔(수) · 워시(수) · 스팟/프로파일 · LED PAR · 스트로브",
+      "콘솔: grandMA2/grandMA3 · Avolites Titan · ChamSys · Hog 4 · ETC",
+      "시스템: 유니버스/스플리터 · DMX 패치 · 필요 전력(kW)",
+      "운영: 씬/큐 수 · 프로그래밍·리허설 일정 · 오퍼레이터 포함 여부"
+    ] },
+    "LED": { sub: "P2.5~P3.9 실외 IP65·사이즈·NovaStar/Brompton 프로세서·리시빙카드·스페어 모듈", lines: [
+      "사양: P2.5~P3.9 실외 IP65 · 사이즈(가로×세로 m) · 해상도",
+      "구조: 캐비닛 수량 · 리시빙카드 · 스페어 모듈 수량",
+      "프로세서: NovaStar(MX/VX/H) · Brompton · Colorlight · 메인/백업",
+      "설치: LED 지지 레이어 포함 여부 · 전력(kW) · 케이블 경로"
+    ] },
+    "영상": { sub: "Resolume/vMix/Watchout 메인·백업 송출 PC·PPT/키노트 큐", lines: [
+      "송출: Resolume Arena · vMix · Watchout · Millumin — 메인/백업 송출 PC 2대",
+      "소스: PPT/키노트 큐 · 영상 파일 규격(1080p/4K) · 자막",
+      "라우팅: 노트북 인터페이스 · 컨버터 · LED 프로세서 연동",
+      "운영: 큐시트·리허설 · 영상 오퍼레이터 포함 여부"
+    ] },
+    "중계": { sub: "풀HD/4K 카메라 대수·ATEM/vMix 스위처·SDI/광케이블·인터컴·유튜브/현장 송출", lines: [
+      "카메라: 풀HD/4K 대수 · 위치(중계 제작) · 삼각대·짐벌",
+      "스위처: ATEM(모델) · vMix · TriCaster · 오디오 믹서 연동",
+      "배선: SDI/광케이블 거리 · 인터컴(Clear-Com/Hollyland)",
+      "송출: 유튜브 라이브 · 현장 스크린 송출 · 녹화·편집 포함 여부"
+    ] }
+  };
+  function formMode() {
+    const k = state.postKind;
+    const role = $("fLevel") ? $("fLevel").value : "";
+    if (k === "recruit" && isDirectorRole(role)) return "director";
+    if (k === "recruit" && role === "턴키(일괄)") return "turnkey";
+    if (k === "equip" || k === "food" || k === "public") return k;
+    if (role === "장비·렌탈 공급") return "equip";
+    if (role === "입점·셀러") return "food";
+    return "field";
+  }
+  function hideScopeLayerMode() {
+    return formMode() !== "field";
+  }
+  function appendHintToDuty(part) {
+    const h = TURNKEY_PART_HINTS[part];
+    if (!h) return;
+    const cur = $("fDuty").value.trim();
+    const marker = "[" + part + "]";
+    if (cur.indexOf(marker) >= 0) { toast(part + " 사양은 이미 세부 조건에 있어요"); return; }
+    const block = marker + " " + h.lines.map((l) => "· " + l).join(" / ");
+    $("fDuty").value = cur ? (cur + "\n" + block) : block;
+    openOptMore();
+    toast(part + " 사양 힌트를 세부 조건에 넣었어요");
+  }
+  function renderTurnkeyParts() {
+    const box = $("turnkeyPartChips");
+    if (!box) return;
+    box.textContent = "";
+    TURNKEY_PARTS.forEach((part) => {
+      const on = state.parts.has(part);
+      const b = el("button", "pick-chip" + (on ? " active" : ""), part);
+      b.type = "button";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.addEventListener("click", () => {
+        if (state.parts.has(part)) state.parts.delete(part);
+        else state.parts.add(part);
+        renderTurnkeyParts();
+        openOptMore();
+      });
+      box.appendChild(b);
+    });
+    const hints = $("turnkeyHints");
+    if (!hints) return;
+    hints.textContent = "";
+    TURNKEY_PARTS.forEach((part) => {
+      if (!state.parts.has(part)) return;
+      const h = TURNKEY_PART_HINTS[part];
+      if (!h) return;
+      const card = el("div", "tk-hint");
+      const head = el("div", "tk-hint-head");
+      head.appendChild(el("strong", "", part));
+      head.appendChild(el("span", "tk-hint-sub", h.sub));
+      card.appendChild(head);
+      const ul = el("ul", "tk-hint-list");
+      h.lines.forEach((line) => ul.appendChild(el("li", "", line)));
+      card.appendChild(ul);
+      const add = el("button", "mini-btn", "＋ 세부 조건에 넣기");
+      add.type = "button";
+      add.addEventListener("click", () => appendHintToDuty(part));
+      card.appendChild(add);
+      hints.appendChild(card);
+    });
+  }
+  function orderedParts() {
+    return TURNKEY_PARTS.filter((p) => state.parts.has(p));
+  }
+  function updateTitlePlaceholder(role) {
+    const ph = ROLE_TITLE_PH[role] || "예: 5월 대전 야외 축제 현장 스태프 모집";
+    $("fTitle").setAttribute("placeholder", ph);
+    $("fTitle").placeholder = ph;
+  }
+  function applyRoleForm() {
+    const m = formMode();
+    const director = m === "director";
+    const turnkey = m === "turnkey";
+    const hideSL = m !== "field";
+    if ($("scopeField")) $("scopeField").style.display = hideSL ? "none" : "flex";
+    if ($("layerField")) $("layerField").style.display = hideSL ? "none" : "flex";
+    if ($("extraPayField")) $("extraPayField").style.display = (m === "field") ? "flex" : "none";
+    if ($("dutyField")) $("dutyField").style.display = (director || turnkey) ? "flex" : "none";
+    if ($("turnkeyField")) $("turnkeyField").style.display = turnkey ? "flex" : "none";
+    if ($("gearField")) $("gearField").style.display = (director || turnkey) ? "none" : "flex";
+    if (director) {
+      $("fDutyLabel").textContent = "담당 역할/업무";
+      $("fPayLabel").textContent = "보수 · 프로젝트비";
+      $("fPay").placeholder = "협의 · 상담 후 결정";
+      $("fDuty").placeholder = "개·폐막식 총괄, 큐시트·대본·리허설 지휘 등 — 세부 조건은 상담·협의 후 계약서 확정";
+    } else if (turnkey) {
+      $("fDutyLabel").textContent = "역할·세부 조건";
+      $("fPayLabel").textContent = "턴키 일괄 예산";
+      $("fPay").placeholder = "예: 일괄 800만 원 / 견적 협의";
+      $("fDuty").placeholder = "예: 무대 12×8m, 야외 3,000명 규모, 셋업~철수 일정 — 세부 견적·사양은 미팅·협의 후 계약서 확정";
+    } else if (m === "equip" || m === "food") {
+      $("fPayLabel").textContent = "금액·견적";
+      $("fPay").placeholder = "예: 견적 협의 / 대당 15만 원";
+    } else if (m === "public") {
+      $("fPayLabel").textContent = "예산·기타";
+      $("fPay").placeholder = "예: 공고문 참조";
+    } else {
+      $("fPayLabel").textContent = "금액·페이";
+      $("fPay").placeholder = "예: 일 40만 원 / 견적 협의";
+    }
+    if (m !== "field") state.quick.delete("당일지급");
+    const roleNow = $("fLevel").value;
+    updateTitlePlaceholder(roleNow);
+    const allow = allowedPerks();
+    if (allow) Array.from(state.pickedPerks).forEach((pk) => { if (allow.indexOf(pk) < 0) state.pickedPerks.delete(pk); });
+    renderQuickChips();
+    renderPerkChips();
+    renderTurnkeyParts();
+    openOptMore();
+  }
+
+  function renderQuickChips() {
+    const box = $("quickChips");
+    box.textContent = "";
+    const hidePay = formMode() !== "field";
+    QUICK_OPTIONS.forEach((q) => {
+      if (q.key === "당일지급" && hidePay) return;
+      const on = state.quick.has(q.key);
+      const b = el("button", "pick-chip quick" + (q.cls ? " " + q.cls : "") + (on ? " on" : ""), q.label);
+      b.type = "button";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.addEventListener("click", () => {
+        if (state.quick.has(q.key)) state.quick.delete(q.key);
+        else state.quick.add(q.key);
+        renderQuickChips();
+        openOptMore();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderScopeChips() {
+    const box = $("scopeChips");
+    box.textContent = "";
+    SCOPE_MAIN_OPTIONS.forEach((s) => {
+      const on = state.scopeMain === s;
+      const b = el("button", "pick-chip" + (on ? " active" : ""), s);
+      b.type = "button";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.addEventListener("click", () => {
+        state.scopeMain = (state.scopeMain === s) ? "" : s;
+        renderScopeChips();
+        openOptMore();
+      });
+      box.appendChild(b);
+    });
+    const cb = $("fScopeTransport");
+    if (cb) cb.checked = !!state.scopeTransport;
+  }
+
+  function renderLayerSeg() {
+    document.querySelectorAll("#layerSeg .seg-btn").forEach((b) => {
+      const on = b.dataset.val === state.layer;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function updateRoleHint() {
+    const role = $("fLevel").value;
+    $("fGear").placeholder = ROLE_HINTS[role] || "장비·콘솔·기본기를 입력하세요";
+  }
+
+  function currentGearChips() {
+    const role = $("fLevel") ? $("fLevel").value : "";
+    if (role && ROLE_GEAR[role]) return ROLE_GEAR[role];
+    const cat = $("fCat").value;
+    return GEAR[cat] || [];
+  }
+
+  function renderGearChips() {
+    const box = $("gearChips");
+    box.textContent = "";
+    const chips = currentGearChips();
+    const dl = $("gearList");
+    if (dl) {
+      dl.textContent = "";
+      chips.forEach((g) => { const o = document.createElement("option"); o.value = g; dl.appendChild(o); });
+    }
+    const curParts = ($("fGear").value || "").split(" · ").map((s) => s.trim()).filter(Boolean);
+    chips.forEach((g) => {
+      const on = curParts.indexOf(g) >= 0;
+      const b = el("button", "pick-chip" + (on ? " active" : ""), g);
+      b.type = "button";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.addEventListener("click", () => {
+        const parts = ($("fGear").value || "").split(" · ").map((s) => s.trim()).filter(Boolean);
+        const i = parts.indexOf(g);
+        if (i >= 0) parts.splice(i, 1); else parts.push(g);
+        $("fGear").value = parts.join(" · ");
+        renderGearChips();
+        openOptMore();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderPerkChips() {
+    const box = $("perkChips");
+    box.textContent = "";
+    const allow = allowedPerks();
+    PERKS.forEach((pk) => {
+      if (allow && allow.indexOf(pk) < 0) return;
+      const b = el("button", "pick-chip" + (state.pickedPerks.has(pk) ? " active" : ""), pk);
+      b.type = "button";
+      b.addEventListener("click", () => {
+        if (state.pickedPerks.has(pk)) state.pickedPerks.delete(pk);
+        else state.pickedPerks.add(pk);
+        renderPerkChips();
+        openOptMore();
+      });
+      box.appendChild(b);
+    });
+    renderExtraPayChips();
+  }
+
+  // 현장 인력 모드 전용 추가 수당 원탭 칩 3종 (오버타임·야간/심야·주말/공휴일/명절)
+  function renderExtraPayChips() {
+    const box = $("extraPayChips");
+    if (!box) return;
+    box.textContent = "";
+    const isField = formMode() === "field";
+    EXTRA_PAY_CHIPS.forEach((pk) => {
+      const on = isField && state.pickedPerks.has(pk);
+      const b = el("button", "pick-chip" + (on ? " active" : ""), pk);
+      b.type = "button";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.addEventListener("click", () => {
+        if (state.pickedPerks.has(pk)) state.pickedPerks.delete(pk);
+        else state.pickedPerks.add(pk);
+        renderPerkChips();
+        openOptMore();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderKpis() {
+    const items = board.listings || [];
+    $("kpiOpen").textContent = items.filter((p) => p.status === "open").length;
+    $("kpiUrgent").textContent = items.filter((p) => p.status === "open" && p.is_urgent).length;
+    $("kpiTurnkey").textContent = items.filter((p) => p.category === "턴키(일괄)").length;
+    $("kpiPublic").textContent = items.filter((p) => p.kind === "public").length;
+  }
+
+  function paymentBadges(p) {
+    const out = [];
+    const pt = p.pay_timing || "";
+    const per = p.perks_text || "";
+    const pay = p.pay_text || "";
+    if (pt && pt !== "협의") out.push(pt);
+    else if (!pt) {
+      if (/당일\s*지급/.test(per)) out.push("당일지급");
+      else if (/익일\s*지급/.test(per)) out.push("익일지급");
+    }
+    if (/세금계산서/.test(per)) out.push("세금계산서");
+    if (/2\.2\s*%/.test(per) || /2\.2\s*%/.test(pay)) out.push("2.2%");
+    else if (/3\.3\s*%/.test(per) || /3\.3\s*%/.test(pay)) out.push("3.3%");
+    return Array.from(new Set(out));
+  }
+
+  function payLineOf(p) {
+    const out = [];
+    if (p.pay_timing) out.push(p.pay_timing);
+    paymentBadges(p).forEach((b) => { if (!out.includes(b)) out.push(b); });
+    return out;
+  }
+
+  function matchesPay(p, f) {
+    const per = p.perks_text || "";
+    const pay = p.pay_text || "";
+    const sum = p.summary || "";
+    const pt = p.pay_timing || "";
+    if (f === "당일·익일 지급") {
+      return pt === "당일지급" || pt === "익일지급" || /당일\s*지급/.test(per) || /익일\s*지급/.test(per) || /당일\s*지급|당일\s*정산|익일\s*지급/.test(pay);
+    }
+    if (f === "행사 후 1주") return pt === "행사 후 1주";
+    if (f === "익월말") return pt === "익월말";
+    if (f === "세금계산서") return /세금계산서/.test(per);
+    if (f === "2.2% 원천징수") return /2\.2\s*%/.test(per) || /2\.2\s*%/.test(pay) || /2\.2\s*%/.test(sum) || /2\.2/.test(pt);
+    return true;
+  }
+
+  function isOutdoor(p) {
+    const v = venueOf(p);
+    if (v.kind === "실내") return false;
+    if (v.kind) return true;
+    if (p.kind === "food" || p.kind === "equip") return true;
+    return /야외|실외|야외무대|공원|광장|야외\s*행사/.test([p.perks_text, p.gear_text, p.summary, p.title].join(" "));
+  }
+
+  function filtered() {
+    const q = state.q.trim().toLowerCase();
+    const list = (board.listings || []).filter((p) => {
+      if (state.kind !== "all" && p.kind !== state.kind) return false;
+      if (state.cat !== "전체" && p.category !== state.cat) return false;
+      if (state.level !== "전체" && roleOf(p) !== state.level) return false;
+      if (state.sido !== "전체" && !regionMatchesSido(p.region, state.sido)) return false;
+      if (state.sido !== "전체" && state.sgg !== "전체" && !regionMatchesSgg(p.region, state.sgg)) return false;
+      if (state.hideClosed && p.status !== "open") return false;
+      if (state.urgentOnly && !p.is_urgent) return false;
+      if (state.payFilter !== "전체" && !matchesPay(p, state.payFilter)) return false;
+      if (state.myPostsOnly && !(me.user_id && p.owner_id === me.user_id)) return false;
+      if (state.myInqOnly && !p.has_my_inquiry) return false;
+      if (q) {
+        const hay = [p.title, p.category, roleOf(p), p.role_level, p.region, p.place_text, p.gear_text, p.perks_text, p.org_name, p.summary, p.pay_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if (state.sort === "latest") {
+      return list.slice().sort((a, b) => b.id - a.id);
+    }
+    const pin = (p) => (p.is_urgent && p.status === "open") ? 1 : 0;
+    return list.slice().sort((a, b) => (pin(b) - pin(a)) || (b.id - a.id));
+  }
+
+  function renderList() {
+    const grid = $("listGrid");
+    grid.textContent = "";
+    const rows = filtered();
+    const all = (board.listings || []).length;
+    $("resultCount").textContent = rows.length;
+    $("resultSummary").textContent = rows.length === all ? "· 전체 " + all + "건" : "· 전체 " + all + "건 중";
+    if (!rows.length) {
+      grid.appendChild(el("div", "empty", "조건에 맞는 글이 없어요. 필터를 넓히거나 새 글을 올려 보세요."));
+      return;
+    }
+    rows.forEach((p) => {
+      const card = el("button", "card" + (p.status !== "open" ? " closed" : ""));
+      card.type = "button";
+
+      const badges = el("div", "badges");
+      if (p.is_urgent && p.status === "open") badges.appendChild(el("span", "tag urgent", "급구"));
+      if (p.status !== "open") badges.appendChild(el("span", "tag closed", "섭외마감"));
+      if (p.is_sample) badges.appendChild(el("span", "tag sample", "예시"));
+      if (p.kind === "equip") badges.appendChild(el("span", "tag equip", "장비·부대시설"));
+      else if (p.kind === "food") badges.appendChild(el("span", "tag food", "푸드트럭·입점"));
+      else if (p.kind === "public") badges.appendChild(el("span", "tag public", "행사 입찰 정보"));
+      if (p.official_url || p.has_official_url || p.is_official_domain) {
+        badges.appendChild(el("span", p.is_official_domain ? "tag talent" : "tag turnkey", p.is_official_domain ? "공식 도메인 확인" : "외부 링크 확인"));
+      }
+      badges.appendChild(el("span", "tag" + (p.category === "턴키(일괄)" ? " turnkey" : ""), p.category));
+      const rn = roleOf(p);
+      if (rn) badges.appendChild(el("span", "tag", rn));
+      const vn = venueOf(p);
+      if (vn.kind) badges.appendChild(el("span", "tag " + venueBadgeClass(vn.kind), venueLabel(vn)));
+      paymentBadges(p).forEach((b) => badges.appendChild(el("span", "tag pay", b)));
+
+      card.appendChild(badges);
+      card.appendChild(el("h3", "card-title", p.title));
+
+      const meta = el("div", "card-meta");
+      meta.appendChild(el("span", "", p.region + (p.place_text ? " · " + p.place_text : "")));
+      if (p.schedule_text) meta.appendChild(el("span", "", p.schedule_text));
+      card.appendChild(meta);
+
+      if (p.gear_text) card.appendChild(el("div", "card-gear", p.gear_text));
+      if (weatherOnly(p)) card.appendChild(el("div", "card-weather" + (isOutdoor(p) ? " outdoor" : ""), "🌧️ 우천·취소: " + weatherOnly(p)));
+
+      const foot = el("div", "card-foot");
+      foot.appendChild(el("span", "pay", p.pay_text || "협의"));
+      const cnt = typeof p.inquiry_count === "number" ? p.inquiry_count : (p.inquiries || []).length;
+      foot.appendChild(el("span", "", (p.org_name ? p.org_name + " · " : "") + "문의 " + cnt + "건"));
+      card.appendChild(foot);
+
+      card.addEventListener("click", () => openDetail(p.id));
+      grid.appendChild(card);
+    });
+  }
+
+  function updateFilterUi() {
+    const count = (state.cat !== "전체" ? 1 : 0) + (state.level !== "전체" ? 1 : 0) + (state.sido !== "전체" ? 1 : 0) + (state.sgg !== "전체" ? 1 : 0) +
+      (state.payFilter !== "전체" ? 1 : 0) + (state.hideClosed ? 1 : 0) + (state.myPostsOnly ? 1 : 0) + (state.myInqOnly ? 1 : 0);
+    const btn = $("filterToggleBtn");
+    btn.textContent = (count > 0 ? "필터 " + count : "필터") + " ▾";
+    btn.classList.toggle("active", count > 0);
+    btn.setAttribute("aria-expanded", $("filterPanel").classList.contains("open") ? "true" : "false");
+    $("urgentChip").classList.toggle("active", state.urgentOnly);
+    $("urgentChip").setAttribute("aria-pressed", state.urgentOnly ? "true" : "false");
+    const bits = [];
+    if (state.cat !== "전체") bits.push(state.cat);
+    if (state.level !== "전체") bits.push(state.level);
+    if (state.sido !== "전체") bits.push(state.sido + (state.sgg !== "전체" ? " " + state.sgg : ""));
+    if (state.payFilter !== "전체") bits.push(state.payFilter);
+    if (state.urgentOnly) bits.push("급구만");
+    if (state.hideClosed) bits.push("마감 숨김");
+    $("activeFilterHint").textContent = bits.length ? "적용: " + bits.join(" · ") : "";
+  }
+
+  async function loadDetailFull(id) {
+    try {
+      const res = await fetch("api/listing/" + id);
+      if (res.ok) {
+        const d = await res.json();
+        if (d.listing) detailCache[id] = d.listing;
+      }
+    } catch (_) {}
+    detailPending[id] = false;
+    detailLoaded[id] = true;
+    if (state.activeId === id && $("detailBackdrop").classList.contains("open") && state.editingId === null) renderDetail();
+  }
+
+  function openDetail(id) {
+    state.activeId = id;
+    state.confirmDelete = false;
+    if (!detailCache[id]) detailPending[id] = true;
+    renderDetail();
+    $("detailBackdrop").classList.add("open");
+    loadDetailFull(id);
+  }
+
+  function renderDetail() {
+    const light = (board.listings || []).find((x) => x.id === state.activeId);
+    if (!light) { $("detailBackdrop").classList.remove("open"); return; }
+    if (!light.status) light.status = "open";
+    const full = detailCache[state.activeId];
+    const p = full ? Object.assign({}, full, {
+      status: light.status || full.status,
+      is_urgent: light.is_urgent,
+      inquiry_count: light.inquiry_count,
+      has_my_inquiry: light.has_my_inquiry,
+      can_view_all: light.can_view_all !== undefined ? light.can_view_all : full.can_view_all,
+      inquiries: light.inquiries || full.inquiries || [],
+      owner_id: light.owner_id || full.owner_id,
+      role_norm: light.role_norm || full.role_norm,
+      deep_key: light.deep_key || full.deep_key
+    }) : light;
+    $("dTitle").textContent = p.title;
+
+    const badges = $("dBadges");
+    badges.textContent = "";
+    if (p.is_urgent && p.status === "open") badges.appendChild(el("span", "tag urgent", "급구"));
+    if (p.status !== "open") badges.appendChild(el("span", "tag closed", "섭외마감"));
+    if (p.is_sample) badges.appendChild(el("span", "tag sample", "예시"));
+    if (p.kind === "equip") badges.appendChild(el("span", "tag equip", "장비·부대시설"));
+    else if (p.kind === "food") badges.appendChild(el("span", "tag food", "푸드트럭·입점"));
+    else if (p.kind === "public") badges.appendChild(el("span", "tag public", "행사 입찰 정보"));
+    badges.appendChild(el("span", "tag" + (p.category === "턴키(일괄)" ? " turnkey" : ""), p.category));
+    const rn = roleOf(p);
+    if (rn) badges.appendChild(el("span", "tag", rn));
+    const vDetail = venueOf(p);
+    if (vDetail.kind) badges.appendChild(el("span", "tag " + venueBadgeClass(vDetail.kind), venueLabel(vDetail)));
+    paymentBadges(p).forEach((b) => badges.appendChild(el("span", "tag pay", b)));
+    if (weatherOnly(p)) badges.appendChild(el("span", "tag rain", "🌧️ 우천·취소: " + weatherOnly(p)));
+
+    const meta = $("dMeta");
+    meta.textContent = "";
+    const isDirMeta = isDirectorRole(rn);
+    const isTkMeta = rn === "턴키(일괄)";
+    const metaRows = [
+      ["지역", p.region + (p.place_text ? " · " + p.place_text : "")],
+      ["실내·야외", venueLabel(vDetail) || "-"],
+      ["역할", rn || "-"],
+      ["일정", p.schedule_text || "협의"],
+      [isDirMeta ? "보수·프로젝트비" : (isTkMeta ? "턴키 일괄 예산" : "페이·예산"), p.pay_text || "협의"],
+      ["결제·세무 조건", payLineOf(p).join(" · ") || "-"],
+      ["🌧️ 우천·취소 기준", weatherOnly(p) || "-"]
+    ];
+    if (p.gear_text) metaRows.push([isDirMeta ? "담당 역할·업무" : (isTkMeta ? "필요 파트" : "장비·범위"), p.gear_text]);
+    if (p.duty_text) metaRows.push([isTkMeta ? "역할·세부 조건" : "담당 역할·업무", p.duty_text]);
+    if (!isDirMeta && !isTkMeta && p.scope_text) metaRows.push(["투입 범위", p.scope_text]);
+    if (!isDirMeta && !isTkMeta && p.layer_work) metaRows.push(["레이어(고소) 작업", p.layer_work]);
+    metaRows.push(
+      ["조건", perksWithoutVenue(p) || "-"],
+      ["업체·기관", p.org_name || "-"],
+      ["연락 안내", p.contact_hint || "아래 지원·문의 이용"]
+    );
+    metaRows.forEach(([k, v]) => {
+      const row = el("div", "");
+      const s = el("strong", "", k + "  ");
+      row.appendChild(s);
+      row.appendChild(el("span", "", v));
+      meta.appendChild(row);
+    });
+
+    $("dSummary").textContent = p.summary || (detailPending[state.activeId] ? "상세 내용을 불러오는 중…" : "등록된 상세 설명이 없습니다.");
+    $("dSampleNote").style.display = p.is_sample ? "block" : "none";
+
+    if (p.official_url && /^https?:\/\//.test(p.official_url)) {
+      $("dOfficialWrap").style.display = "block";
+      $("dOfficialLink").href = p.official_url;
+      const db = $("dDomainBadge");
+      db.textContent = "";
+      if (p.is_official_domain) {
+        db.appendChild(el("span", "tag talent", "공식 도메인 확인 (.go.kr / .ac.kr / .or.kr 등)"));
+      } else {
+        db.appendChild(el("span", "tag turnkey", "외부 링크 · 열기 전 출처를 꼭 확인하세요"));
+      }
+    } else {
+      $("dOfficialWrap").style.display = "none";
+    }
+
+    const wrap = $("inqListWrap");
+    const list = $("inqList");
+    list.textContent = "";
+    const inqs = p.inquiries || [];
+    const total = typeof p.inquiry_count === "number" ? p.inquiry_count : inqs.length;
+    const stLabel = { new: "접수", checking: "검토중", done: "섭외확정" };
+    const stCls = { new: "tag", checking: "tag turnkey", done: "tag talent" };
+    const canViewAll = p.can_view_all !== undefined ? p.can_view_all : me.role === "owner";
+    const canManageInq = me.role === "owner" || (!p.is_sample && p.owner_id && p.owner_id === me.user_id);
+
+    if (total > 0 || inqs.length > 0) {
+      wrap.style.display = "flex";
+      $("inqListTitle").textContent = canViewAll
+        ? "접수된 지원 · 문의 (" + total + "건)"
+        : "지원 · 문의 총 " + total + "건 (본인 내역만 표시)";
+      inqs.forEach((q) => {
+        const item = el("div", "inq-item");
+        const head = el("div", "inq-head");
+        head.appendChild(el("strong", "", q.sender_name + (q.sender_role ? " · " + q.sender_role : "")));
+        const st = q.status || "new";
+        head.appendChild(el("span", stCls[st] || "tag", stLabel[st] || "접수"));
+        item.appendChild(head);
+        item.appendChild(el("span", "", q.sender_contact + (q.memo ? " · " + q.memo : "")));
+
+        const acts = el("div", "inq-actions");
+        if (canManageInq) {
+          [["new", "접수"], ["checking", "검토중"], ["done", "섭외확정"]].forEach(([code, lbl]) => {
+            const btn = el("button", "mini-btn" + (st === code ? " active" : ""), lbl);
+            btn.type = "button";
+            btn.addEventListener("click", async () => {
+              const res = await fetch("api/inquiries/" + q.id + "/status", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: code })
+              });
+              const d = await res.json();
+              if (d.board) { board = d.board; renderAll(); toast("상태를 '" + lbl + "'(으)로 바꿨어요"); }
+            });
+            acts.appendChild(btn);
+          });
+        }
+        if (q.is_mine || me.role === "owner") {
+          const cBtn = el("button", "mini-btn danger", "문의 취소");
+          cBtn.type = "button";
+          cBtn.addEventListener("click", async () => {
+            const res = await fetch("api/inquiries/" + q.id, { method: "DELETE" });
+            const d = await res.json();
+            if (d.board) { board = d.board; renderAll(); toast("문의를 취소했어요"); }
+          });
+          acts.appendChild(cBtn);
+        }
+        if (acts.childNodes.length > 0) item.appendChild(acts);
+        list.appendChild(item);
+      });
+      if (!canViewAll) {
+        const note = el("div", "inq-item");
+        note.appendChild(el("span", "", "다른 지원자의 연락처는 작성자·소유자만 열람할 수 있습니다."));
+        list.appendChild(note);
+      }
+    } else {
+      wrap.style.display = "none";
+    }
+
+    const isClosed = p.status !== "open";
+    $("inqForm").style.display = isClosed ? "none" : "flex";
+    $("inqClosedNote").style.display = isClosed ? "block" : "none";
+
+    const canManage = me.role === "owner" || (!p.is_sample && p.owner_id && p.owner_id === me.user_id);
+    const manage = $("manageRow");
+    manage.textContent = "";
+    if (canManage) {
+      manage.style.display = "flex";
+      if (!p.is_sample) {
+        const editBtn = el("button", "btn btn-secondary", "✏️ 수정");
+        editBtn.type = "button";
+        editBtn.addEventListener("click", () => openEdit(p.id));
+        manage.appendChild(editBtn);
+      }
+      const nextSt = p.status === "open" ? "closed" : "open";
+      const stBtn = el("button", "btn btn-secondary", p.status === "open" ? "섭외마감 처리" : "다시 모집중");
+      stBtn.type = "button";
+      stBtn.addEventListener("click", async () => {
+        const res = await fetch("api/listings/" + p.id + "/status", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: nextSt })
+        });
+        const d = await res.json();
+        if (d.board) { board = d.board; renderAll(); toast(nextSt === "closed" ? "섭외마감 처리했어요" : "다시 모집중으로 열었어요"); }
+      });
+      manage.appendChild(stBtn);
+
+      const delBtn = el("button", "btn btn-danger", state.confirmDelete ? "정말 삭제" : "삭제");
+      delBtn.type = "button";
+      delBtn.addEventListener("click", async () => {
+        if (!state.confirmDelete) { state.confirmDelete = true; renderDetail(); return; }
+        const res = await fetch("api/listings/" + p.id, { method: "DELETE" });
+        const d = await res.json();
+        if (d.board) {
+          board = d.board;
+          delete detailCache[p.id];
+          delete detailPending[p.id];
+          delete detailLoaded[p.id];
+          $("detailBackdrop").classList.remove("open");
+          renderAll();
+          toast("삭제했어요");
+        }
+      });
+      manage.appendChild(delBtn);
+    } else {
+      manage.style.display = "none";
+    }
+  }
+
+  function setWeather(v) {
+    if (["우천 시에도 진행", "전일 취소 시 50%", "설치 전 0% · 철수비 별도", "협의"].includes(v)) {
+      $("fWeather").value = v;
+      $("fWeatherCustomWrap").style.display = "none";
+    } else {
+      $("fWeather").value = "__custom__";
+      $("fWeatherText").value = v;
+      $("fWeatherCustomWrap").style.display = "flex";
+    }
+  }
+  function currentWeather() {
+    return $("fWeather").value === "__custom__" ? $("fWeatherText").value.trim() : $("fWeather").value;
+  }
+  function openOptMore(open) {
+    const det = $("optMore");
+    if (open) det.open = true;
+    const bits = [];
+    if ($("fPayTiming").value) bits.push("💳 " + $("fPayTiming").value);
+    if (currentWeather()) bits.push("🌧️ " + currentWeather());
+    if ($("fGear").value.trim()) bits.push("장비 입력됨");
+    if (state.pickedPerks.size) bits.push("배지 " + state.pickedPerks.size);
+    $("optMoreSummary").textContent = bits.length ? "세부 조건 더 입력 · " + bits.join(" · ") : "세부 조건 더 입력 (선택)";
+  }
+
+  // ── 일정 달력 (시작일~종료일 + 시간 한 줄 / 설치·철거 일시 분리) ──
+  // schedule_text 문자열 하나로 저장해 기존 글·서버 스키마와 100% 호환한다.
+  // 형식: 2027-05-13 ~ 2027-05-15 (3일간) · 08:00~21:00
+  //      또는 2027-05-13 ~ 2027-05-15 (3일간) · 설치 2027-05-12 14:00~22:00 · 철거 2027-05-16 07:00~12:00
+  const SCHED_RE = /^(\d{4}-\d{2}-\d{2})(?:\s*~\s*(\d{4}-\d{2}-\d{2})(?:\s*\(\d+일간\))?)?(?:\s*·\s*(.*))?$/;
+  function daysInclusive(a, b) {
+    const d1 = new Date(a + "T00:00:00");
+    const d2 = new Date(b + "T00:00:00");
+    if (isNaN(d1) || isNaN(d2)) return 1;
+    return Math.round((d2 - d1) / 86400000) + 1;
+  }
+  function parseScheduleText(text) {
+    const raw = (text || "").trim();
+    if (!raw) return { empty: true };
+    const m = raw.match(SCHED_RE);
+    if (!m) return null; // 기존 자유 텍스트 → 그대로 보존
+    const out = { start: m[1], end: m[2] || m[1], time: "", split: false, setupDate: "", setupTime: "", teardownDate: "", teardownTime: "" };
+    const tail = (m[3] || "").trim();
+    if (tail) {
+      if (/^(설치|철거)/.test(tail)) {
+        out.split = true;
+        const sm = tail.match(/설치\s+(\d{4}-\d{2}-\d{2})?\s*([0-9:~]*)/);
+        const tm = tail.match(/철거\s+(\d{4}-\d{2}-\d{2})?\s*([0-9:~]*)/);
+        if (sm) { out.setupDate = sm[1] || ""; out.setupTime = sm[2] || ""; }
+        if (tm) { out.teardownDate = tm[1] || ""; out.teardownTime = tm[2] || ""; }
+      } else {
+        out.time = tail;
+      }
+    }
+    return out;
+  }
+  function computeScheduleText() {
+    const s0 = $("fStartDate").value;
+    const e0 = $("fEndDate").value;
+    const split = $("fSplitSchedule").checked;
+    const tr = $("fTimeRange").value.trim();
+    const sd = $("fSetupDate").value, st = $("fSetupTime").value.trim();
+    const td = $("fTeardownDate").value, tt = $("fTeardownTime").value.trim();
+    if (!s0 && !e0) {
+      if (!split && tr) return tr;
+      return state.legacySchedule || "";
+    }
+    let start = s0 || e0, end = e0 || s0;
+    if (end < start) { const tmp = start; start = end; end = tmp; }
+    const n = daysInclusive(start, end);
+    let out = (start === end) ? start : (start + " ~ " + end + " (" + n + "일간)");
+    if (split) {
+      if (sd || st) out += " · 설치 " + [sd, st].filter(Boolean).join(" ");
+      if (td || tt) out += " · 철거 " + [td, tt].filter(Boolean).join(" ");
+    } else if (tr) {
+      out += " · " + tr;
+    }
+    return out;
+  }
+  function syncScheduleUi() {
+    const s0 = $("fStartDate").value, e0 = $("fEndDate").value;
+    const split = $("fSplitSchedule").checked;
+    $("fSplitWrap").style.display = split ? "flex" : "none";
+    $("fTimeRangeWrap").style.display = split ? "none" : "flex";
+    const badge = $("fDaysBadge");
+    if (s0 || e0) {
+      let start = s0 || e0, end = e0 || s0;
+      if (end < start) { const tmp = start; start = end; end = tmp; }
+      const n = daysInclusive(start, end);
+      badge.textContent = n > 1 ? n + "일간" : "1일";
+      badge.style.display = "";
+    } else {
+      badge.style.display = "none";
+    }
+    const text = computeScheduleText();
+    $("fSchedule").value = text;
+    $("fSchedulePreview").textContent = text ? "공고 표시: " + text : "";
+    const legacy = $("fScheduleLegacy");
+    if (state.legacySchedule && !s0 && !e0) {
+      legacy.textContent = "기존 일정: " + state.legacySchedule + " — 날짜를 새로 고르면 새 일정으로 바뀝니다.";
+      legacy.style.display = "block";
+    } else {
+      legacy.style.display = "none";
+    }
+  }
+  function setupScheduleFromText(text) {
+    const raw = (text || "").trim();
+    state.legacySchedule = "";
+    $("fStartDate").value = ""; $("fEndDate").value = ""; $("fTimeRange").value = "";
+    $("fSplitSchedule").checked = false;
+    $("fSetupDate").value = ""; $("fSetupTime").value = ""; $("fTeardownDate").value = ""; $("fTeardownTime").value = "";
+    const p = parseScheduleText(raw);
+    if (p === null) {
+      state.legacySchedule = raw;
+    } else if (!p.empty) {
+      $("fStartDate").value = p.start;
+      $("fEndDate").value = p.end;
+      $("fSplitSchedule").checked = !!p.split;
+      if (p.split) {
+        $("fSetupDate").value = p.setupDate || ""; $("fSetupTime").value = p.setupTime || "";
+        $("fTeardownDate").value = p.teardownDate || ""; $("fTeardownTime").value = p.teardownTime || "";
+      } else {
+        $("fTimeRange").value = p.time || "";
+      }
+    }
+    syncScheduleUi();
+  }
+
+  function clearComposeForm() {
+    $("composeForm").reset();
+    $("pasteBox").value = "";
+    state.legacySchedule = "";
+    state.pickedPerks.clear();
+    state.quick.clear();
+    state.parts.clear();
+    state.layer = "없음";
+    state.venue = "";
+    state.venueType = "";
+    state.scopeMain = "";
+    state.scopeTransport = false;
+    if ($("fScopeTransport")) $("fScopeTransport").checked = false;
+    $("fWeatherCustomWrap").style.display = "none";
+    $("optMore").open = false;
+    $("pasteMore").open = false;
+    setPostKind("recruit");
+    $("fLevel").value = "";
+    populateSgg($("fSgg"), $("fSido").value, "", false);
+    updateRoleHint();
+    renderQuickChips(); renderScopeChips(); renderLayerSeg(); renderGearChips(); renderPerkChips(); renderVenueSeg();
+    applyRoleForm();
+    syncScheduleUi();
+  }
+
+  function setComposeMode(editingId) {
+    state.editingId = editingId;
+    $("composeTitle").textContent = editingId !== null ? "글 수정" : "글 올리기";
+    $("composeSubmitBtn").textContent = editingId !== null ? "수정 저장하기" : "등록하기";
+  }
+
+  function closeCompose() {
+    $("composeBackdrop").classList.remove("open");
+    if (state.editingId !== null) {
+      setComposeMode(null);
+      clearComposeForm();
+    }
+  }
+
+  async function openEdit(id) {
+    let p = detailCache[id];
+    if (!p) {
+      detailPending[id] = true;
+      await loadDetailFull(id);
+      p = detailCache[id];
+    }
+    const light = (board.listings || []).find((x) => x.id === id);
+    if (!p && light) p = light;
+    if (!p) { toast("글 정보를 불러오지 못했어요"); return; }
+
+    $("detailBackdrop").classList.remove("open");
+    setComposeMode(id);
+
+    state.pickedPerks = new Set((p.perks_text || "").split(",").map((s) => s.trim()).filter(Boolean));
+    state.quick = new Set();
+    if (p.is_urgent) state.quick.add("급구");
+    if ((p.perks_text || "").includes("세금계산서")) state.quick.add("세금계산서");
+    if (p.pay_timing === "당일지급") state.quick.add("당일지급");
+    const vScope = parseScopeText(p.scope_text || "");
+    state.scopeMain = vScope.main;
+    state.scopeTransport = vScope.transport;
+    state.layer = p.layer_work || "없음";
+
+    setPostKind(p.kind || "recruit");
+    const editRole = roleOf(p);
+    $("fLevel").value = editRole;
+    $("fCat").value = p.category || $("fCat").value;
+    $("fTitle").value = p.title || "";
+    const ri = parseRegion(p.region || "전국");
+    if (ri.legacy) {
+      ensureLegacySido(ri.legacy);
+      $("fSido").value = ri.legacy;
+      populateSgg($("fSgg"), ri.legacy, "", false);
+    } else {
+      const sd = SIDO_LIST.indexOf(ri.sido) >= 0 ? ri.sido : "전국";
+      $("fSido").value = sd;
+      populateSgg($("fSgg"), sd, ri.sgg || "", false);
+    }
+    $("fPlace").value = p.place_text || "";
+    const vEdit = venueOf(p);
+    state.venue = vEdit.kind || "";
+    state.venueType = vEdit.type || "";
+    setupScheduleFromText(p.schedule_text || "");
+    $("fPay").value = p.pay_text || "";
+    $("fGear").value = p.gear_text || "";
+    $("fDuty").value = p.duty_text || (isDirectorRole(editRole) ? (p.gear_text || "") : "");
+    state.parts = new Set();
+    if (editRole === "턴키(일괄)") {
+      const gt = p.gear_text || "";
+      TURNKEY_PARTS.forEach((part) => {
+        if (part === "레이어·트러스") {
+          if (/레이어|트러스/.test(gt)) state.parts.add(part); // 옛 '무대·트러스' 통합 칩도 포함
+        } else if (part === "LED") {
+          if (/LED/i.test(gt)) state.parts.add(part);
+        } else if (gt.indexOf(part) >= 0) {
+          state.parts.add(part);
+        }
+      });
+    }
+    $("fPayTiming").value = p.pay_timing || "";
+    setWeather((function () { const swE = splitWeather(p.weather_policy || ""); return swE.policy; })());
+    $("fOrg").value = p.org_name || "";
+    $("fContact").value = p.contact_hint || "";
+    $("fUrl").value = p.official_url || "";
+    $("fSummary").value = p.summary || "";
+    updateRoleHint();
+    renderQuickChips(); renderScopeChips(); renderLayerSeg(); renderGearChips(); renderPerkChips(); renderVenueSeg();
+    applyRoleForm();
+    $("optMore").open = false;
+    openOptMore();
+    $("composeBackdrop").classList.add("open");
+  }
+
+  function applyRoleDefaults(role) {
+    const cat = ROLE_CAT[role];
+    if (cat && $("fCat").querySelector('option[value="' + cat + '"]')) $("fCat").value = cat;
+    updateRoleHint();
+    renderGearChips();
+  }
+
+  function setPostKind(k) {
+    state.postKind = k;
+    document.querySelectorAll("#postKindSeg .seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.val === k);
+    });
+    $("officialUrlWrap").style.display = k === "public" ? "flex" : "none";
+    if (k === "equip") { $("fLevel").value = "장비·렌탈 공급"; applyRoleDefaults("장비·렌탈 공급"); $("fCat").value = "천막·집기·미니트러스"; renderGearChips(); }
+    else if (k === "food") { $("fLevel").value = "입점·셀러"; applyRoleDefaults("입점·셀러"); $("fCat").value = "푸드트럭·입점"; renderGearChips(); }
+    else if (k === "public") { $("fLevel").value = "턴키(일괄)"; applyRoleDefaults("턴키(일괄)"); }
+    applyRoleForm();
+  }
+
+  function buildAutoSummary(p) {
+    const sch = p.schedule_text || "일정 협의";
+    const payLine = (p.pay_text || "협의") + (p.pay_timing && p.pay_timing !== "협의" ? " · " + p.pay_timing : "");
+    const placeStr = p.place_text ? " " + p.place_text : "";
+    const venueBit = venueLabel(venueOf(p));
+    if (p.kind === "recruit" && isDirectorRole(p.role_level)) {
+      return [
+        "1. 행사 개요",
+        [p.title, p.region + placeStr, venueBit, sch].filter(Boolean).join(" · "),
+        "",
+        "2. 담당 역할",
+        "· 역할: " + p.role_level,
+        p.duty_text ? "· " + p.duty_text : "· 개·폐막식 총괄, 큐시트·대본·리허설 지휘",
+        "",
+        "3. 우대 경력",
+        "· " + p.role_level + " 실무 경력자 우대",
+        "",
+        "4. 보수 · 협의",
+        "보수 " + payLine + " · 세부 일정·인력·장비 범위는 상담·협의 후 계약서로 확정" + (p.perks_text ? " · " + p.perks_text : "") + (weatherOnly(p) ? " · 우천·취소: " + weatherOnly(p) : ""),
+        "",
+        "5. 진행 방식",
+        "세부 조건과 일정은 상담·협의 후 계약서 작성으로 확정합니다."
+      ].join("\n");
+    }
+    if (p.kind === "recruit" && p.role_level === "턴키(일괄)") {
+      const tk = [
+        "1. 행사 개요",
+        [p.title, p.region + placeStr, venueBit, sch].filter(Boolean).join(" · "),
+        "",
+        "2. 진행 범위 / 조건",
+        "· 필요 파트: " + (p.gear_text || "협의")
+      ];
+      if (p.duty_text) tk.push("· 세부 조건: " + p.duty_text);
+      tk.push("· 일정: " + sch);
+      tk.push("");
+      tk.push("3. 우대 경력");
+      tk.push("· 턴키(일괄) 시스템 시공 실적 보유 업체, 파트별 자체 인력·장비 보유 팀");
+      tk.push("");
+      tk.push("4. 대우 · 정산");
+      tk.push("예산 " + payLine + " · 세금계산서 발행" + (p.perks_text ? " · " + p.perks_text : "") + (weatherOnly(p) ? " · 우천·취소: " + weatherOnly(p) : ""));
+      tk.push("");
+      tk.push("5. 진행 방식");
+      tk.push("세부 견적·사양은 미팅·협의 후 계약서 작성으로 확정합니다.");
+      return tk.join("\n");
+    }
+    const lines = [
+      "1. 행사 소개",
+      [p.title, p.region + placeStr, venueBit, sch].filter(Boolean).join(" · "),
+      "",
+      "2. 담당 역할 / 작업 조건",
+      "· 역할: " + p.role_level
+    ];
+    if (p.gear_text) lines.push("· 장비·콘솔·기본기: " + p.gear_text);
+    if (p.scope_text) lines.push("· 투입 범위: " + p.scope_text);
+    if (p.layer_work) lines.push("· 레이어(고소) 작업: " + p.layer_work);
+    lines.push("· 일정: " + sch);
+    lines.push("");
+    lines.push("3. 우대 경력");
+    lines.push("· " + p.role_level + " 실무 경력자 우대");
+    lines.push("");
+    lines.push("4. 대우 · 정산");
+    lines.push(payLine + " · 지급일 기준 2026-12-31까지 3.3%, 2027-01-01부터 사업소득 원천징수 2.2%(지방소득세 포함)" + (p.perks_text ? " · " + p.perks_text : "") + (weatherOnly(p) ? " · 우천·취소: " + weatherOnly(p) : ""));
+    lines.push("");
+    lines.push("5. 진행 방식");
+    lines.push("세부 조건과 일정은 미팅 후 계약서 작성으로 확정합니다.");
+    return lines.join("\n");
+  }
+
+  function fillTemplate() {
+    const mode = formMode();
+    const role = $("fLevel").value || "(역할)";
+    let tpl;
+    if (mode === "director") {
+      tpl = [
+        "1. 행사 개요",
+        "(행사명 · 일정 · 장소 · 규모)",
+        "",
+        "2. 담당 역할",
+        "· 역할: " + role,
+        "· 담당 업무: " + ($("fDuty").value.trim() || "개·폐막식 총괄, 큐시트·대본·리허설 지휘 등"),
+        "",
+        "3. 우대 경력",
+        "(유사 행사 " + role + " 경력)",
+        "",
+        "4. 보수 · 협의",
+        "보수: " + ($("fPay").value.trim() || "협의 · 상담 후 결정") + " · 세부 일정·인력·장비 범위는 상담·협의 후 계약서로 확정",
+        "",
+        "5. 진행 방식",
+        "세부 조건과 일정은 상담·협의 후 계약서 작성으로 확정합니다."
+      ].join("\n");
+    } else if (mode === "turnkey") {
+      const parts = state.parts.size ? orderedParts().join(" · ") : "(예: 무대 · 레이어·트러스 · 음향 · 조명 · LED · 영상 · 중계)";
+      tpl = [
+        "1. 행사 개요",
+        "(행사명 · 일정 · 장소 · 규모)",
+        "",
+        "2. 진행 범위 / 조건",
+        "· 필요 파트: " + parts,
+        "· 세부 조건: " + ($("fDuty").value.trim() || "(무대 규모 · 수량 · 일정)"),
+        "· 일정: " + ($("fSchedule").value.trim() || "(셋업~리허설~본행사~철수)"),
+        "",
+        "3. 우대 경력",
+        "(턴키(일괄) 시스템 시공 실적 보유 업체)",
+        "",
+        "4. 대우 · 정산",
+        "예산: " + ($("fPay").value.trim() || "일괄 견적 협의") + " · 세금계산서 발행 · 세부 견적·사양은 미팅·협의 후 계약서로 확정",
+        "",
+        "5. 진행 방식",
+        "세부 견적·사양은 미팅·협의 후 계약서 작성으로 확정합니다."
+      ].join("\n");
+    } else {
+      const hideSL = hideScopeLayerMode();
+      const scope = currentScopeText() || "(예: 풀타임(설치·오퍼·철거) / 설치·철거 포함 / 몸만 출근(오퍼·진행만) / 설치만 / 철거만 — 하나 선택)";
+      const lines = [
+        "1. 행사 소개",
+        "(행사명 · 일정 · 장소 · 규모)",
+        "",
+        "2. 담당 역할 / 작업 조건",
+        "· 역할: " + role,
+        "· 장비·콘솔·기본기: " + ($("fGear").value.trim() || "(콘솔·장비·기본기)")
+      ];
+      if (!hideSL) { lines.push("· 투입 범위: " + scope); lines.push("· 레이어(고소) 작업: " + state.layer); }
+      lines.push("· 일정: " + ($("fSchedule").value.trim() || "(셋업·리허설·본행사·철수)"));
+      lines.push("");
+      lines.push("3. 우대 경력");
+      lines.push("(유사 행사·콘솔 운용 경력)");
+      lines.push("");
+      lines.push("4. 대우 · 정산");
+      lines.push("보수: " + ($("fPay").value.trim() || "(금액)") + " · 지급일 기준 2026-12-31까지 3.3%, 2027-01-01부터 사업소득 원천징수 2.2%(지방소득세 포함) · 식사·숙박 등: " + (currentWeather() ? "우천·취소 " + currentWeather() : ""));
+      lines.push("");
+      lines.push("5. 진행 방식");
+      lines.push("세부 조건과 일정은 미팅 후 계약서 작성으로 확정합니다.");
+      tpl = lines.join("\n");
+    }
+    $("fSummary").value = tpl;
+    $("fSummary").focus();
+    openOptMore();
+    toast("5단 공고문 틀을 넣었어요");
+  }
+
+  function autoParse() {
+    const raw = $("pasteBox").value.trim();
+    if (!raw) { toast("붙여넣은 글이 없어요"); return; }
+    const first = raw.split(/\n/)[0].trim();
+    if (!$("fTitle").value.trim()) $("fTitle").value = first.slice(0, 80);
+    $("fSummary").value = raw;
+
+    let roleSet = "";
+    if (/턴키|일괄|원스톱|풀시스템/.test(raw)) { $("fCat").value = "턴키(일괄)"; roleSet = "턴키(일괄)"; }
+    else if (/총감독|연출감독/.test(raw)) { $("fCat").value = "총감독"; roleSet = "총감독"; }
+    else if (/무대감독|조감독|\bSM\b|\bAD\b/i.test(raw)) { $("fCat").value = "무대감독(SM)"; roleSet = "무대감독(SM)·조감독(AD)"; }
+    else if (/MC|사회자|아나운서|진행자|통역|수어|수화|공연\s*팀|버스킹|축가/i.test(raw)) { $("fCat").value = "진행·MC·공연"; roleSet = "진행·MC·공연"; }
+    else if (/조명|타이탄|타이거터치|avolites|grandma|grand\s*ma|\bma2\b|\bma3\b|chamsys|cham\s*sys|magicq|\bhog\b|etc\b|\beos\b|\bion\b|wolfmix|sunlite|quartz|tiger\s*pearl|무빙|씬짜|행잉패치|프로그래머/i.test(raw)) { $("fCat").value = "조명"; roleSet = "조명감독"; }
+    else if (/음향|foh|m32|cl5|cl·ql|cl\/ql|dm7|dm3|\btf\b|\bpm\b|wing|x32|dlive|avantis|\bsq\b|\bqu\b|digico|\bsd\b|quantum|soundcraft|vi\/si|avid|venue|s6l|mackie|allen\s*&?\s*heath|rf|스피커|핀마이크|라인\s*8자|8자\s*감기|패치표|단테|iem/i.test(raw)) { $("fCat").value = "음향"; roleSet = "음향감독"; }
+    else if (/악기|백라인|드럼|앰프|건반|신디|스테이지\s*핸드|기타\s*앰프/i.test(raw) || /(공연|밴드|연주).{0,15}(세팅|철수)|(세팅|철수).{0,15}(공연|밴드|연주)/.test(raw)) { $("fCat").value = "악기·백라인 세팅/철수"; roleSet = "악기·백라인"; }
+    else if (/led|레졸룸|노바스타|novastar|brompton|colorlight|barco|watchout|millumin|propresenter|analog\s*way|vmix|\bvj\b/i.test(raw)) { $("fCat").value = "LED(영상)"; roleSet = /크루|설치|철수/.test(raw) ? "설치·철거 크루" : "LED·영상감독"; }
+    else if (/중계|스위처|atem|tricaster|sony\s*xvs|mvs|roland\s*v|clear-?com|hollyland|카메라/i.test(raw)) { $("fCat").value = "중계"; roleSet = "중계감독(PD·TD)"; }
+    else if (/드론|항공\s*촬영/.test(raw)) { $("fCat").value = "드론·항공촬영"; roleSet = "드론·항공촬영"; }
+    else if (/트러스|레이어|레이허|무대|백월|오케스트라\s*세팅/.test(raw)) { $("fCat").value = "무대·트러스"; roleSet = "설치·철거 크루"; }
+    else if (/특효|특수효과|스파큘라|co2/i.test(raw)) { $("fCat").value = "특수효과"; roleSet = "설치·철거 크루"; }
+    else if (/경호|보디가드|경비|주차\s*관리|교통\s*통제|안전\s*요원|질서\s*유지/.test(raw)) { $("fCat").value = "경호·안전·주차"; roleSet = "경호·안전·주차"; }
+    else if (/이동식\s*화장실|화장실|냉난방|열풍기|온풍기|대형\s*선풍기|선풍기|미스트/.test(raw)) { $("fCat").value = "화장실·냉난방기"; roleSet = "장비·렌탈 공급"; }
+    else if (/안전\s*펜스|바리케이드|라인\s*밸트|라인\s*벨트|크라우드\s*바|가설\s*펜스|출입\s*게이트/.test(raw)) { $("fCat").value = "안전·가설·펜스"; roleSet = /크루|설치|철거/.test(raw) ? "설치·철거 크루" : "장비·렌탈 공급"; }
+    else if (/옥타늄|목공\s*부스|홍보\s*부스|전시\s*부스|부스\s*(제작|설치|철거)|(제작|설치|철거).{0,6}부스/.test(raw)) { $("fCat").value = "전시·행사 부스"; roleSet = /크루|설치|철거/.test(raw) ? "설치·철거 크루" : "장비·렌탈 공급"; }
+    else if (/발전차|발전기|분전함|kw/i.test(raw)) { $("fCat").value = "발전차·발전기"; roleSet = "장비·렌탈 공급"; }
+    else if (/에어\s*바운스|워터\s*슬라이드|에어\s*아치|에어\s*간판|물놀이/.test(raw)) { $("fCat").value = "에어조형물·물놀이"; roleSet = "장비·렌탈 공급"; }
+    else if (/몽골\s*텐트|캐노피|천막|플라스틱\s*의자|접이식\s*의자|접이식\s*테이블|듀라\s*테이블|팔걸이\s*의자|안내\s*데스크|차단봉/.test(raw)) { $("fCat").value = "천막·집기·미니트러스"; roleSet = "장비·렌탈 공급"; }
+    else if (/푸드\s*트럭|케이터링|플리\s*마켓|체험\s*부스/.test(raw)) { $("fCat").value = "푸드트럭·입점"; roleSet = "입점·셀러"; }
+    else if (/스케치\s*영상|행사\s*사진|하이라이트|릴스/.test(raw)) { $("fCat").value = "사진·영상·드론"; roleSet = "기타"; }
+    else if (/섭외/.test(raw)) { $("fCat").value = "진행·MC·공연"; roleSet = "진행·MC·공연"; }
+    if (roleSet) $("fLevel").value = roleSet;
+    updateRoleHint();
+    const parsedCat = $("fCat").value;
+
+    if (/나라장터|입찰|공고|문화재단|g2b/.test(raw)) setPostKind("public");
+    else if (/푸드\s*트럭|케이터링|플리\s*마켓|체험\s*부스|입점/.test(raw)) setPostKind("food");
+    else if (/크루|스태프|알바|기사/.test(raw) && !/렌탈|견적|발주/.test(raw)) setPostKind("recruit");
+    else if (/발전차|발전기|에어\s*바운스|워터\s*슬라이드|몽골\s*텐트|플라스틱\s*의자|듀라\s*테이블|바리케이드|이동식\s*화장실|캐노피|천막|접이식|팔걸이|안전\s*펜스|라인\s*벨트|냉난방|열풍기|선풍기|옥타늄|목공\s*부스|홍보\s*부스|전시\s*부스|부스\s*(제작|설치|철거)|스모그|컨페티|미니\s*트러스\s*포토존/.test(raw)) setPostKind("equip");
+    else setPostKind("recruit");
+
+    // setPostKind가 기본 분야·역할을 덮어쓰므로 자동 분류 결과를 다시 적용한다.
+    if (parsedCat) $("fCat").value = parsedCat;
+    if (roleSet) $("fLevel").value = roleSet;
+    updateRoleHint();
+    renderGearChips();
+    guessRegion(raw);
+    applyRoleForm();
+
+    const payMatch = raw.match(/(\d+(?:~\d+)?\s*만\s*원?|\d{2,3},\d{3}\s*원?)/);
+    if (payMatch && !$("fPay").value.trim()) $("fPay").value = payMatch[1];
+
+    // 투입 범위·레이어 감지
+    {
+      const hasOff = /몸만\s*출근|현장\s*오퍼만|현장\s*오퍼\s*만|오퍼만/.test(raw);
+      const hasSetOnly = /설치만/.test(raw);
+      const hasTearOnly = /철거만/.test(raw);
+      if (hasOff && (hasSetOnly || hasTearOnly)) state.scopeMain = "풀타임(설치·오퍼·철거)";
+      else if ((hasSetOnly && hasTearOnly) || /설치\s*[·\/,]\s*철거\s*포함/.test(raw)) state.scopeMain = "설치·철거 포함";
+      else if (hasOff) state.scopeMain = "몸만 출근(오퍼·진행만)";
+      else if (hasSetOnly) state.scopeMain = "설치만";
+      else if (hasTearOnly) state.scopeMain = "철거만";
+      state.scopeTransport = !!state.scopeTransport || /창고\s*상차|차량\s*운행|운행·복귀|복귀\s*포함/.test(raw);
+    }
+    if (/레이어.{0,12}(?:있음|있습니다)|고소.{0,8}작업\s*있음/.test(raw)) state.layer = "있음(사전 고지)";
+    else if (/레이어.{0,12}(?:없음|없습니다)|고소.{0,8}작업\s*없음/.test(raw)) state.layer = "없음";
+    else if (/레이어.{0,8}해당\s*없음/.test(raw)) state.layer = "해당 없음";
+
+    let autoOpt = false;
+    if (/급구|긴급|전날|펑크|땜빵|대타|재업/.test(raw) || /당일(?!\s*(?:지급|정산|입금|결제))/.test(raw)) state.quick.add("급구");
+    if (/2\.2/.test(raw)) state.pickedPerks.add("2.2% 원천징수(27년~)");
+    else if (/3\.3/.test(raw)) state.pickedPerks.add("3.3% 원천징수(~26년)");
+    else if (/원천징수|원천/.test(raw)) state.pickedPerks.add("2.2% 원천징수(27년~)");
+    if (/공제\s*없음|공제\s*안함/.test(raw)) state.pickedPerks.add("공제 없음");
+    if (/당일\s*(?:지급|정산)|바로\s*지급|현장\s*(?:즉시|지급|정산)/.test(raw)) { state.pickedPerks.add("당일지급"); state.quick.add("당일지급"); }
+    if (/다음날|익일/.test(raw)) state.pickedPerks.add("익일 지급");
+    if (/세금계산서/.test(raw)) state.quick.add("세금계산서");
+    // 추가 수당 3종 (현장 인력 모드) 자동 감지
+    if (/오버타임|시간\s*초과|초과\s*수당|연장\s*수당/.test(raw)) state.pickedPerks.add("오버타임(시간 초과) 추가");
+    if (/(?:야간|심야)\s*(?:할증|수당|추가)|야간·심야/.test(raw)) state.pickedPerks.add("야간·심야 할증");
+    if (/주말\s*(?:할증|수당)|공휴일\s*(?:할증|수당)|명절\s*(?:할증|수당)|주말·공휴일/.test(raw)) state.pickedPerks.add("주말·공휴일·명절 할증");
+
+    if (/익월\s*말|다음\s*달\s*말/.test(raw)) { $("fPayTiming").value = "익월말"; autoOpt = true; }
+    else if (/익일|다음\s*날\s*지급|차일/.test(raw)) { $("fPayTiming").value = "익일지급"; autoOpt = true; }
+    else if (/(당일|현장)\s*(지급|정산|입금|결제)|바로\s*지급|즉시\s*지급/.test(raw)) { $("fPayTiming").value = "당일지급"; autoOpt = true; }
+    else if (/행사\s*후\s*1주|1주일?|일주일\s*후/.test(raw)) { $("fPayTiming").value = "행사 후 1주"; autoOpt = true; }
+
+    if (/우천\s*시에도\s*진행|비\s*와도\s*진행|우천\s*여부와?\s*관계없이/.test(raw)) { setWeather("우천 시에도 진행"); autoOpt = true; }
+    else if (/(전일|하루\s*전|1일\s*전).{0,12}취소.{0,12}50|50\s*%.{0,12}(취소|위약)|취소\s*시\s*50/.test(raw)) { setWeather("전일 취소 시 50%"); autoOpt = true; }
+    else if (/설치\s*전.{0,8}0\s*%|철수비\s*별도|철수\s*비용\s*별도/.test(raw)) { setWeather("설치 전 0% · 철수비 별도"); autoOpt = true; }
+    else if (/우천|비\s*올|취소료|대기료|철수비|취소\s*위약/.test(raw)) {
+      const wm = raw.match(/[^\n.。]{0,24}(?:우천|비\s*올|취소료|대기료|철수비)[^\n.。]{0,24}/);
+      setWeather(wm ? wm[0].trim().slice(0, 60) : "협의");
+      autoOpt = true;
+    }
+    if (/14일\s*이내/.test(raw)) state.pickedPerks.add("14일 이내 지급");
+    if (/픽업\s*가능/.test(raw)) state.pickedPerks.add("픽업 가능");
+    if (/픽업\s*[:：]?\s*[xX없음]/.test(raw)) state.pickedPerks.add("픽업 없음(개별이동)");
+    if (/개인\s*장갑/.test(raw)) state.pickedPerks.add("개인장갑 필수");
+    if (/1인\s*1실|숙박/.test(raw)) state.pickedPerks.add("숙박 제공");
+    if (/식사|식대/.test(raw)) state.pickedPerks.add("식사 제공");
+    if (/유류비|교통비/.test(raw)) state.pickedPerks.add("유류비 지원");
+    if (/안전화/.test(raw)) state.pickedPerks.add("안전화 필수");
+    if (/자차/.test(raw)) state.pickedPerks.add("자차 보유");
+    if (/경비업|허가업체/.test(raw)) state.pickedPerks.add("경비업 허가업체");
+    if (/지게차\s*하차/.test(raw)) state.pickedPerks.add("지게차 하차 필요");
+    if (/지게차\s*진입/.test(raw)) state.pickedPerks.add("지게차 진입 가능");
+    if (/반입구/.test(raw)) state.pickedPerks.add("반입구 높이 확인");
+    if (/전력|kw/i.test(raw)) state.pickedPerks.add("전력(kW) 확인");
+    // 실내·야외 구분 + 행사장 유형 자동 추정
+    {
+      const mIn = /실내|공연장|아트센터|컨벤션|컨퍼런스|호텔|연회장|강당|체육관|극장/.test(raw);
+      const mOut = /야외|실외|야외무대|광장|공원|운동장|축제장/.test(raw);
+      let vk = "";
+      if (/실내\s*\+\s*야외|실내·야외|실내\/야외|실내외/.test(raw)) vk = "실내+야외";
+      else if (mIn && mOut) vk = "실내+야외";
+      else if (mIn) vk = "실내";
+      else if (mOut) vk = "야외";
+      if (vk) setVenue(vk, inferVenueType(raw, vk));
+    }
+    if (/유류비\s*별도/.test(raw)) state.pickedPerks.add("유류비 별도");
+    if (/보건증|영업신고/.test(raw)) state.pickedPerks.add("영업신고증·보건증");
+    if (/입점비|수수료/.test(raw)) state.pickedPerks.add("입점비·수수료");
+    if (/고정비/.test(raw)) state.pickedPerks.add("고정비 지급");
+    if (/전기.*가스|가스.*전기/.test(raw)) state.pickedPerks.add("전기·가스 지원");
+    if (/야간\s*비행|특별\s*비행|야간.*드론|드론.*야간/.test(raw)) state.pickedPerks.add("야간비행 특별승인");
+    if (/비행\s*승인|촬영\s*허가|드론\s*원스톱/.test(raw)) state.pickedPerks.add("비행·촬영 허가 완료");
+    if (/사용\s*사업|초경량/.test(raw)) state.pickedPerks.add("초경량비행장치사용사업");
+    if (/이틀\s*다|전일\s*가능/.test(raw)) state.pickedPerks.add("셋업·철수 일괄 필수");
+
+    if (/기체|보험/.test(raw)) state.pickedPerks.add("기체·보험 포함");
+    renderQuickChips();
+    renderScopeChips();
+    renderLayerSeg();
+    renderPerkChips();
+    renderGearChips();
+    applyRoleForm();
+    if (autoOpt) $("optMore").open = true;
+    openOptMore();
+    toast("핵심 내용을 자동으로 채웠어요");
+  }
+
+  // ── 📅 월별 축제 전용 탭 (메인 목록과 완전 분리 · 탭 첫 클릭 시 lazy 로드) ──
+  const FEST_MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const festState = { loaded: false, loading: false, error: false, list: [], meta: null, month: 1, sido: "전체", q: "", confirmedOnly: false };
+  function syncFestTabBtn() {
+    const fb = $("festTabBtn");
+    if (!fb) return;
+    const on = state.kind === "festival";
+    fb.classList.toggle("active", on);
+    fb.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  function initFestivalUi() {
+    const fbBtn = $("festTabBtn");
+    if (fbBtn) fbBtn.addEventListener("click", () => {
+      state.kind = "festival";
+      document.querySelectorAll("#kindTabs .tab").forEach((x) => { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
+      syncFestTabBtn();
+      applyKindView();
+      try { window.scrollTo(0, 0); } catch (_) {}
+    });
+    const backBtn = $("festBackBtn");
+    if (backBtn) backBtn.addEventListener("click", () => {
+      state.kind = "all";
+      document.querySelectorAll("#kindTabs .tab").forEach((x) => {
+        const on = x.dataset.kind === "all";
+        x.classList.toggle("active", on); x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      syncFestTabBtn();
+      applyKindView();
+    });
+    const box = $("festMonthChips");
+    if (!box || box.childNodes.length) return;
+    FEST_MONTHS.forEach((m) => {
+      const b = el("button", "month-chip" + (festState.month === m ? " active" : ""), m + "월");
+      b.type = "button";
+      b.dataset.month = String(m);
+      b.setAttribute("aria-pressed", festState.month === m ? "true" : "false");
+      b.addEventListener("click", () => {
+        festState.month = m;
+        box.querySelectorAll(".month-chip").forEach((x) => {
+          const on = Number(x.dataset.month) === m;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        renderFestivals();
+      });
+      box.appendChild(b);
+    });
+    const sel = $("festSido");
+    if (sel && sel.options.length <= 1) {
+      SIDO_LIST.forEach((sd) => { const o = el("option", "", sd); o.value = sd; sel.appendChild(o); });
+    }
+    $("festSido").addEventListener("change", (e) => { festState.sido = e.target.value; renderFestivals(); });
+    $("festSearch").addEventListener("input", (e) => { festState.q = e.target.value; renderFestivals(); });
+    $("festConfirmedBtn").addEventListener("click", () => {
+      festState.confirmedOnly = !festState.confirmedOnly;
+      $("festConfirmedBtn").classList.toggle("active", festState.confirmedOnly);
+      $("festConfirmedBtn").setAttribute("aria-pressed", festState.confirmedOnly ? "true" : "false");
+      renderFestivals();
+    });
+  }
+  async function ensureFestivals() {
+    if (festState.loaded || festState.loading) return;
+    festState.loading = true;
+    festState.error = false;
+    try {
+      const res = await fetch("api/festivals");
+      if (!res.ok) throw new Error("http " + res.status);
+      const data = await res.json();
+      festState.list = Array.isArray(data.festivals) ? data.festivals : [];
+      festState.meta = data.meta || null;
+      festState.loaded = true;
+    } catch (_) {
+      festState.error = true;
+    }
+    festState.loading = false;
+    if (state.kind === "festival") renderFestivals();
+  }
+  function festFiltered() {
+    const q = festState.q.trim().toLowerCase();
+    return festState.list.filter((f) => {
+      if (Number(f.m) !== Number(festState.month)) return false;
+      if (festState.sido !== "전체" && f.sido !== festState.sido) return false;
+      if (festState.confirmedOnly && f.status !== "확정") return false;
+      if (q) {
+        const hay = [f.name, f.sido, f.sgg, f.venue, f.org, f.cat, f.tip, f.period].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+  function renderFestivals() {
+    const grid = $("festList");
+    if (!grid) return;
+    grid.textContent = "";
+    const meta = festState.meta;
+    $("festMetaLine").textContent = meta
+      ? "전국 " + meta.count + "건 · 2027 확정 " + meta.confirmed + " · 매년 예정 " + meta.expected + " · " + (meta.asis || "2026-12-28") + " 수집"
+      : "2027 캘린더";
+    if (!festState.loaded) {
+      if (festState.error) {
+        grid.appendChild(el("div", "empty", "축제 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요."));
+        $("festCount").textContent = "0";
+        return;
+      }
+      grid.appendChild(el("div", "fest-loading", "전국 월별 축제 데이터를 불러오는 중…"));
+      $("festCount").textContent = "0";
+      return;
+    }
+    const monthAll = festState.list.filter((f) => Number(f.m) === Number(festState.month));
+    const rows = festFiltered();
+    $("festCount").textContent = rows.length;
+    $("festCountAll").textContent = "· " + festState.month + "월 전체 " + monthAll.length + "건 / 전국 " + festState.list.length + "건";
+    const bits = [festState.month + "월"];
+    if (festState.sido !== "전체") bits.push(festState.sido);
+    if (festState.confirmedOnly) bits.push("2027 확정만");
+    if (festState.q.trim()) bits.push("'" + festState.q.trim() + "'");
+    $("festActiveHint").textContent = "조건: " + bits.join(" · ");
+    if (!rows.length) {
+      grid.appendChild(el("div", "empty", festState.month + "월 조건에 맞는 축제가 없어요. 다른 달이나 시·도를 골라 보세요."));
+      return;
+    }
+    rows.forEach((f) => {
+      const card = el("article", "fest-card");
+      const badges = el("div", "badges");
+      badges.appendChild(el("span", "tag " + (f.status === "확정" ? "confirmed" : "expected"), f.status === "확정" ? "2027 확정" : "매년 예정"));
+      if (f.cat) badges.appendChild(el("span", "tag", f.cat));
+      card.appendChild(badges);
+      card.appendChild(el("h3", "card-title", f.name));
+      const metaBox = el("div", "card-meta");
+      metaBox.appendChild(el("span", "", "📍 " + [f.sido, f.sgg].filter(Boolean).join(" ") + (f.venue ? " · " + f.venue : "")));
+      metaBox.appendChild(el("span", "", "🗓 " + (f.period || "-")));
+      if (f.org) metaBox.appendChild(el("span", "", "주최·주관 " + f.org));
+      card.appendChild(metaBox);
+      if (f.tip) {
+        const tip = el("div", "fest-tip");
+        tip.appendChild(el("strong", "", "📌 2~3개월 전 입찰·영업 준비"));
+        tip.appendChild(el("span", "", f.tip));
+        card.appendChild(tip);
+      }
+      const links = el("div", "fest-links");
+      if (f.url && /^https?:\/\//.test(f.url)) {
+        const a = el("a", "fest-link", "공식 출처 ↗");
+        a.href = f.url; a.target = "_blank"; a.rel = "noopener";
+        links.appendChild(a);
+      }
+      if (f.home && /^https?:\/\//.test(f.home)) {
+        const a2 = el("a", "fest-link", "축제 홈페이지 ↗");
+        a2.href = f.home; a2.target = "_blank"; a2.rel = "noopener";
+        links.appendChild(a2);
+      }
+      if (links.childNodes.length) card.appendChild(links);
+      grid.appendChild(card);
+    });
+  }
+  function applyKindView() {
+    const fest = state.kind === "festival";
+    $("searchRow").style.display = fest ? "none" : "";
+    $("filterPanel").style.display = fest ? "none" : "";
+    $("filterToggleBtn").style.display = fest ? "none" : "";
+    $("resultLine").style.display = fest ? "none" : "";
+    $("listGrid").style.display = fest ? "none" : "";
+    $("festivalSection").style.display = fest ? "block" : "none";
+    if (fest) {
+      ensureFestivals();
+      renderFestivals();
+    } else {
+      renderList();
+    }
+  }
+
+  function renderAll() {
+    (board.listings || []).forEach((p) => { if (!p.status) p.status = "open"; });
+    renderKpis();
+    renderChips();
+    renderList();
+    updateFilterUi();
+    if ($("detailBackdrop").classList.contains("open")) renderDetail();
+  }
+
+  // Events
+  document.querySelectorAll("#kindTabs .tab").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.kind = b.dataset.kind;
+      document.querySelectorAll("#kindTabs .tab").forEach((x) => {
+        const on = x === b;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      syncFestTabBtn();
+      applyKindView();
+    });
+  });
+  $("searchInput").addEventListener("input", (e) => { state.q = e.target.value; renderList(); });
+  $("urgentChip").addEventListener("click", () => { state.urgentOnly = !state.urgentOnly; renderList(); updateFilterUi(); });
+  $("filterToggleBtn").addEventListener("click", () => {
+    const pn = $("filterPanel");
+    pn.classList.toggle("open");
+    $("filterToggleBtn").setAttribute("aria-expanded", pn.classList.contains("open") ? "true" : "false");
+  });
+  $("levelSelect").addEventListener("change", (e) => { state.level = e.target.value; renderList(); updateFilterUi(); });
+  $("sidoSelect").addEventListener("change", (e) => {
+    state.sido = e.target.value; state.sgg = "전체";
+    populateSgg($("sggSelect"), state.sido === "전체" ? "" : state.sido, "전체", true);
+    renderList(); updateFilterUi();
+  });
+  $("sggSelect").addEventListener("change", (e) => { state.sgg = e.target.value; renderList(); updateFilterUi(); });
+  $("sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; renderList(); });
+  $("paySelect").addEventListener("change", (e) => { state.payFilter = e.target.value; renderList(); updateFilterUi(); });
+  $("hideClosedBtn").addEventListener("click", () => {
+    state.hideClosed = !state.hideClosed;
+    $("hideClosedBtn").classList.toggle("active", state.hideClosed);
+    $("hideClosedBtn").setAttribute("aria-pressed", state.hideClosed ? "true" : "false");
+    renderList(); updateFilterUi();
+  });
+  $("myPostsBtn").addEventListener("click", () => {
+    state.myPostsOnly = !state.myPostsOnly;
+    $("myPostsBtn").classList.toggle("active", state.myPostsOnly);
+    $("myPostsBtn").setAttribute("aria-pressed", state.myPostsOnly ? "true" : "false");
+    renderList(); updateFilterUi();
+  });
+  $("myInqBtn").addEventListener("click", () => {
+    state.myInqOnly = !state.myInqOnly;
+    $("myInqBtn").classList.toggle("active", state.myInqOnly);
+    $("myInqBtn").setAttribute("aria-pressed", state.myInqOnly ? "true" : "false");
+    renderList(); updateFilterUi();
+  });
+  $("resetFiltersBtn").addEventListener("click", () => {
+    state.kind = "all"; state.cat = "전체"; state.level = "전체"; state.sido = "전체"; state.sgg = "전체";
+    state.sort = "urgent"; state.q = "";
+    state.hideClosed = false; state.myPostsOnly = false; state.myInqOnly = false;
+    state.urgentOnly = false; state.payFilter = "전체";
+    $("searchInput").value = ""; $("levelSelect").value = "전체";
+    $("sidoSelect").value = "전체"; populateSgg($("sggSelect"), "", "전체", true);
+    $("sortSelect").value = "urgent";
+    $("paySelect").value = "전체";
+    document.querySelectorAll("#kindTabs .tab").forEach((x) => {
+      const on = x.dataset.kind === "all";
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    ["hideClosedBtn", "myPostsBtn", "myInqBtn"].forEach((id) => {
+      $(id).classList.remove("active");
+      $(id).setAttribute("aria-pressed", "false");
+    });
+    syncFestTabBtn();
+    applyKindView();
+    renderAll();
+    toast("필터를 초기화했어요");
+  });
+
+  $("openComposeBtn").addEventListener("click", () => {
+    if (state.editingId !== null) {
+      setComposeMode(null);
+      clearComposeForm();
+    }
+    renderQuickChips(); renderScopeChips(); renderLayerSeg(); renderGearChips(); renderPerkChips(); renderVenueSeg();
+    updateRoleHint(); applyRoleForm();
+    syncScheduleUi();
+    $("composeBackdrop").classList.add("open");
+  });
+  $("closeComposeBtn").addEventListener("click", closeCompose);
+  $("openGuideBtn").addEventListener("click", () => $("guideBackdrop").classList.add("open"));
+  $("closeGuideBtn").addEventListener("click", () => $("guideBackdrop").classList.remove("open"));
+  $("closeDetailBtn").addEventListener("click", () => $("detailBackdrop").classList.remove("open"));
+  ["composeBackdrop", "detailBackdrop", "guideBackdrop"].forEach((id) => {
+    $(id).addEventListener("click", (e) => {
+      if (e.target !== $(id)) return;
+      if (id === "composeBackdrop") closeCompose();
+      else $(id).classList.remove("open");
+    });
+  });
+  document.querySelectorAll("#postKindSeg .seg-btn").forEach((b) => {
+    b.addEventListener("click", () => setPostKind(b.dataset.val));
+  });
+  document.querySelectorAll("#layerSeg .seg-btn").forEach((b) => {
+    b.addEventListener("click", () => { state.layer = b.dataset.val; renderLayerSeg(); openOptMore(); });
+  });
+  document.querySelectorAll("#venueSeg .seg-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      setVenue(state.venue === b.dataset.val ? "" : b.dataset.val, "");
+    });
+  });
+  $("fLevel").addEventListener("change", () => { applyRoleDefaults($("fLevel").value); applyRoleForm(); openOptMore(); });
+  $("fSido").addEventListener("change", () => { populateSgg($("fSgg"), $("fSido").value, "", false); openOptMore(); });
+  $("fScopeTransport").addEventListener("change", (e) => { state.scopeTransport = !!e.target.checked; openOptMore(); });
+  $("fCat").addEventListener("change", renderGearChips);
+  $("fGear").addEventListener("input", () => openOptMore());
+  $("parseBtn").addEventListener("click", autoParse);
+  $("fillTemplateBtn").addEventListener("click", fillTemplate);
+  $("fPayTiming").addEventListener("change", () => openOptMore());
+  $("fWeather").addEventListener("change", () => {
+    $("fWeatherCustomWrap").style.display = $("fWeather").value === "__custom__" ? "flex" : "none";
+    openOptMore();
+  });
+  $("fWeatherText").addEventListener("input", () => openOptMore());
+  ["fStartDate", "fEndDate", "fTimeRange", "fSplitSchedule", "fSetupDate", "fSetupTime", "fTeardownDate", "fTeardownTime"].forEach((id) => {
+    const node = $(id);
+    if (!node) return;
+    node.addEventListener("input", syncScheduleUi);
+    node.addEventListener("change", syncScheduleUi);
+  });
+  $("copyLinkBtn").addEventListener("click", () => {
+    const p = (board.listings || []).find((x) => x.id === state.activeId);
+    const url = (p && p.deep_key) ? WEB_SITE_URL + "?k=" + encodeURIComponent(p.deep_key) : WEB_SITE_URL;
+    const ok = copyText(url);
+    toast(ok ? "링크를 복사했어요" : "복사가 안 됐어요");
+  });
+
+  $("composeForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const mode = formMode();
+    const hideSL = hideScopeLayerMode();
+    syncScheduleUi();
+    const payTimingSel = $("fPayTiming").value;
+    const payTiming = payTimingSel || (state.quick.has("당일지급") ? "당일지급" : (mode === "director" || mode === "turnkey" ? "협의" : ""));
+    const perks = new Set(state.pickedPerks);
+    Array.from(perks).forEach((t) => { if (isVenueToken(t)) perks.delete(t); });
+    if (state.venue) perks.add(VENUE_KIND_TAG[state.venue]);
+    if (state.venue && state.venueType) perks.add(state.venueType);
+    if (state.quick.has("당일지급")) perks.add("당일지급");
+    if (state.quick.has("세금계산서")) perks.add("세금계산서 가능");
+    let gearText = $("fGear").value.trim();
+    if (mode === "turnkey") gearText = orderedParts().join(" · ");
+    else if (mode === "director") gearText = "";
+    const dutyText = (mode === "director" || mode === "turnkey") ? $("fDuty").value.trim() : "";
+    const payload = {
+      kind: state.postKind,
+      category: $("fCat").value,
+      role_level: $("fLevel").value,
+      title: $("fTitle").value.trim(),
+      region: composeRegion($("fSido").value, $("fSgg").value),
+      place_text: $("fPlace").value.trim(),
+      pay_text: $("fPay").value.trim() || "협의",
+      schedule_text: $("fSchedule").value.trim(),
+      gear_text: gearText,
+      duty_text: dutyText,
+      perks_text: Array.from(perks).join(","),
+      scope_text: hideSL ? "" : currentScopeText(),
+      layer_work: hideSL ? "" : state.layer,
+      org_name: $("fOrg").value.trim(),
+      contact_hint: $("fContact").value.trim(),
+      official_url: $("fUrl").value.trim(),
+      summary: $("fSummary").value.trim(),
+      pay_timing: payTiming,
+      weather_policy: [venuePrefix(state.venue, state.venueType), currentWeather()].filter(Boolean).join(" · "),
+      is_urgent: state.quick.has("급구")
+    };
+    if (!payload.role_level) { toast("역할을 선택해 주세요"); return; }
+    if (!payload.title) return;
+    if (!payload.summary) payload.summary = buildAutoSummary(payload);
+    const editingId = state.editingId;
+    const res = await fetch(editingId !== null ? ("api/listings/" + editingId) : "api/listings", {
+      method: editingId !== null ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const d = await res.json();
+    if (d.board) {
+      board = d.board;
+      const savedId = editingId !== null ? editingId : d.id;
+      if (d.listing) detailCache[savedId] = d.listing;
+      detailPending[savedId] = false;
+      detailLoaded[savedId] = true;
+      setComposeMode(null);
+      clearComposeForm();
+      $("composeBackdrop").classList.remove("open");
+      renderAll();
+      toast(editingId !== null ? "수정했어요!" : "등록됐어요!");
+    } else {
+      toast(d.error || (editingId !== null ? "수정하지 못했어요" : "등록하지 못했어요"));
+    }
+  });
+
+  $("inqForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const payload = {
+      sender_name: $("iName").value.trim(),
+      sender_role: $("iRole").value.trim(),
+      sender_contact: $("iContact").value.trim(),
+      memo: $("iMemo").value.trim()
+    };
+    if (!payload.sender_name || !payload.sender_contact) return;
+    const res = await fetch("api/listings/" + state.activeId + "/inquire", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const d = await res.json();
+    if (d.board) {
+      board = d.board;
+      $("inqForm").reset();
+      renderAll();
+      toast("지원·문의를 남겼어요!");
+    } else {
+      toast(d.error || "보내지 못했어요");
+    }
+  });
+
+  fillSidoSelect($("sidoSelect"));
+  fillSidoSelect($("fSido"));
+  populateSgg($("sggSelect"), "", "전체", true);
+  populateSgg($("fSgg"), $("fSido").value, "", false);
+  renderQuickChips(); renderScopeChips(); renderLayerSeg(); renderGearChips(); renderPerkChips(); renderVenueSeg();
+  applyRoleForm();
+  initFestivalUi();
+  syncScheduleUi();
+  applyKindView();
+  renderAll();
+  refresh();
+})();
+</script>
+
+<script>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    try {
+      document.getElementById('openComposeBtn').click();
+      var seg=document.querySelector('#venueSeg .seg-btn[data-val="야외"]'); if(seg) seg.click();
+      var chips=document.querySelectorAll('#venueTypeChips .pick-chip');
+      for(var i=0;i<chips.length;i++){ if(chips[i].textContent.indexOf('야외무대')>=0) chips[i].click(); }
+      var sc=document.querySelectorAll('#scopeChips .pick-chip');
+      for(var j=0;j<sc.length;j++){ if(sc[j].textContent.indexOf('풀타임')>=0) sc[j].click(); }
+      var cb=document.getElementById('fScopeTransport'); if(cb){cb.checked=true; cb.dispatchEvent(new Event('change',{bubbles:true}));}
+      var sheet=document.querySelector('#composeBackdrop .sheet');
+      var seg2=document.getElementById('venueSeg');
+      if(sheet&&seg2) sheet.scrollTop = seg2.offsetTop - 140;
+    } catch(e) { document.title = 'ERR ' + e.message; }
+  }, 600);
+});
+</script>
+</body>
+</html>
