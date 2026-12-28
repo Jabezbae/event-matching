@@ -125,6 +125,8 @@
   .btn:active { transform: scale(0.98); opacity: 0.9; }
   .btn-amber { background: #f59e0b; color: #0f172a; }
   .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
+  .btn-ghost.active { background: #f59e0b; color: #0f172a; border-color: transparent; }
+  .hero-actions .btn { padding: 0 12px; white-space: nowrap; }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--line); }
   .btn-danger { background: var(--danger-weak); color: var(--danger); border: 1px solid transparent; }
@@ -135,14 +137,14 @@
     box-shadow: var(--shadow); min-width: 0;
   }
   .tabs {
-    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none;
     margin-bottom: 7px; min-width: 0;
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
-    flex: 1 0 auto; min-height: 44px; padding: 0 8px; border-radius: 10px;
+    flex: 1 0 auto; min-height: 44px; padding: 0 10px; border-radius: 10px;
     border: 1px solid var(--line); background: var(--card-2); color: var(--muted);
-    font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
   .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .search-row { display: flex; gap: 6px; align-items: center; }
@@ -428,6 +430,7 @@
     <div class="hero-actions">
       <button type="button" class="btn btn-amber" id="openComposeBtn">+ 글 올리기</button>
       <button type="button" class="btn btn-ghost" id="openGuideBtn">현장 용어</button>
+      <button type="button" class="btn btn-ghost" id="festTabBtn" aria-pressed="false">📅 월별 축제</button>
     </div>
   </header>
 
@@ -438,7 +441,6 @@
       <button type="button" class="tab" data-kind="equip" role="tab" aria-selected="false">장비</button>
       <button type="button" class="tab" data-kind="food" role="tab" aria-selected="false">푸드</button>
       <button type="button" class="tab" data-kind="public" role="tab" aria-selected="false">입찰</button>
-      <button type="button" class="tab" data-kind="festival" role="tab" aria-selected="false">📅 월별 축제</button>
     </div>
     <div class="search-row" id="searchRow">
       <input type="search" class="input" id="searchInput" placeholder="지역·콘솔·역할 검색" aria-label="검색">
@@ -508,6 +510,7 @@
     <div class="panel">
       <div class="field-head" style="margin-bottom:7px;">
         <div><strong style="font-size:15px;">📅 전국 월별 축제</strong> <span class="hint-txt" id="festMetaLine">2027 캘린더</span></div>
+        <button type="button" class="btn btn-secondary" id="festBackBtn" style="min-height:40px;padding:0 12px;font-size:12.5px;flex:0 0 auto;">← 목록으로</button>
       </div>
       <div class="month-grid" id="festMonthChips" role="group" aria-label="월 선택"></div>
       <div class="search-row fest-tools">
@@ -1120,7 +1123,32 @@
   // ── 📅 월별 축제 전용 탭 (메인 목록과 완전 분리 · 탭 첫 클릭 시 data/festivals.js lazy 로드) ──
   const FEST_MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   const festState = { loaded: false, loading: false, error: false, list: [], meta: null, month: 1, sido: "전체", q: "", confirmedOnly: false };
+  function syncFestTabBtn() {
+    const fb = $("festTabBtn");
+    if (!fb) return;
+    const on = state.kind === "festival";
+    fb.classList.toggle("active", on);
+    fb.setAttribute("aria-pressed", on ? "true" : "false");
+  }
   function initFestivalUi() {
+    const fbBtn = $("festTabBtn");
+    if (fbBtn) fbBtn.addEventListener("click", () => {
+      state.kind = "festival";
+      document.querySelectorAll("#kindTabs .tab").forEach((x) => { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
+      syncFestTabBtn();
+      applyKindView();
+      try { window.scrollTo(0, 0); } catch (_) {}
+    });
+    const backBtn = $("festBackBtn");
+    if (backBtn) backBtn.addEventListener("click", () => {
+      state.kind = "all";
+      document.querySelectorAll("#kindTabs .tab").forEach((x) => {
+        const on = x.dataset.kind === "all";
+        x.classList.toggle("active", on); x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      syncFestTabBtn();
+      applyKindView();
+    });
     const box = $("festMonthChips");
     if (!box || box.childNodes.length) return;
     FEST_MONTHS.forEach((m) => {
@@ -1275,6 +1303,7 @@
         x.classList.toggle("active", on);
         x.setAttribute("aria-selected", on ? "true" : "false");
       });
+      syncFestTabBtn();
       applyKindView();
     });
   });
@@ -1315,6 +1344,7 @@
     });
     $("hideClosedBtn").classList.remove("active");
     $("hideClosedBtn").setAttribute("aria-pressed", "false");
+    syncFestTabBtn();
     applyKindView();
     renderAll();
     toast("필터를 초기화했어요");
