@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>큐 온 — 전국 행사 입찰·인력·장비 올인원</title>
-<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 57건과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구·지역·분야·역할·결제 조건 필터, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
+<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 57건과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구 버튼과 지역·역할·콘솔·장소명 검색, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
 <link rel="canonical" href="https://jabezbae.github.io/event-matching/">
 <meta name="theme-color" content="#0f172a">
 <meta name="robots" content="index,follow">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="큐 온">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
-<meta property="og:description" content="전국 행사 입찰 공고 57건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구·지역·분야·역할 필터, 나라장터 공고 원문 링크.">
+<meta property="og:description" content="전국 행사 입찰 공고 57건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
 <meta property="og:url" content="https://jabezbae.github.io/event-matching/">
 <meta property="og:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
-<meta name="twitter:description" content="전국 행사 입찰 공고 57건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구·지역·분야·역할 필터, 나라장터 공고 원문 링크.">
+<meta name="twitter:description" content="전국 행사 입찰 공고 57건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
 <meta name="twitter:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta name="twitter:image:alt" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
 
@@ -150,20 +150,7 @@
   .search-row { display: flex; gap: 6px; align-items: center; }
   .search-row .input { flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 13.5px; padding: 8px 11px; }
   .search-chip { flex: 0 0 auto; min-height: 44px; padding: 0 12px; border-radius: 11px; font-size: 13px; }
-  .filter-toggle {
-    flex: 0 0 auto; min-height: 44px; padding: 0 11px; border-radius: 11px;
-    border: 1px solid var(--line); background: var(--card-2); color: var(--text);
-    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
-  }
-  .filter-toggle.active, .filter-toggle[aria-expanded="true"] { border-color: var(--primary); color: var(--primary); background: var(--primary-weak); }
-  .filter-panel { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
-  .filter-panel.open { display: block; }
-  .filter-label { font-size: 11px; font-weight: 700; color: var(--muted); margin: 0 0 5px; }
-  .chips-scroll {
-    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px;
-    scrollbar-width: none; min-width: 0;
-  }
-  .chips-scroll::-webkit-scrollbar { display: none; }
+  .search-row .search-chip { min-height: 44px; }
   .chip {
     flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px;
     border: 1px solid var(--line); background: var(--card-2); color: var(--text);
@@ -172,9 +159,6 @@
   .chip.active { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
   .chip.hot { color: var(--danger); border-color: var(--danger); font-weight: 800; }
   .chip.hot.active { background: var(--danger-weak); color: var(--danger); border-color: var(--danger); }
-  .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .region-pair { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .filter-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
   .hint-txt { font-size: 11px; color: var(--muted); }
   .label-sub { font-weight: 600; color: var(--muted); font-size: 11px; }
   .field-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -219,7 +203,6 @@
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 720px) {
     .grid { grid-template-columns: 1fr; }
-    .filters { grid-template-columns: 1fr 1fr; }
   }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 15px;
@@ -503,58 +486,8 @@
       <button type="button" class="tab" data-kind="public" role="tab" aria-selected="false">입찰</button>
     </div>
     <div class="search-row" id="searchRow">
-      <input type="search" class="input" id="searchInput" placeholder="지역·콘솔·역할 검색" aria-label="검색">
+      <input type="search" class="input" id="searchInput" placeholder="지역·역할·콘솔·장소명 검색" aria-label="검색">
       <button type="button" class="chip hot search-chip" id="urgentChip" aria-pressed="false">급구</button>
-      <button type="button" class="filter-toggle" id="filterToggleBtn" aria-expanded="false" aria-controls="filterPanel">필터 ▾</button>
-    </div>
-    <div class="filter-panel" id="filterPanel">
-      <div class="filter-label">분야</div>
-      <div class="chips-scroll" id="catChips" aria-label="분야 필터"></div>
-      <div class="filters">
-        <select class="select" id="levelSelect" aria-label="역할 필터">
-          <option value="전체">전체 역할</option>
-          <option value="턴키(일괄)">턴키(일괄)</option>
-          <option value="총감독">총감독</option>
-          <option value="무대감독(SM)·조감독(AD)">무대감독(SM)·조감독(AD)</option>
-          <option value="음향감독">음향감독</option>
-          <option value="조명감독">조명감독</option>
-          <option value="LED·영상감독">LED·영상감독</option>
-          <option value="중계감독(PD·TD)">중계감독(PD·TD)</option>
-          <option value="드론·항공촬영">드론·항공촬영</option>
-          <option value="설치·철거 크루">설치·철거 크루</option>
-          <option value="운행·장비 기사">운행·장비 기사</option>
-          <option value="진행·MC·공연">진행·MC·공연</option>
-          <option value="악기·백라인">악기·백라인</option>
-          <option value="경호·안전·주차">경호·안전·주차</option>
-          <option value="장비·렌탈 공급">장비·렌탈 공급</option>
-          <option value="입점·셀러">입점·셀러</option>
-          <option value="기타">기타</option>
-        </select>
-        <div class="region-pair">
-          <select class="select" id="sidoSelect" aria-label="시·도 필터">
-            <option value="전체">시·도 전체</option>
-          </select>
-          <select class="select" id="sggSelect" aria-label="시·군·구 필터">
-            <option value="전체">시·군·구 전체</option>
-          </select>
-        </div>
-        <select class="select" id="sortSelect" aria-label="정렬">
-          <option value="urgent">급구·최신순</option>
-          <option value="latest">최신순</option>
-        </select>
-        <select class="select" id="paySelect" aria-label="결제 조건 필터">
-          <option value="전체">결제 조건 전체</option>
-          <option value="당일·익일 지급">당일·익일 지급</option>
-          <option value="행사 후 1주">행사 후 1주</option>
-          <option value="익월말">익월말</option>
-          <option value="세금계산서">세금계산서</option>
-          <option value="2.2% 원천징수">2.2% 원천징수</option>
-        </select>
-      </div>
-      <div class="filter-tools">
-        <button type="button" class="toggle-pill" id="hideClosedBtn" aria-pressed="false">마감 숨기기</button>
-        <button type="button" class="toggle-pill" id="resetFiltersBtn">필터 초기화</button>
-      </div>
     </div>
   </section>
 
@@ -818,23 +751,6 @@
     if (!sgg || sgg === "전체" || sgg === "전체/미정") return true;
     return parseRegion(r).sgg === sgg;
   }
-  function fillSidoSelect(sel) {
-    if (!sel) return;
-    sel.textContent = "";
-    const all = el("option", "", "시·도 전체"); all.value = "전체"; sel.appendChild(all);
-    const nat = el("option", "", "전국(지역무관)"); nat.value = "전국"; sel.appendChild(nat);
-    SIDO_LIST.forEach((sd) => { const o = el("option", "", sd); o.value = sd; sel.appendChild(o); });
-  }
-  function populateSgg(sel, sido, cur) {
-    if (!sel) return;
-    sel.textContent = "";
-    const o0 = el("option", "", "시·군·구 전체"); o0.value = "전체"; sel.appendChild(o0);
-    if (sido && SIDO_LIST.indexOf(sido) >= 0 && SGG[sido]) {
-      SGG[sido].forEach((sg) => { const o = el("option", "", sg); o.value = sg; sel.appendChild(o); });
-    }
-    sel.value = cur && Array.from(sel.options).some((o) => o.value === cur) ? cur : "전체";
-  }
-
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, txt) => {
     const n = document.createElement(tag);
@@ -1196,17 +1112,6 @@
     else toast("자동 복사가 안 됐어요. 주소창의 주소를 직접 복사해 주세요");
   }
 
-  function renderChips() {
-    const box = $("catChips");
-    box.textContent = "";
-    CATS.forEach((c) => {
-      const b = el("button", "chip" + (state.cat === c ? " active" : ""), c);
-      b.type = "button";
-      b.addEventListener("click", () => { state.cat = c; renderChips(); renderList(); updateFilterUi(); });
-      box.appendChild(b);
-    });
-  }
-
   function kpiCounts(items) {
     return {
       all: items.filter((p) => p.status === "open").length,
@@ -1235,10 +1140,7 @@
     state.sort = "urgent"; state.q = "";
     state.hideClosed = true; state.urgentOnly = false; state.payFilter = "전체";
     state.teamOnly = false;
-    $("searchInput").value = ""; $("levelSelect").value = "전체";
-    $("sidoSelect").value = "전체"; populateSgg($("sggSelect"), "", "전체", true);
-    $("sortSelect").value = "urgent"; $("paySelect").value = "전체";
-    $("hideClosedBtn").classList.add("active"); $("hideClosedBtn").setAttribute("aria-pressed", "true");
+    $("searchInput").value = "";
     $("urgentChip").classList.remove("active"); $("urgentChip").setAttribute("aria-pressed", "false");
     if (view === "team") { state.kind = "recruit"; state.teamOnly = true; activateKindTab("recruit"); }
     else if (view === "turnkey") { state.kind = "all"; state.cat = "턴키(일괄)"; activateKindTab("all"); }
@@ -1310,8 +1212,12 @@
       if (state.urgentOnly && !p.is_urgent) return false;
       if (state.payFilter !== "전체" && !matchesPay(p, state.payFilter)) return false;
       if (q) {
-        const hay = [p.title, p.category, roleOf(p), p.role_level, p.region, p.place_text, p.gear_text, p.perks_text, p.org_name, p.summary, p.pay_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work, p.perf_text].join(" ").toLowerCase();
-        if (!hay.includes(q)) return false;
+        // 공백으로 구분한 여러 단어는 모두 포함(AND)해야 매칭 — "대전 조명", "킨텍스 부스" 등
+        const tokens = q.split(/\s+/).filter(Boolean);
+        if (tokens.length) {
+          const hay = [p.title, p.category, roleOf(p), p.role_level, p.region, p.place_text, p.gear_text, p.duty_text, p.perks_text, p.org_name, p.summary, p.schedule_text, p.pay_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work, p.perf_text].join(" ").toLowerCase();
+          if (!tokens.every((t) => hay.includes(t))) return false;
+        }
       }
       return true;
     });
@@ -1323,14 +1229,11 @@
   }
 
   function updateFilterUi() {
-    const count = (state.cat !== "전체" ? 1 : 0) + (state.level !== "전체" ? 1 : 0) + (state.sido !== "전체" ? 1 : 0) + (state.sgg !== "전체" ? 1 : 0) +
-      (state.payFilter !== "전체" ? 1 : 0) + (state.hideClosed ? 1 : 0) + (state.teamOnly ? 1 : 0);
-    const btn = $("filterToggleBtn");
-    btn.textContent = (count > 0 ? "필터 " + count : "필터") + " ▾";
-    btn.classList.toggle("active", count > 0);
-    btn.setAttribute("aria-expanded", $("filterPanel").classList.contains("open") ? "true" : "false");
-    $("urgentChip").classList.toggle("active", state.urgentOnly);
-    $("urgentChip").setAttribute("aria-pressed", state.urgentOnly ? "true" : "false");
+    const uc = $("urgentChip");
+    if (uc) {
+      uc.classList.toggle("active", state.urgentOnly);
+      uc.setAttribute("aria-pressed", state.urgentOnly ? "true" : "false");
+    }
   }
 
   function cardBadges(p, badges) {
@@ -1354,7 +1257,7 @@
       : "· 전체 " + all + "건 중";
 
     if (!rows.length) {
-      grid.appendChild(el("div", "empty", "조건에 맞는 글이 없어요. 필터를 넓히거나 '필터 초기화'를 눌러 보세요."));
+      grid.appendChild(el("div", "empty", "검색어와 맞는 글이 없어요. 다른 검색어로 찾아보세요."));
       return;
     }
     rows.forEach((p) => {
@@ -1527,7 +1430,6 @@
 
   function renderAll() {
     renderKpis();
-    renderChips();
     renderList();
     updateFilterUi();
     updateActivityUi();
@@ -1696,8 +1598,6 @@
   function applyKindView() {
     const fest = state.kind === "festival";
     $("searchRow").style.display = fest ? "none" : "";
-    $("filterPanel").style.display = fest ? "none" : "";
-    $("filterToggleBtn").style.display = fest ? "none" : "";
     $("resultLine").style.display = fest ? "none" : "";
     $("listGrid").style.display = fest ? "none" : "";
     $("festivalSection").style.display = fest ? "block" : "none";
@@ -1729,47 +1629,6 @@
   document.querySelectorAll(".kpi-row .kpi").forEach((b) => {
     b.addEventListener("click", () => setKpiView(b.dataset.kpi));
   });
-  $("filterToggleBtn").addEventListener("click", () => {
-    const pn = $("filterPanel");
-    pn.classList.toggle("open");
-    $("filterToggleBtn").setAttribute("aria-expanded", pn.classList.contains("open") ? "true" : "false");
-  });
-  $("levelSelect").addEventListener("change", (e) => { state.level = e.target.value; renderList(); updateFilterUi(); });
-  $("sidoSelect").addEventListener("change", (e) => {
-    state.sido = e.target.value; state.sgg = "전체";
-    populateSgg($("sggSelect"), state.sido === "전체" ? "" : state.sido, "전체");
-    renderList(); updateFilterUi();
-  });
-  $("sggSelect").addEventListener("change", (e) => { state.sgg = e.target.value; renderList(); updateFilterUi(); });
-  $("sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; renderList(); });
-  $("paySelect").addEventListener("change", (e) => { state.payFilter = e.target.value; renderList(); updateFilterUi(); });
-  $("hideClosedBtn").addEventListener("click", () => {
-    state.hideClosed = !state.hideClosed;
-    $("hideClosedBtn").classList.toggle("active", state.hideClosed);
-    $("hideClosedBtn").setAttribute("aria-pressed", state.hideClosed ? "true" : "false");
-    renderList(); updateFilterUi();
-  });
-  $("resetFiltersBtn").addEventListener("click", () => {
-    state.kind = "all"; state.cat = "전체"; state.level = "전체"; state.sido = "전체"; state.sgg = "전체";
-    state.sort = "urgent"; state.q = "";
-    state.hideClosed = false; state.teamOnly = false; state.urgentOnly = false; state.payFilter = "전체";
-    $("searchInput").value = ""; $("levelSelect").value = "전체";
-    $("sidoSelect").value = "전체"; populateSgg($("sggSelect"), "", "전체");
-    $("sortSelect").value = "urgent";
-    $("paySelect").value = "전체";
-    document.querySelectorAll("#kindTabs .tab").forEach((x) => {
-      const on = x.dataset.kind === "all";
-      x.classList.toggle("active", on);
-      x.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    $("hideClosedBtn").classList.remove("active");
-    $("hideClosedBtn").setAttribute("aria-pressed", "false");
-    syncFestTabBtn();
-    applyKindView();
-    renderAll();
-    toast("필터를 초기화했어요");
-  });
-
   $("openComposeBtn").addEventListener("click", () => $("composeBackdrop").classList.add("open"));
   $("closeComposeBtn").addEventListener("click", () => $("composeBackdrop").classList.remove("open"));
   $("openGuideBtn").addEventListener("click", () => $("guideBackdrop").classList.add("open"));
@@ -1827,8 +1686,6 @@
       ? meta.generated_at + " 기준 · 실제 나라장터 공공입찰 " + (counts.g2b || 0) + "건 + 예시 " + (counts.sample || 0) + "건 (총 " + (counts.total || 0) + "건). 공고 금액·마감·자격은 나라장터 공고서 원문에서 최신 내용을 확인하세요."
       : "-";
 
-    fillSidoSelect($("sidoSelect"));
-    populateSgg($("sggSelect"), "", "전체");
     initFestivalUi();
     applyKindView();
     renderAll();
