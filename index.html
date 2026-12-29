@@ -114,7 +114,7 @@
   }
   .kpi strong { display: block; font-size: 15px; font-weight: 800; color: #fde68a; line-height: 1.2; }
   .kpi span { display: block; font-size: 10px; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .hero-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .hero-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
   .btn {
     min-height: 44px; padding: 0 14px; border-radius: 11px; border: 0;
     font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
@@ -126,7 +126,7 @@
   .btn-amber { background: #f59e0b; color: #0f172a; }
   .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
   .btn-ghost.active { background: #f59e0b; color: #0f172a; border-color: transparent; }
-  .hero-actions .btn { padding: 0 12px; white-space: nowrap; }
+  .hero-actions .btn { padding: 0 8px; white-space: nowrap; min-width: 0; width: 100%; }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--line); }
   .btn-danger { background: var(--danger-weak); color: var(--danger); border: 1px solid transparent; }
@@ -460,10 +460,12 @@
   }
   .act-app-box strong { font-size: 14px; }
   .act-app-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  button.kpi { font-family: inherit; cursor: pointer; color: inherit; }
+  button.kpi:active { transform: scale(0.97); }
+  button.kpi:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
   @media (max-width: 430px) {
-    .hero-actions { gap: 5px; flex-wrap: nowrap; }
-    .hero-actions .btn { padding: 0 8px; font-size: 12.5px; gap: 4px; }
-    .act-badge { min-width: 17px; height: 17px; font-size: 10.5px; padding: 0 4px; }
+    .hero-actions .btn { padding: 0 4px; font-size: 12px; gap: 3px; }
+    .act-badge { min-width: 16px; height: 16px; font-size: 10px; padding: 0 4px; }
   }
 
 </style>
@@ -479,10 +481,10 @@
       <span class="hero-pill">앱 설치 없이 바로 열람</span>
     </div>
     <div class="kpi-row">
-      <div class="kpi"><strong id="kpiOpen">0</strong><span>모집중</span></div>
-      <div class="kpi"><strong id="kpiUrgent">0</strong><span>급구</span></div>
-      <div class="kpi"><strong id="kpiTurnkey">0</strong><span>턴키</span></div>
-      <div class="kpi"><strong id="kpiPublic">0</strong><span>입찰 정보</span></div>
+      <button type="button" class="kpi" data-kpi="all" aria-label="전체 — 모집중인 글 전체 보기"><strong id="kpiOpen">0</strong><span>전체</span></button>
+      <button type="button" class="kpi" data-kpi="team" aria-label="인력·팀 — 턴키 제외 인력·팀 모집 보기"><strong id="kpiTeam">0</strong><span>인력·팀</span></button>
+      <button type="button" class="kpi" data-kpi="turnkey" aria-label="턴키 — 턴키 일괄 글 보기"><strong id="kpiTurnkey">0</strong><span>턴키</span></button>
+      <button type="button" class="kpi" data-kpi="public" aria-label="입찰 — 공공입찰 공고 보기"><strong id="kpiPublic">0</strong><span>입찰</span></button>
     </div>
     <div class="hero-actions">
       <button type="button" class="btn btn-amber" id="openComposeBtn">+ 글 올리기</button>
@@ -1018,6 +1020,7 @@
     sort: "urgent",
     q: "",
     hideClosed: false,
+    teamOnly: false,
     urgentOnly: false,
     payFilter: "전체",
     activeId: null
@@ -1204,12 +1207,48 @@
     });
   }
 
+  function kpiCounts(items) {
+    return {
+      all: items.filter((p) => p.status === "open").length,
+      team: items.filter((p) => p.status === "open" && p.kind === "recruit" && p.category !== "턴키(일괄)").length,
+      turnkey: items.filter((p) => p.status === "open" && p.category === "턴키(일괄)").length,
+      public: items.filter((p) => p.status === "open" && p.kind === "public").length
+    };
+  }
   function renderKpis() {
-    const items = board.listings || [];
-    $("kpiOpen").textContent = items.filter((p) => p.status === "open").length;
-    $("kpiUrgent").textContent = items.filter((p) => p.status === "open" && p.is_urgent).length;
-    $("kpiTurnkey").textContent = items.filter((p) => p.category === "턴키(일괄)").length;
-    $("kpiPublic").textContent = items.filter((p) => p.kind === "public").length;
+    const c = kpiCounts(board.listings || []);
+    $("kpiOpen").textContent = c.all;
+    $("kpiTeam").textContent = c.team;
+    $("kpiTurnkey").textContent = c.turnkey;
+    $("kpiPublic").textContent = c.public;
+  }
+  function activateKindTab(kind) {
+    document.querySelectorAll("#kindTabs .tab").forEach((x) => {
+      const on = x.dataset.kind === kind;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+  function setKpiView(view) {
+    // KPI 숫자(모집중 기준)와 목록 건수를 맞추기 위해 조건을 깨끗이 초기화하고 마감 글을 숨긴다.
+    state.cat = "전체"; state.level = "전체"; state.sido = "전체"; state.sgg = "전체";
+    state.sort = "urgent"; state.q = "";
+    state.hideClosed = true; state.urgentOnly = false; state.payFilter = "전체";
+    state.teamOnly = false;
+    $("searchInput").value = ""; $("levelSelect").value = "전체";
+    $("sidoSelect").value = "전체"; populateSgg($("sggSelect"), "", "전체", true);
+    $("sortSelect").value = "urgent"; $("paySelect").value = "전체";
+    $("hideClosedBtn").classList.add("active"); $("hideClosedBtn").setAttribute("aria-pressed", "true");
+    $("urgentChip").classList.remove("active"); $("urgentChip").setAttribute("aria-pressed", "false");
+    if (view === "team") { state.kind = "recruit"; state.teamOnly = true; activateKindTab("recruit"); }
+    else if (view === "turnkey") { state.kind = "all"; state.cat = "턴키(일괄)"; activateKindTab("all"); }
+    else if (view === "public") { state.kind = "public"; activateKindTab("public"); }
+    else { state.kind = "all"; activateKindTab("all"); }
+    syncFestTabBtn();
+    applyKindView();
+    renderAll();
+    const labels = { all: "전체", team: "인력·팀", turnkey: "턴키", "public": "입찰" };
+    toast((labels[view] || "전체") + " 보기로 이동했어요");
   }
 
   function paymentBadges(p) {
@@ -1267,6 +1306,7 @@
       if (state.sido !== "전체" && !regionMatchesSido(p.region, state.sido)) return false;
       if (state.sido !== "전체" && state.sgg !== "전체" && !regionMatchesSgg(p.region, state.sgg)) return false;
       if (state.hideClosed && p.status !== "open") return false;
+      if (state.teamOnly && p.category === "턴키(일괄)") return false;
       if (state.urgentOnly && !p.is_urgent) return false;
       if (state.payFilter !== "전체" && !matchesPay(p, state.payFilter)) return false;
       if (q) {
@@ -1284,7 +1324,7 @@
 
   function updateFilterUi() {
     const count = (state.cat !== "전체" ? 1 : 0) + (state.level !== "전체" ? 1 : 0) + (state.sido !== "전체" ? 1 : 0) + (state.sgg !== "전체" ? 1 : 0) +
-      (state.payFilter !== "전체" ? 1 : 0) + (state.hideClosed ? 1 : 0);
+      (state.payFilter !== "전체" ? 1 : 0) + (state.hideClosed ? 1 : 0) + (state.teamOnly ? 1 : 0);
     const btn = $("filterToggleBtn");
     btn.textContent = (count > 0 ? "필터 " + count : "필터") + " ▾";
     btn.classList.toggle("active", count > 0);
@@ -1673,6 +1713,7 @@
   document.querySelectorAll("#kindTabs .tab").forEach((b) => {
     b.addEventListener("click", () => {
       state.kind = b.dataset.kind;
+      state.teamOnly = false;
       document.querySelectorAll("#kindTabs .tab").forEach((x) => {
         const on = x === b;
         x.classList.toggle("active", on);
@@ -1680,10 +1721,14 @@
       });
       syncFestTabBtn();
       applyKindView();
+      updateFilterUi();
     });
   });
   $("searchInput").addEventListener("input", (e) => { state.q = e.target.value; renderList(); });
   $("urgentChip").addEventListener("click", () => { state.urgentOnly = !state.urgentOnly; renderList(); updateFilterUi(); });
+  document.querySelectorAll(".kpi-row .kpi").forEach((b) => {
+    b.addEventListener("click", () => setKpiView(b.dataset.kpi));
+  });
   $("filterToggleBtn").addEventListener("click", () => {
     const pn = $("filterPanel");
     pn.classList.toggle("open");
@@ -1707,7 +1752,7 @@
   $("resetFiltersBtn").addEventListener("click", () => {
     state.kind = "all"; state.cat = "전체"; state.level = "전체"; state.sido = "전체"; state.sgg = "전체";
     state.sort = "urgent"; state.q = "";
-    state.hideClosed = false; state.urgentOnly = false; state.payFilter = "전체";
+    state.hideClosed = false; state.teamOnly = false; state.urgentOnly = false; state.payFilter = "전체";
     $("searchInput").value = ""; $("levelSelect").value = "전체";
     $("sidoSelect").value = "전체"; populateSgg($("sggSelect"), "", "전체");
     $("sortSelect").value = "urgent";
