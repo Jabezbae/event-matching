@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>큐 온 — 전국 행사 입찰·인력·장비 올인원</title>
-<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 57건과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구 버튼과 지역·역할·콘솔·장소명 검색, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
+<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 57건과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구 버튼·📅 날짜별 보기와 지역·역할·콘솔·장소명 검색, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
 <link rel="canonical" href="https://jabezbae.github.io/event-matching/">
 <meta name="theme-color" content="#0f172a">
 <meta name="robots" content="index,follow">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="큐 온">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
-<meta property="og:description" content="전국 행사 입찰 공고 57건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
+<meta property="og:description" content="전국 행사 입찰 공고 57건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·📅 날짜별 보기·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
 <meta property="og:url" content="https://jabezbae.github.io/event-matching/">
 <meta property="og:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
-<meta name="twitter:description" content="전국 행사 입찰 공고 57건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
+<meta name="twitter:description" content="전국 행사 입찰 공고 57건·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·📅 날짜별 보기·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
 <meta name="twitter:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta name="twitter:image:alt" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
 
@@ -358,6 +358,36 @@
   .fest-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card-2); color: var(--primary); font-size: 12.5px; font-weight: 700; text-decoration: none; }
   .fest-loading { grid-column: 1 / -1; text-align: center; padding: 32px 16px; color: var(--muted); }
 
+  /* ── 📅 날짜별 보기 ── */
+  .date-guide { margin: 5px 2px 8px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .date-controls { display: flex; gap: 6px; align-items: center; }
+  .date-controls .input { flex: 1 1 auto; width: auto; min-width: 0; min-height: 44px; font-size: 14px; }
+  #dateInput { color-scheme: light dark; }
+  .date-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .date-quick .pick-chip { min-height: 40px; }
+  .date-summary { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--primary); background: var(--primary-weak); border-radius: 10px; padding: 7px 10px; line-height: 1.45; }
+  .date-zones { display: flex; flex-direction: column; gap: 10px; }
+  .date-zone { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 11px 10px; box-shadow: var(--shadow); min-width: 0; }
+  .date-zone-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .date-zone-title { margin: 0; font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.35; }
+  .date-count { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--primary); background: var(--primary-weak); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .date-zone-sub { margin: 3px 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .date-empty { padding: 16px 10px; text-align: center; border: 1px dashed var(--line); border-radius: 11px; color: var(--muted); font-size: 12.5px; line-height: 1.5; background: var(--card-2); }
+  .date-fest-list { display: flex; flex-direction: column; gap: 6px; }
+  .date-fest { background: var(--card-2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .date-fest-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+  .date-fest-name { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.35; min-width: 0; word-break: keep-all; }
+  .date-fest-top .tag { flex: 0 0 auto; }
+  .date-fest-meta { font-size: 11.5px; color: var(--muted); line-height: 1.45; display: flex; flex-direction: column; gap: 1px; }
+  details.date-monthly { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+  details.date-monthly summary { cursor: pointer; list-style: none; min-height: 48px; padding: 10px 11px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; font-weight: 800; color: var(--text); }
+  details.date-monthly summary::-webkit-details-marker { display: none; }
+  details.date-monthly summary::after { content: "▼"; font-size: 10px; color: var(--muted); margin-left: auto; transition: transform .15s ease; }
+  details.date-monthly[open] summary::after { transform: rotate(180deg); }
+  .date-monthly-note { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-weak); border-radius: 999px; padding: 2px 8px; }
+  .date-monthly-body { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .date-monthly-hint { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
   /* ── 독립 웹 버전 추가 스타일 ───────────────────────── */
   .hero-pill {
     display: inline-flex; align-items: center; gap: 6px;
@@ -488,6 +518,7 @@
     <div class="search-row" id="searchRow">
       <input type="search" class="input" id="searchInput" placeholder="지역·역할·콘솔·장소명 검색" aria-label="검색">
       <button type="button" class="chip hot search-chip" id="urgentChip" aria-pressed="false">급구</button>
+      <button type="button" class="chip search-chip" id="dateBtn" aria-pressed="false" aria-controls="dateSection">📅 날짜</button>
     </div>
   </section>
 
@@ -523,6 +554,28 @@
       • <strong>출처:</strong> 공공데이터포털 전국문화축제표준데이터 · 문화체육관광부 지역축제 목록 · 지자체 공식 공고 (2026-12-28 수집)<br>
       • <strong>매년 예정</strong>은 2026년 최근 회차 기준 일정이며, 2027년 일정이 발표되면 기간이 달라질 수 있습니다. 입찰·계약 전 공식 공고 원문에서 꼭 확인하세요.<br>
       • <strong>활용 팁:</strong> 축제는 보통 개최 <strong>2~3개월 전</strong> 나라장터·지자체 입찰 공고와 업체 선정이 이뤄지므로, 카드의 준비 팁을 보고 미리 영업·견적을 준비하세요.
+    </div>
+  </section>
+
+  <!-- 📅 날짜별 보기 (날짜 하나로 그날 입찰·일감 + 2027 확정 축제 + 같은 달 예정 축제를 정확히 나눠 보기) -->
+  <section id="dateSection" style="display:none;" aria-label="날짜별 보기">
+    <div class="panel">
+      <div class="field-head" style="margin-bottom:2px;">
+        <div><strong style="font-size:15px;" id="dateHeading">📅 날짜별 보기</strong></div>
+        <button type="button" class="btn btn-secondary" id="dateBackBtn" style="min-height:40px;padding:0 12px;font-size:12.5px;flex:0 0 auto;">← 목록으로</button>
+      </div>
+      <p class="date-guide" id="dateGuide">날짜를 고르면 그날 진행·마감인 공고와 축제를 모아 봐요.</p>
+      <div class="date-controls">
+        <input type="date" class="input" id="dateInput" aria-label="날짜 선택">
+        <button type="button" class="btn btn-secondary" id="dateClearBtn" style="min-height:44px;padding:0 12px;font-size:12.5px;flex:0 0 auto;">날짜 해제</button>
+      </div>
+      <div class="date-quick" id="dateQuick" role="group" aria-label="빠른 날짜"></div>
+      <div class="date-summary" id="dateSummary" aria-live="polite"></div>
+    </div>
+    <div class="date-zones" id="dateZones"></div>
+    <div class="notice-bar">
+      • <strong>날짜 기준:</strong> 입찰·일감은 일정 문구에 <strong>날짜가 적힌 글만</strong> 정확히 맞춥니다. 일정이 비어 있거나 <strong>협의·당일·D-1</strong>처럼 날짜가 없는 글은 이 화면에 넣지 않았어요.<br>
+      • <strong>축제 기준:</strong> ②는 기간이 이 날짜와 겹치는 <strong>2027 확정</strong> 축제, ③은 <strong>매년 예정</strong> 축제를 <strong>월 기준 참고</strong>로만 보여 줍니다. 실제 일정은 공식 공고·주최 측에서 확인하세요.
     </div>
   </section>
 
@@ -1245,22 +1298,7 @@
     else if (p.kind === "public") badges.appendChild(el("span", "tag public", "행사 입찰 정보"));
   }
 
-  function renderList() {
-    const grid = $("listGrid");
-    grid.textContent = "";
-    const rows = filtered();
-    const all = (board.listings || []).length;
-    const counts = (board.meta && board.meta.counts) || {};
-    $("resultCount").textContent = rows.length;
-    $("resultSummary").textContent = rows.length === all
-      ? "· 전체 " + all + "건 (실제 입찰 공고 " + (counts.g2b || 0) + " · 예시 " + (counts.sample || 0) + ")"
-      : "· 전체 " + all + "건 중";
-
-    if (!rows.length) {
-      grid.appendChild(el("div", "empty", "검색어와 맞는 글이 없어요. 다른 검색어로 찾아보세요."));
-      return;
-    }
-    rows.forEach((p) => {
+  function makeListingCard(p) {
       const card = el("article", "card" + (p.status !== "open" ? " closed" : ""));
       card.setAttribute("role", "button");
       card.tabIndex = 0;
@@ -1303,8 +1341,24 @@
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(p.id); }
       });
-      grid.appendChild(card);
-    });
+      return card;
+  }
+
+  function renderList() {
+    const grid = $("listGrid");
+    grid.textContent = "";
+    const rows = filtered();
+    const all = (board.listings || []).length;
+    const counts = (board.meta && board.meta.counts) || {};
+    $("resultCount").textContent = rows.length;
+    $("resultSummary").textContent = rows.length === all
+      ? "· 전체 " + all + "건 (실제 입찰 공고 " + (counts.g2b || 0) + " · 예시 " + (counts.sample || 0) + ")"
+      : "· 전체 " + all + "건 중";
+    if (!rows.length) {
+      grid.appendChild(el("div", "empty", "검색어와 맞는 글이 없어요. 다른 검색어로 찾아보세요."));
+      return;
+    }
+    rows.forEach((p) => grid.appendChild(makeListingCard(p)));
   }
 
   function detailUrl(p) {
@@ -1433,6 +1487,7 @@
     renderList();
     updateFilterUi();
     updateActivityUi();
+    if (state.kind === "date") { syncDateBtn(); renderDateView(); }
     if ($("activityBackdrop").classList.contains("open")) renderActivity();
     if ($("detailBackdrop").classList.contains("open")) renderDetail();
   }
@@ -1507,15 +1562,16 @@
       festState.loaded = true;
       festState.loading = false;
       if (state.kind === "festival") renderFestivals();
+      if (state.kind === "date") renderDateView();
     };
     if (window.CUEON_FESTIVALS) { finish(window.CUEON_FESTIVALS); return; }
     const sc = document.createElement("script");
     sc.src = FESTIVALS_SRC;
     sc.onload = () => {
       if (window.CUEON_FESTIVALS) finish(window.CUEON_FESTIVALS);
-      else { festState.error = true; festState.loading = false; if (state.kind === "festival") renderFestivals(); }
+      else { festState.error = true; festState.loading = false; if (state.kind === "festival") renderFestivals(); if (state.kind === "date") renderDateView(); }
     };
-    sc.onerror = () => { festState.error = true; festState.loading = false; if (state.kind === "festival") renderFestivals(); };
+    sc.onerror = () => { festState.error = true; festState.loading = false; if (state.kind === "festival") renderFestivals(); if (state.kind === "date") renderDateView(); };
     document.head.appendChild(sc);
   }
   function festFiltered() {
@@ -1595,15 +1651,311 @@
       grid.appendChild(card);
     });
   }
+  // ── 📅 날짜별 보기 ─────────────────────────────────────────────
+  // 날짜 하나를 고르면 ① 그날 입찰·일감(정확 매칭) ② 그날 겹치는 2027 확정 축제 ③ 같은 달 매년 예정 축제(월 기준 참고)를 나눠 보여 준다.
+  // 축제는 기존 festState(data/festivals.js lazy 로드)를 그대로 쓰므로 목록 데이터와 별도로 읽는다.
+  const WD_KO = ["일", "월", "화", "수", "목", "금", "토"];
+  const dateState = { value: "", returnKind: "all" };
+  const dateSetCache = {};
+  function isoPad(n, w) { return String(n).padStart(w, "0"); }
+  function isoFromParts(y, m, d) { return isoPad(y, 4) + "-" + isoPad(m, 2) + "-" + isoPad(d, 2); }
+  function isoValidYMD(y, m, d) {
+    if (!(y >= 2000 && y <= 2099) || m < 1 || m > 12 || d < 1 || d > 31) return false;
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+  function isValidISO(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ""))) return false;
+    return isoValidYMD(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)), Number(iso.slice(8, 10)));
+  }
+  function todayISO() { const n = new Date(); return isoFromParts(n.getFullYear(), n.getMonth() + 1, n.getDate()); }
+  function isoDayNum(iso) { return Math.round(Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10))) / 86400000); }
+  function isoFromDayNum(n) { const dt = new Date(n * 86400000); return isoFromParts(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate()); }
+  function isoAddDays(iso, n) { return isoFromDayNum(isoDayNum(iso) + n); }
+  function isoWeekday(iso) { return new Date(isoDayNum(iso) * 86400000).getUTCDay(); }
+  function nearestYearISO(m, d) {
+    // 연도가 없는 MM-DD / M월 D일은 오늘과 가장 가까운 해로 읽는다(예: 12-29 → 2026, 01-04 → 2027).
+    const ref = isoDayNum(todayISO());
+    let best = "", bestGap = Infinity;
+    const y0 = Number(todayISO().slice(0, 4));
+    for (let y = y0 - 1; y <= y0 + 1; y++) {
+      if (!isoValidYMD(y, m, d)) continue;
+      const iso = isoFromParts(y, m, d);
+      const gap = Math.abs(isoDayNum(iso) - ref);
+      if (gap < bestGap) { best = iso; bestGap = gap; }
+    }
+    return best;
+  }
+  // 일정 문구에서 "진짜 날짜"만 뽑는다: YYYY-MM-DD·YYYY.MM.DD·YYYY/MM/DD, 전체 날짜 범위(a ~ b), MM-DD, M월 D일.
+  // "협의"·"당일"·"전일"·"D-1"·"주말 2일"·"1월 셋째 주"처럼 날짜가 없는 문구는 아무것도 뽑지 않는다.
+  function listingDateSet(p) {
+    const text = (p && p.schedule_text) || "";
+    const ck = (p ? p.id : "") + "|" + text;
+    if (dateSetCache[ck]) return dateSetCache[ck];
+    const out = new Set();
+    const addRange = (a, b) => {
+      const na = isoDayNum(a), nb = isoDayNum(b);
+      if (nb < na || nb - na > 90) return;
+      for (let n = na; n <= nb; n++) out.add(isoFromDayNum(n));
+    };
+    const covered = [];
+    for (const mm of text.matchAll(/(20\d{2})[.\-/](\d{1,2})[.\-/](\d{1,2})\s*[~∼]\s*(?:(20\d{2})[.\-/])?(\d{1,2})[.\-/](\d{1,2})/g)) {
+      const y1 = +mm[1], mo1 = +mm[2], d1 = +mm[3];
+      const y2 = mm[4] ? +mm[4] : y1, mo2 = +mm[5], d2 = +mm[6];
+      if (!isoValidYMD(y1, mo1, d1) || !isoValidYMD(y2, mo2, d2)) continue;
+      addRange(isoFromParts(y1, mo1, d1), isoFromParts(y2, mo2, d2));
+      covered.push([mm.index, mm.index + mm[0].length]);
+    }
+    for (const mm of text.matchAll(/(20\d{2})[.\-/](\d{1,2})[.\-/](\d{1,2})/g)) {
+      const s = mm.index, e = s + mm[0].length;
+      if (covered.some((c) => s >= c[0] && e <= c[1])) continue;
+      const y = +mm[1], mo = +mm[2], d = +mm[3];
+      if (isoValidYMD(y, mo, d)) out.add(isoFromParts(y, mo, d));
+    }
+    // 전체 날짜 부분은 공백으로 지운 뒤 연도 없는 날짜만 찾는다(전체 날짜 안의 05-13 같은 부분을 다시 잡지 않도록).
+    const masked = text.replace(/(20\d{2})[.\-/](\d{1,2})[.\-/](\d{1,2})/g, (s) => " ".repeat(s.length));
+    for (const mm of masked.matchAll(/(^|[^\d:.\-])(\d{1,2})-(\d{1,2})(?![\d:\-])/g)) {
+      const iso = nearestYearISO(+mm[2], +mm[3]);
+      if (iso) out.add(iso);
+    }
+    for (const mm of masked.matchAll(/(^|[^\d])(\d{1,2})\s*월\s*(\d{1,2})\s*일/g)) {
+      const iso = nearestYearISO(+mm[2], +mm[3]);
+      if (iso) out.add(iso);
+    }
+    dateSetCache[ck] = out;
+    return out;
+  }
+  const festPeriodCache = {};
+  function parseFestivalPeriod(period) {
+    const key = String(period || "");
+    if (Object.prototype.hasOwnProperty.call(festPeriodCache, key)) return festPeriodCache[key];
+    const s = key.replace(/\s*\(\d+일\)\s*$/, "").trim();
+    const parts = s.split(/\s*[~∼]\s*/);
+    const fp = (t) => {
+      const mm = /^(\d{4})\.(\d{1,2})\.(\d{1,2})$/.exec(String(t).trim());
+      if (!mm) return "";
+      const y = +mm[1], mo = +mm[2], d = +mm[3];
+      return isoValidYMD(y, mo, d) ? isoFromParts(y, mo, d) : "";
+    };
+    let res = null;
+    const a = fp(parts[0]);
+    if (a) {
+      if (parts.length < 2) res = { start: a, end: a };
+      else {
+        const b = fp(parts[1]);
+        if (b) res = { start: a, end: b };
+        else {
+          const sm = /^(\d{1,2})\.(\d{1,2})$/.exec(String(parts[1]).trim());
+          if (sm) {
+            const mo = +sm[1], d = +sm[2];
+            const y = Number(a.slice(0, 4)) + (mo < Number(a.slice(5, 7)) ? 1 : 0);
+            if (isoValidYMD(y, mo, d)) res = { start: a, end: isoFromParts(y, mo, d) };
+          }
+        }
+      }
+    }
+    festPeriodCache[key] = res;
+    return res;
+  }
+  function dateConfirmedFestivals(iso) {
+    if (!festState.loaded) return [];
+    return festState.list.filter((f) => {
+      if (f.status !== "확정") return false;
+      const pr = parseFestivalPeriod(f.period);
+      return !!pr && pr.start <= iso && iso <= pr.end;
+    });
+  }
+  function dateMonthlyFestivals(iso) {
+    if (!festState.loaded) return [];
+    const mo = Number(iso.slice(5, 7));
+    return festState.list.filter((f) => f.status !== "확정" && Number(f.m) === mo);
+  }
+  function quickDateList() {
+    const t = todayISO();
+    const sat = isoAddDays(t, (6 - isoWeekday(t) + 7) % 7);
+    const ty = Number(t.slice(0, 4)), tm = Number(t.slice(5, 7));
+    const nmY = tm === 12 ? ty + 1 : ty, nmM = tm === 12 ? 1 : tm + 1;
+    const mid = isoFromParts(nmY, nmM, 15);
+    return [
+      { key: "today", label: "오늘", iso: t },
+      { key: "tomorrow", label: "내일", iso: isoAddDays(t, 1) },
+      { key: "weekend", label: "이번 주말(토)", iso: sat },
+      { key: "mid", label: nmM + "월 15일(" + WD_KO[isoWeekday(mid)] + ")", iso: mid }
+    ];
+  }
+  function syncDateBtn() {
+    const b = $("dateBtn");
+    if (!b) return;
+    const on = !!dateState.value;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.textContent = dateState.value ? "📅 " + Number(dateState.value.slice(5, 7)) + "/" + Number(dateState.value.slice(8, 10)) : "📅 날짜";
+  }
+  function setDateValue(iso) {
+    if (!isValidISO(iso)) return;
+    dateState.value = iso;
+    syncDateBtn();
+    renderDateView();
+  }
+  function makeDateFestList(list, expected) {
+    const box = el("div", "date-fest-list");
+    list.forEach((f) => {
+      const row = el("article", "date-fest");
+      const top = el("div", "date-fest-top");
+      top.appendChild(el("span", "date-fest-name", f.name));
+      top.appendChild(el("span", "tag " + (f.status === "확정" ? "confirmed" : "expected"), f.status === "확정" ? "2027 확정" : "매년 예정"));
+      row.appendChild(top);
+      const meta = el("div", "date-fest-meta");
+      meta.appendChild(el("span", "", "📍 " + [f.sido, f.sgg].filter(Boolean).join(" ") + (f.venue ? " · " + f.venue : "")));
+      meta.appendChild(el("span", "", "🗓 " + (f.period || "-")));
+      if (f.org && !expected) meta.appendChild(el("span", "", "주최·주관 " + f.org));
+      row.appendChild(meta);
+      box.appendChild(row);
+    });
+    return box;
+  }
+  function renderDateView() {
+    const zones = $("dateZones");
+    if (!zones) return;
+    const iso = isValidISO(dateState.value) ? dateState.value : todayISO();
+    dateState.value = iso;
+    const input = $("dateInput");
+    if (input && input.value !== iso) input.value = iso;
+    const y = Number(iso.slice(0, 4)), mo = Number(iso.slice(5, 7)), d = Number(iso.slice(8, 10));
+    const wd = WD_KO[isoWeekday(iso)];
+    const heading = $("dateHeading");
+    if (heading) heading.textContent = "📅 " + y + "년 " + mo + "월 " + d + "일 (" + wd + ")";
+    const quick = $("dateQuick");
+    if (quick) {
+      quick.textContent = "";
+      quickDateList().forEach((q) => {
+        const on = q.iso === iso;
+        const b = el("button", "pick-chip" + (on ? " active" : ""), q.label);
+        b.type = "button";
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-label", q.label + " · " + q.iso + " 보기");
+        b.addEventListener("click", () => setDateValue(q.iso));
+        quick.appendChild(b);
+      });
+    }
+    const rows = (board.listings || []).filter((p) => listingDateSet(p).has(iso)).slice().sort((a, b) => {
+      const pin = (p) => (p.is_urgent && p.status === "open") ? 1 : 0;
+      return (pin(b) - pin(a)) || (b.id - a.id);
+    });
+    const conf = dateConfirmedFestivals(iso);
+    const monthly = dateMonthlyFestivals(iso);
+    const summary = $("dateSummary");
+    if (summary) summary.textContent = "그날 입찰·일감 " + rows.length + "건 · 2027 확정 축제 " + (festState.loaded ? conf.length + "건" : "불러오는 중") + " · 같은 달 매년 예정 " + (festState.loaded ? monthly.length + "건" : "불러오는 중");
+    zones.textContent = "";
+
+    // ① 그날 입찰·일감 (정확 매칭)
+    const z1 = el("section", "date-zone");
+    z1.setAttribute("aria-label", "그날 입찰·일감");
+    const h1 = el("div", "date-zone-head");
+    h1.appendChild(el("h3", "date-zone-title", "① 그날 입찰·일감"));
+    h1.appendChild(el("span", "date-count", rows.length + "건"));
+    z1.appendChild(h1);
+    z1.appendChild(el("p", "date-zone-sub", "등록·제출·개찰·행사 일정에 이 날짜가 들어 있는 글만 정확히 골랐어요."));
+    if (rows.length) {
+      const g = el("div", "grid");
+      rows.forEach((p) => g.appendChild(makeListingCard(p)));
+      z1.appendChild(g);
+    } else {
+      z1.appendChild(el("div", "date-empty", "이 날짜에 마감·진행 일정이 잡힌 입찰·일감은 없어요. 다른 날짜를 골라 보세요."));
+    }
+    zones.appendChild(z1);
+
+    // ② 그날 겹치는 2027 확정 축제
+    const z2 = el("section", "date-zone");
+    z2.setAttribute("aria-label", "그날 2027 확정 축제");
+    const h2 = el("div", "date-zone-head");
+    h2.appendChild(el("h3", "date-zone-title", "② 그날 겹치는 2027 확정 축제"));
+    h2.appendChild(el("span", "date-count", festState.loaded ? conf.length + "건" : "…"));
+    z2.appendChild(h2);
+    z2.appendChild(el("p", "date-zone-sub", "기간에 이 날짜가 포함되는 2027 확정 일정만 표시해요."));
+    if (!festState.loaded) {
+      z2.appendChild(el("div", festState.error ? "date-empty" : "fest-loading", festState.error ? "축제 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요." : "축제 데이터를 불러오는 중…"));
+    } else if (!conf.length) {
+      z2.appendChild(el("div", "date-empty", "이 날짜에 기간이 겹치는 2027 확정 축제는 없어요."));
+    } else {
+      z2.appendChild(makeDateFestList(conf, false));
+    }
+    zones.appendChild(z2);
+
+    // ③ 참고 · 같은 달 매년 예정 축제 (월 기준)
+    const det = el("details", "date-monthly");
+    det.setAttribute("aria-label", "같은 달 매년 예정 축제");
+    const sum = el("summary");
+    sum.appendChild(el("span", "", "③ 참고 · 같은 달(" + mo + "월) 매년 예정 축제"));
+    sum.appendChild(el("span", "date-monthly-note", "매년 예정 · 월 기준 참고"));
+    sum.appendChild(el("span", "date-count", festState.loaded ? monthly.length + "건" : "…"));
+    det.appendChild(sum);
+    const body = el("div", "date-monthly-body");
+    body.appendChild(el("p", "date-monthly-hint", "2027 확정 날짜가 아니라 2026년 최근 회차 기준 예상 일정이에요. 월 단위 참고로만 봐 주세요."));
+    if (!festState.loaded) {
+      body.appendChild(el("div", festState.error ? "date-empty" : "fest-loading", festState.error ? "축제 데이터를 불러오지 못했어요." : "축제 데이터를 불러오는 중…"));
+    } else if (!monthly.length) {
+      body.appendChild(el("div", "date-empty", mo + "월에 매년 예정 축제는 없어요."));
+    } else {
+      body.appendChild(makeDateFestList(monthly, true));
+    }
+    det.appendChild(body);
+    zones.appendChild(det);
+  }
+  function openDateView(presetIso) {
+    if (state.kind !== "date") dateState.returnKind = state.kind;
+    if (presetIso && isValidISO(presetIso)) dateState.value = presetIso;
+    if (!dateState.value) dateState.value = todayISO();
+    state.kind = "date";
+    document.querySelectorAll("#kindTabs .tab").forEach((x) => { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
+    syncFestTabBtn();
+    syncDateBtn();
+    applyKindView();
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
+  function closeDateView(clearDate) {
+    if (clearDate) dateState.value = "";
+    const back = dateState.returnKind && dateState.returnKind !== "date" && dateState.returnKind !== "festival" ? dateState.returnKind : "all";
+    state.kind = back;
+    document.querySelectorAll("#kindTabs .tab").forEach((x) => {
+      const on = x.dataset.kind === back;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    syncFestTabBtn();
+    syncDateBtn();
+    applyKindView();
+    updateFilterUi();
+  }
+  function initDateUi() {
+    const btn = $("dateBtn");
+    if (btn) btn.addEventListener("click", () => {
+      if (state.kind === "date") closeDateView(false);
+      else openDateView();
+    });
+    const input = $("dateInput");
+    if (input) input.addEventListener("change", () => { if (isValidISO(input.value)) setDateValue(input.value); else if (dateState.value) input.value = dateState.value; });
+    const back = $("dateBackBtn");
+    if (back) back.addEventListener("click", () => closeDateView(false));
+    const clear = $("dateClearBtn");
+    if (clear) clear.addEventListener("click", () => closeDateView(true));
+  }
+
   function applyKindView() {
     const fest = state.kind === "festival";
+    const dview = state.kind === "date";
     $("searchRow").style.display = fest ? "none" : "";
-    $("resultLine").style.display = fest ? "none" : "";
-    $("listGrid").style.display = fest ? "none" : "";
+    $("resultLine").style.display = (fest || dview) ? "none" : "";
+    $("listGrid").style.display = (fest || dview) ? "none" : "";
     $("festivalSection").style.display = fest ? "block" : "none";
+    const ds = $("dateSection");
+    if (ds) ds.style.display = dview ? "block" : "none";
     if (fest) {
       ensureFestivals();
       renderFestivals();
+    } else if (dview) {
+      ensureFestivals();
+      renderDateView();
     } else {
       renderList();
     }
@@ -1624,8 +1976,8 @@
       updateFilterUi();
     });
   });
-  $("searchInput").addEventListener("input", (e) => { state.q = e.target.value; renderList(); });
-  $("urgentChip").addEventListener("click", () => { state.urgentOnly = !state.urgentOnly; renderList(); updateFilterUi(); });
+  $("searchInput").addEventListener("input", (e) => { state.q = e.target.value; if (state.kind === "date") closeDateView(false); else renderList(); });
+  $("urgentChip").addEventListener("click", () => { state.urgentOnly = !state.urgentOnly; if (state.kind === "date") closeDateView(false); else renderList(); updateFilterUi(); });
   document.querySelectorAll(".kpi-row .kpi").forEach((b) => {
     b.addEventListener("click", () => setKpiView(b.dataset.kpi));
   });
@@ -1687,6 +2039,7 @@
       : "-";
 
     initFestivalUi();
+    initDateUi();
     applyKindView();
     renderAll();
 
