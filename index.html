@@ -413,6 +413,59 @@
     .tag.sample { background: var(--card-2); color: var(--muted); border-color: var(--line); }
   }
 
+  /* ── 찜하기 · 내 활동 ── */
+  .card { position: relative; }
+  .card .badges { padding-right: 48px; }
+  .card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .fav-btn {
+    flex: 0 0 auto; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+    border-radius: 999px; border: 1px solid var(--line);
+    background: var(--card); color: var(--muted);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0; line-height: 1;
+  }
+  .fav-btn:active { transform: scale(0.94); }
+  .fav-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-weak); }
+  .fav-btn svg { width: 20px; height: 20px; display: block; }
+  .fav-btn svg path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+  .fav-btn[aria-pressed="true"] svg path { fill: currentColor; }
+  .card > .fav-btn { position: absolute; top: 10px; right: 10px; z-index: 2; }
+  .sheet-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .act-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+    background: #f59e0b; color: #0f172a; font-size: 11px; font-weight: 800; line-height: 1;
+  }
+  .act-badge[hidden] { display: none; }
+  .act-tabs .act-n { font-size: 11px; font-weight: 800; opacity: 0.8; margin-left: 2px; }
+  .act-list { display: flex; flex-direction: column; gap: 8px; }
+  .act-row { display: flex; align-items: stretch; gap: 6px; }
+  .act-main {
+    flex: 1 1 auto; min-width: 0; text-align: left; cursor: pointer;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 11px; display: flex; flex-direction: column; gap: 5px;
+    color: var(--text); font-family: inherit; min-height: 44px;
+  }
+  .act-main:active { transform: scale(0.99); }
+  .act-title { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.35; }
+  .act-meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 3px 8px; }
+  .act-empty {
+    text-align: center; padding: 28px 14px; background: var(--card-2);
+    border: 1px dashed var(--line); border-radius: 14px; color: var(--muted);
+    font-size: 13px; line-height: 1.55;
+  }
+  .act-app-box {
+    background: var(--primary-weak); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px; display: flex; flex-direction: column; gap: 9px; font-size: 13px;
+  }
+  .act-app-box strong { font-size: 14px; }
+  .act-app-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 430px) {
+    .hero-actions { gap: 5px; flex-wrap: nowrap; }
+    .hero-actions .btn { padding: 0 8px; font-size: 12.5px; gap: 4px; }
+    .act-badge { min-width: 17px; height: 17px; font-size: 10.5px; padding: 0 4px; }
+  }
+
 </style>
 </head>
 <body>
@@ -435,6 +488,7 @@
       <button type="button" class="btn btn-amber" id="openComposeBtn">+ 글 올리기</button>
       <button type="button" class="btn btn-ghost" id="openGuideBtn">현장 용어</button>
       <button type="button" class="btn btn-ghost" id="festTabBtn" aria-pressed="false">📅 월별 축제</button>
+      <button type="button" class="btn btn-ghost" id="activityBtn" aria-haspopup="dialog" aria-controls="activityBackdrop">내 활동 <span class="act-badge" id="activityCount" hidden>0</span></button>
     </div>
   </header>
 
@@ -576,12 +630,32 @@
   </div>
 </div>
 
+<!-- 내 활동 시트 -->
+<div class="backdrop" id="activityBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="activityTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="activityTitle">내 활동</h2>
+      <button type="button" class="icon-btn" id="closeActivityBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="tabs act-tabs" id="activityTabs" role="tablist" aria-label="내 활동 목록">
+      <button type="button" class="tab" data-act="posts" role="tab" aria-selected="false">내 글</button>
+      <button type="button" class="tab" data-act="saved" role="tab" aria-selected="false">찜<span class="act-n" id="actNSaved"></span></button>
+      <button type="button" class="tab" data-act="inq" role="tab" aria-selected="false">내 지원</button>
+    </div>
+    <div class="act-list" id="activityList"></div>
+    <button type="button" class="btn btn-secondary" id="activityBackBtn">← 목록으로</button>
+  </div>
+</div>
+
 <!-- 상세 시트 -->
 <div class="backdrop" id="detailBackdrop">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
     <div class="sheet-head">
       <h2 class="sheet-title" id="dTitle">상세 정보</h2>
-      <button type="button" class="icon-btn" id="closeDetailBtn" aria-label="닫기">✕</button>
+      <div class="sheet-actions">
+        <button type="button" class="fav-btn" id="detailFavBtn" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.8h11a1 1 0 0 1 1 1v15.4l-6.5-4-6.5 4V4.8a1 1 0 0 1 1-1z"/></svg></button>
+        <button type="button" class="icon-btn" id="closeDetailBtn" aria-label="닫기">✕</button>
+      </div>
     </div>
     <div class="badges" id="dBadges"></div>
     <div class="detail-box" id="dMeta"></div>
@@ -958,6 +1032,135 @@
     toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
   }
 
+  // ── 찜하기 · 내 활동 (정적 열람 전용: 찜은 localStorage, 내 글·내 지원은 피클 앱 안내) ──
+  const FAV_KEY = "cueon_saved_ids_v1";
+  const FAV_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.8h11a1 1 0 0 1 1 1v15.4l-6.5-4-6.5 4V4.8a1 1 0 0 1 1-1z"/></svg>';
+  let savedKeys = (function () {
+    try {
+      const v = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+    } catch (_) { return []; }
+  })();
+  function persistSaved() {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(savedKeys)); } catch (_) {}
+  }
+  function favKeyOf(p) {
+    if (!p) return "";
+    if (p.deep_key) return p.deep_key;
+    if (p.kind === "public" && !p.is_sample) {
+      const m = /^\[([A-Z0-9]+)\]/.exec(p.title || "");
+      if (m) return "b:" + m[1];
+    }
+    return "id:" + p.id;
+  }
+  function isSaved(p) { const k = favKeyOf(p); return !!k && savedKeys.indexOf(k) >= 0; }
+  function makeFavBtn(p) {
+    const b = el("button", "fav-btn");
+    b.type = "button";
+    b.setAttribute("aria-label", "찜하기");
+    b.dataset.favKey = favKeyOf(p);
+    b.setAttribute("aria-pressed", isSaved(p) ? "true" : "false");
+    b.innerHTML = FAV_ICON;
+    b.addEventListener("click", (e) => { e.stopPropagation(); toggleSaved(p); });
+    b.addEventListener("keydown", (e) => e.stopPropagation());
+    return b;
+  }
+  function toggleSaved(p) {
+    const k = favKeyOf(p);
+    if (!k) return;
+    const i = savedKeys.indexOf(k);
+    const on = i < 0;
+    if (on) savedKeys.push(k); else savedKeys.splice(i, 1);
+    persistSaved();
+    syncFavUi();
+    toast(on ? "찜 목록에 담았어요" : "찜을 해제했어요");
+  }
+  function syncFavUi() {
+    document.querySelectorAll(".fav-btn").forEach((b) => {
+      b.setAttribute("aria-pressed", b.dataset.favKey && savedKeys.indexOf(b.dataset.favKey) >= 0 ? "true" : "false");
+    });
+    updateActivityUi();
+    if ($("activityBackdrop").classList.contains("open")) renderActivity();
+  }
+  function savedRows() {
+    const all = board.listings || [];
+    const byKey = {};
+    all.forEach((p) => { byKey[favKeyOf(p)] = p; });
+    const out = [];
+    for (let i = savedKeys.length - 1; i >= 0; i--) {
+      const p = byKey[savedKeys[i]];
+      if (p && out.indexOf(p) < 0) out.push(p);
+    }
+    return out;
+  }
+  let activityTab = "saved";
+  function updateActivityUi() {
+    const n = savedRows().length;
+    const badge = $("activityCount");
+    if (badge) { badge.textContent = String(n); badge.hidden = n === 0; }
+    const ns = $("actNSaved");
+    if (ns) ns.textContent = n > 0 ? String(n) : "";
+  }
+  function actGuide(title, desc) {
+    const box = el("div", "act-app-box");
+    box.appendChild(el("strong", "", title));
+    box.appendChild(el("p", "", desc));
+    const a = el("a", "btn btn-app btn-block", "피클 앱에서 열기 →");
+    a.href = APP_URL; a.target = "_blank"; a.rel = "noopener";
+    box.appendChild(a);
+    return box;
+  }
+  function renderActivity() {
+    const tab = activityTab;
+    document.querySelectorAll("#activityTabs .tab").forEach((b) => {
+      const on = b.dataset.act === tab;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const box = $("activityList");
+    box.textContent = "";
+    if (tab === "posts") {
+      box.appendChild(actGuide("내 글은 피클 앱에서 확인할 수 있어요", "이 페이지는 열람 전용이에요. 새 글 등록과 내가 올린 글 관리는 피클 앱에서 로그인 후 할 수 있어요."));
+      return;
+    }
+    if (tab === "inq") {
+      box.appendChild(actGuide("내 지원 현황은 피클 앱에서 확인할 수 있어요", "이 페이지는 열람 전용이에요. 지원·문의 내역과 상태(접수 → 검토중 → 섭외확정)는 피클 앱에서 확인할 수 있어요."));
+      return;
+    }
+    const rows = savedRows();
+    if (!rows.length) {
+      box.appendChild(el("div", "act-empty", "아직 찜한 글이 없어요. 마음에 드는 글의 🔖 버튼을 눌러 두세요."));
+      return;
+    }
+    rows.forEach((p) => {
+      const row = el("div", "act-row");
+      const main = el("button", "act-main");
+      main.type = "button";
+      const top = el("div", "badges");
+      if (p.status !== "open") top.appendChild(el("span", "tag closed", "섭외마감"));
+      if (p.is_sample) top.appendChild(el("span", "tag sample", "예시"));
+      if (p.category) top.appendChild(el("span", "tag", p.category));
+      main.appendChild(top);
+      main.appendChild(el("div", "act-title", p.title));
+      const meta = el("div", "act-meta");
+      meta.appendChild(el("span", "", p.region + (p.schedule_text ? " · " + p.schedule_text : "")));
+      if (p.pay_text) meta.appendChild(el("span", "pay", p.pay_text));
+      main.appendChild(meta);
+      main.addEventListener("click", () => openDetail(p.id));
+      row.appendChild(main);
+      row.appendChild(makeFavBtn(p));
+      box.appendChild(row);
+    });
+  }
+  function openActivity() {
+    activityTab = "saved";
+    renderActivity();
+    $("activityBackdrop").classList.add("open");
+  }
+  function closeActivity() {
+    $("activityBackdrop").classList.remove("open");
+  }
+
   async function copyText(text) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
@@ -1115,8 +1318,9 @@
       return;
     }
     rows.forEach((p) => {
-      const card = el("button", "card" + (p.status !== "open" ? " closed" : ""));
-      card.type = "button";
+      const card = el("article", "card" + (p.status !== "open" ? " closed" : ""));
+      card.setAttribute("role", "button");
+      card.tabIndex = 0;
       card.dataset.id = String(p.id);
       card.dataset.source = p.source || "sample";
       card.dataset.deepKey = p.deep_key || "";
@@ -1128,7 +1332,7 @@
       }
       badges.appendChild(el("span", "tag" + (p.category === "턴키(일괄)" ? " turnkey" : ""), p.category));
       const rn = roleOf(p);
-      if (rn) badges.appendChild(el("span", "tag", rn));
+      if (rn && rn !== p.category) badges.appendChild(el("span", "tag", rn));
       const pfCard = parsePerf(p.perf_text);
       if (pfCard && pfCard.sub) badges.appendChild(el("span", "tag talent", pfCard.sub));
       const vn = venueOf(p);
@@ -1136,6 +1340,7 @@
       paymentBadges(p).forEach((b) => badges.appendChild(el("span", "tag pay", b)));
 
       card.appendChild(badges);
+      card.appendChild(makeFavBtn(p));
       card.appendChild(el("h3", "card-title", p.title));
 
       const meta = el("div", "card-meta");
@@ -1152,6 +1357,9 @@
       card.appendChild(foot);
 
       card.addEventListener("click", () => openDetail(p.id));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(p.id); }
+      });
       grid.appendChild(card);
     });
   }
@@ -1190,13 +1398,18 @@
     const p = (board.listings || []).find((x) => x.id === state.activeId);
     if (!p) { closeDetail(); return; }
     $("dTitle").textContent = p.title;
+    const dfb = $("detailFavBtn");
+    if (dfb) {
+      dfb.dataset.favKey = favKeyOf(p);
+      dfb.setAttribute("aria-pressed", isSaved(p) ? "true" : "false");
+    }
 
     const badges = $("dBadges");
     badges.textContent = "";
     cardBadges(p, badges);
     badges.appendChild(el("span", "tag" + (p.category === "턴키(일괄)" ? " turnkey" : ""), p.category));
     const rn = roleOf(p);
-    if (rn) badges.appendChild(el("span", "tag", rn));
+    if (rn && rn !== p.category) badges.appendChild(el("span", "tag", rn));
     const pfDetail = parsePerf(p.perf_text);
     if (pfDetail && pfDetail.sub) badges.appendChild(el("span", "tag talent", pfDetail.sub));
     const vDetail = venueOf(p);
@@ -1277,6 +1490,8 @@
     renderChips();
     renderList();
     updateFilterUi();
+    updateActivityUi();
+    if ($("activityBackdrop").classList.contains("open")) renderActivity();
     if ($("detailBackdrop").classList.contains("open")) renderDetail();
   }
 
@@ -1515,7 +1730,17 @@
   $("openGuideBtn").addEventListener("click", () => $("guideBackdrop").classList.add("open"));
   $("closeGuideBtn").addEventListener("click", () => $("guideBackdrop").classList.remove("open"));
   $("closeDetailBtn").addEventListener("click", closeDetail);
-  ["composeBackdrop", "detailBackdrop", "guideBackdrop"].forEach((id) => {
+  $("activityBtn").addEventListener("click", openActivity);
+  $("closeActivityBtn").addEventListener("click", closeActivity);
+  $("activityBackBtn").addEventListener("click", closeActivity);
+  document.querySelectorAll("#activityTabs .tab").forEach((b) => {
+    b.addEventListener("click", () => { activityTab = b.dataset.act; renderActivity(); });
+  });
+  $("detailFavBtn").addEventListener("click", () => {
+    const p = (board.listings || []).find((x) => x.id === state.activeId);
+    if (p) toggleSaved(p);
+  });
+  ["composeBackdrop", "detailBackdrop", "guideBackdrop", "activityBackdrop"].forEach((id) => {
     $(id).addEventListener("click", (e) => {
       if (e.target !== $(id)) return;
       $(id).classList.remove("open");
@@ -1525,6 +1750,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if ($("detailBackdrop").classList.contains("open")) { closeDetail(); return; }
+    if ($("activityBackdrop").classList.contains("open")) { closeActivity(); return; }
     $("composeBackdrop").classList.remove("open");
     $("guideBackdrop").classList.remove("open");
   });
