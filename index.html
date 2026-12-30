@@ -383,7 +383,7 @@
   .official-url { font-size: 12px; color: var(--muted); word-break: break-all; line-height: 1.4; margin-bottom: 7px; }
   .fest-loading { grid-column: 1 / -1; text-align: center; padding: 32px 16px; color: var(--muted); }
 
-  /* ── 🏆 낙찰·하도급 탭 (계약 체결 완료 · 원청 확정 행사) ── */
+  /* ── 🏆 낙찰·협력 탭 (계약 체결 완료 · 계약 수행사 확정 행사) ── */
   .hero-actions .btn-award { grid-column: 1 / -1; background: rgba(245, 158, 11, 0.2); border-color: rgba(253, 224, 71, 0.6); color: #fde68a; font-weight: 800; }
   .hero-actions .btn-award.active { background: #f59e0b; color: #0f172a; border-color: transparent; }
   .award-guide { margin: 2px 2px 9px; font-size: 13px; line-height: 1.5; color: var(--text); background: var(--accent-weak); border: 1px solid rgba(217, 119, 6, 0.3); border-radius: 11px; padding: 9px 11px; }
@@ -548,7 +548,7 @@
       <button type="button" class="btn btn-ghost" id="openGuideBtn">현장 용어</button>
       <button type="button" class="btn btn-ghost" id="festTabBtn" aria-pressed="false">📅 월별 축제</button>
       <button type="button" class="btn btn-ghost" id="activityBtn" aria-haspopup="dialog" aria-controls="activityBackdrop">내 활동 <span class="act-badge" id="activityCount" hidden>0</span></button>
-      <button type="button" class="btn btn-ghost btn-award" id="awardTabBtn" aria-pressed="false">🏆 낙찰·하도급</button>
+      <button type="button" class="btn btn-ghost btn-award" id="awardTabBtn" aria-pressed="false">🏆 낙찰·협력</button>
     </div>
   </header>
 
@@ -602,16 +602,16 @@
     </div>
   </section>
 
-  <!-- 🏆 낙찰·하도급 (계약 체결 완료 · 원청 확정 행사 — '모집 중 입찰'과 완전 분리된 별도 탭, 탭 첫 클릭 시 data/awards.js lazy 로드) -->
-  <section id="awardSection" style="display:none;" aria-label="낙찰·하도급">
+  <!-- 🏆 낙찰·협력 (계약 체결 완료 · 계약 수행사 확정 행사 — '모집 중 입찰'과 완전 분리된 별도 탭, 탭 첫 클릭 시 data/awards.js lazy 로드) -->
+  <section id="awardSection" style="display:none;" aria-label="낙찰·협력">
     <div class="panel">
       <div class="field-head" style="margin-bottom:7px;">
-        <div><strong style="font-size:15px;">🏆 낙찰·계약 완료 <span class="hint-txt">(원청 확정 행사)</span></strong></div>
+        <div><strong style="font-size:15px;">🏆 낙찰·계약 완료 <span class="hint-txt">(계약 수행사 확정 행사)</span></strong></div>
         <button type="button" class="btn btn-secondary" id="awardBackBtn" style="min-height:40px;padding:0 12px;font-size:12.5px;flex:0 0 auto;">← 목록으로</button>
       </div>
       <p class="award-guide">최근 계약이 확정된 행사입니다. 무대·음향·조명·LED·등록·스태프 협업·제안 시 참고하세요.</p>
       <div class="award-tools" id="awardTagChips" role="group" aria-label="분야 선택"></div>
-      <input type="search" class="input award-search" id="awardSearch" placeholder="사업명·원청·발주처 검색" aria-label="낙찰·하도급 검색">
+      <input type="search" class="input award-search" id="awardSearch" placeholder="사업명·수행사·발주처 검색" aria-label="낙찰·협력 검색">
       <div class="result-line" style="margin:0 2px 0;">
         <span><strong id="awardCount">0</strong>건 <span id="awardMetaLine" class="hint-txt"></span></span>
         <span id="awardActiveHint" class="hint-txt"></span>
@@ -620,7 +620,7 @@
     <div class="award-list" id="awardList"></div>
     <div class="notice-bar" id="awardNote">
       • <strong>출처:</strong> 나라장터 계약정보(조달청 공개 계약 체결 자료) · 2026-12-31 수집, 2026-12-24~12-30 계약 체결분 20건<br>
-      • <strong>보는 법:</strong> 공고는 끝나고 계약이 체결된 건입니다. 계약상대자(원청)가 하도급·협력 업체를 찾을 때 바로 접촉할 수 있도록 공개된 법인·기관명만 표시했습니다.<br>
+      • <strong>보는 법:</strong> 공고는 끝나고 계약이 체결된 건입니다. 계약을 수주한 수행사가 무대·음향·조명·LED·등록·스태프 협력 업체를 찾을 때 참고할 수 있도록, 공개된 법인·기관명만 표시했습니다.<br>
       • <strong>확인:</strong> 계약금액·조건은 나라장터 원문에서 최종 확인하세요. 이 화면은 공개 정보 열람용입니다.
     </div>
   </section>
@@ -762,6 +762,17 @@
       • <b>입점·셀러</b>: 푸드트럭·케이터링·플리마켓·체험부스 입점 파트너</span>
     </div>
     <div class="guide-row">
+      <strong>분야별 현장 표준 용어 (검색 팁)</strong>
+      <span>• <b>무대·레이어·트러스</b>: 레이어(Layher) 시스템 비계 · 사각트러스 200각·300각·400각 · 체인호이스트(체인모터) 1t·2t · 윙타워 · 포디움(라이저) · 스커트 · 백월(백드롭) · 트러스 게이트 · 풍하중·구조검토<br>
+      • <b>음향(PA·SR)</b>: 라인어레이 · 서브우퍼 · 모니터 스피커(웨지) · IEM · FOH/모니터 콘솔 · 디지털 스테이지박스(Dante) · 핸드·핀·헤드셋·구스넥 마이크 · UHF RF·안테나 분배기 · DI(다이렉트박스) · 멀티케이블<br>
+      • <b>LED·영상</b>: 픽셀 피치 P2.5·P2.6·P3.91 · 캐비닛 500×500·500×1000 · 리프레시 3,840Hz · 밝기(nit) · NovaStar·Colorlight 프로세서 · 리시빙카드 · PGM/PVW · 리던던시 백업<br>
+      • <b>중계·스트리밍</b>: 멀티캠(3~5CAM) · SDI·NDI · ATEM 스위처 · 오디오 임베딩 · 지미집·짐벌 · 유선 전용회선(Mbps) · 인코더 · RTMP/SRT · 자막기(CG) · PGM 녹화<br>
+      • <b>전기·발전차</b>: 100kW·200kW·500kW 발전차 · 3상 4선식 380V/단상 220V · 메인·서브 분전반 · MCCB(배선용차단기)·ELB(누전차단기) · CV/VCT 케이블 · 케이블 램프(덕트) · ATS 자동절체<br>
+      • <b>조명</b>: 무빙(Beam·Spot·Wash) · LED PAR(파라이트) · 블라인더 · 스트로브 · 팔로우스팟 · 헤이저 · DMX512·유니버스 · grandMA2/3·Avolites Titan·Wolfmix<br>
+      • <b>진행·크루·안전</b>: TD(테크니컬 디렉터) · 무대감독(SM)·조감독(AD) · 리거(Rigger) · 오퍼레이터(OP) · 로드 크루 · 안전요원 · 큐시트·콜시트 · 테크런(테크리허설) · 반입·셋업·철수(로드인·로드아웃) 타임테이블<br>
+      • <b>등록·매표</b>: 사전등록 · QR 체크인 · 키오스크 발권 · 출입증 출력 · 등록대 운영 · 현장 발권 · 세션 출결 — 위 용어를 검색창에 그대로 입력하면 관련 글을 찾을 수 있습니다.</span>
+    </div>
+    <div class="guide-row">
       <strong>실내 · 야외 구분과 행사장 유형</strong>
       <span>• <b>실내</b>: 공연장·아트센터(예술의전당 등) / 컨벤션·전시센터(코엑스·킨텍스 등) / 호텔·연회장 / 강당·체육관<br>
       • <b>야외</b>: 광장·공원 / 운동장·캠퍼스(대학 축제·대동제) / 거리·도로 / 야외무대·상설<br>
@@ -775,7 +786,7 @@
     </div>
     <div class="guide-row">
       <strong>급구 · 💳 결제 조건 · 🌧️ 우천·취소 기준</strong>
-      <span>• <b>급구</b>: 당일·전날 노쇼 등으로 인력이 급히 필요한 글. 기본 정렬(급구·최신순)에서 상단에 먼저 보입니다.<br>
+      <span>• <b>급구</b>: 당일·전날 취소·불참 등으로 인력이 급히 필요한 글. 기본 정렬(급구·최신순)에서 상단에 먼저 보입니다.<br>
       • <b>💳 결제 조건</b>: 당일지급·익일지급·행사 후 1주·익월말·협의 및 세금계산서·2.2% 원천징수 여부<br>
       • <b>🌧️ 우천·취소 기준</b>: 우천 시 진행 여부, 취소·대기료(철수비) 기준을 미리 확인하세요.</span>
     </div>
@@ -815,13 +826,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=5108a67c"></script>
+<script src="data/listings.js?v=f837fa8b"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
-  const FESTIVALS_SRC = "data/festivals.js?v=b15d65f6";
-  const AWARDS_SRC = "data/awards.js?v=da575e32";
+  const FESTIVALS_SRC = "data/festivals.js?v=8b16f454";
+  const AWARDS_SRC = "data/awards.js?v=5c46d59b";
   const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "등록·매표", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
   const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "등록·매표", "장비·렌탈 공급", "입점·셀러", "기타"];
   const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
@@ -1333,6 +1344,55 @@
     return /야외|실외|야외무대|공원|광장|야외\s*행사/.test([p.perks_text, p.gear_text, p.summary, p.title].join(" "));
   }
 
+  // ── 분야별 현장 표준 용어 검색 별칭(alias) — 같은 뜻의 현장 용어·약어·영문 표기를 서로 이어 준다 ──
+  const SEARCH_ALIASES = [
+    ["라인어레이", "line array", "라인 어레이"],
+    ["서브우퍼", "subwoofer", "우퍼"],
+    ["웨지", "모니터 스피커", "모니터스피커"],
+    ["인이어", "iem", "무선 인이어"],
+    ["체인호이스트", "체인모터", "체인블록", "chain hoist"],
+    ["레이어", "레이허", "layher", "시스템 비계"],
+    ["윙타워", "윙 타워"],
+    ["포디움", "라이저", "덧마루"],
+    ["백월", "백드롭", "backdrop"],
+    ["무빙", "무빙헤드", "무빙라이트", "moving light"],
+    ["파라이트", "led par", "파 라이트"],
+    ["grandma", "그랜드ma", "grandma2", "grandma3"],
+    ["아볼라이트", "avolites", "타이탄"],
+    ["울프믹스", "wolfmix"],
+    ["누전차단기", "elb", "rcd"],
+    ["배선용차단기", "mccb"],
+    ["분전반", "배전반", "배전함", "분전함"],
+    ["케이블램프", "케이블 램프", "배선 덕트", "덕트"],
+    ["발전차", "발전기", "generator"],
+    ["리거", "rigger", "리깅"],
+    ["무대감독", "stage manager", "스테이지 매니저"],
+    ["테크니컬 디렉터", "테크니컬디렉터", "기술감독"],
+    ["테크런", "테크 리허설", "tech run"],
+    ["큐시트", "cue sheet", "콜시트"],
+    ["로드크루", "로드 크루", "로드인", "로드아웃"],
+    ["고소작업대", "mewp", "스카이", "시저리프트"],
+    ["지미집", "크레인", "jib"],
+    ["짐벌", "gimbal", "짐벨"],
+    ["멀티캠", "다캠", "멀티 카메라", "multicam"],
+    ["픽셀피치", "피치", "pixel pitch"],
+    ["리프레시", "refresh", "주사율"],
+    ["리시빙카드", "수신카드", "receiving card"],
+    ["스위처", "switcher"],
+    ["자막기", "자막", "cg"],
+    ["사전등록", "사전 등록", "pre-registration"]
+  ];
+  function tokenMatch(hay, tok) {
+    if (hay.includes(tok)) return true;
+    for (let i = 0; i < SEARCH_ALIASES.length; i++) {
+      const g = SEARCH_ALIASES[i];
+      if (g.indexOf(tok) >= 0) {
+        for (let j = 0; j < g.length; j++) if (hay.includes(g[j])) return true;
+      }
+    }
+    return false;
+  }
+
   function filtered() {
     const q = state.q.trim().toLowerCase();
     const list = (board.listings || []).filter((p) => {
@@ -1350,7 +1410,7 @@
         const tokens = q.split(/\s+/).filter(Boolean);
         if (tokens.length) {
           const hay = [p.title, p.category, roleOf(p), p.role_level, p.region, p.place_text, p.gear_text, p.duty_text, p.perks_text, p.org_name, p.summary, p.schedule_text, p.pay_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work, p.perf_text, p.reg_text].join(" ").toLowerCase();
-          if (!tokens.every((t) => hay.includes(t))) return false;
+          if (!tokens.every((t) => tokenMatch(hay, t))) return false;
         }
       }
       return true;
@@ -1742,7 +1802,7 @@
       grid.appendChild(card);
     });
   }
-  // ── 🏆 낙찰·하도급 전용 탭 (계약 체결 완료 · 원청 확정 행사 · 메인 '모집 중 입찰'과 완전 분리 · 탭 첫 클릭 시 data/awards.js lazy 로드) ──
+  // ── 🏆 낙찰·협력 전용 탭 (계약 체결 완료 · 계약 수행사 확정 행사 · 메인 '모집 중 입찰'과 완전 분리 · 탭 첫 클릭 시 data/awards.js lazy 로드) ──
   const AWARD_TAGS = ["전체", "축제·행사", "시스템·장비", "전시·컨벤션"];
   const awardState = { loaded: false, loading: false, error: false, list: [], meta: null, tag: "전체", q: "" };
   function syncAwardTabBtn() {
@@ -1871,7 +1931,7 @@
         row.appendChild(el("dd", cls || "", v));
         facts.appendChild(row);
       };
-      addFact("낙찰 원청", a.winner, "winner");
+      addFact("수행사", a.winner, "winner");
       addFact("발주처", a.org);
       addFact("계약일", a.date);
       if (a.notice_no) addFact("공고번호", a.notice_no);
