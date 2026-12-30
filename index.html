@@ -306,6 +306,9 @@
   }
   .pick-chip.active { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
   .perf-cond { display: flex; flex-direction: column; gap: 8px; background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .reg-box { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; gap: 8px; animation: regReveal .22s ease; }
+  @keyframes regReveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .reg-box { animation: none; } }
   .pick-chip.quick.on { background: var(--danger-weak); color: var(--danger); border-color: var(--danger); font-weight: 800; }
   .pick-chip.quick.on.blue { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
   .pick-chip.quick.on.green { background: var(--ok-weak); color: var(--ok); border-color: var(--ok); }
@@ -763,12 +766,12 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=763925c6"></script>
+<script src="data/listings.js?v=913b319f"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
-  const FESTIVALS_SRC = "data/festivals.js?v=0e8fa715";
+  const FESTIVALS_SRC = "data/festivals.js?v=c4881487";
   const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "등록·매표", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
   const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "등록·매표", "장비·렌탈 공급", "입점·셀러", "기타"];
   const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
@@ -994,6 +997,16 @@
     const parts = raw.split("|").map((s) => s.trim());
     const out = { sub: parts[0] || "", config: parts[1] || "", time: parts[2] || "", pa: parts[3] || "" };
     return out.sub ? out : null;
+  }
+
+  // 등록·매표 전용 현장 조건 5항목 — '등록·매표' 분야 글에서만 표시한다.
+  // 저장 형식: '예상 인원|필요 장비|출입증/명찰 사양|전시장 유선 인터넷·전원 지원 여부|전시장 지정업체 필수 여부'
+  function parseReg(text) {
+    const raw = (text || "").trim();
+    if (!raw) return null;
+    const p = raw.split("|").map((s) => s.trim());
+    const out = { people: p[0] || "", gear: p[1] || "", badge: p[2] || "", wire: p[3] || "", venue: p[4] || "" };
+    return (out.people || out.gear || out.badge || out.wire || out.venue) ? out : null;
   }
 
   let board = { listings: [], meta: {} };
@@ -1286,7 +1299,7 @@
         // 공백으로 구분한 여러 단어는 모두 포함(AND)해야 매칭 — "대전 조명", "킨텍스 부스" 등
         const tokens = q.split(/\s+/).filter(Boolean);
         if (tokens.length) {
-          const hay = [p.title, p.category, roleOf(p), p.role_level, p.region, p.place_text, p.gear_text, p.duty_text, p.perks_text, p.org_name, p.summary, p.schedule_text, p.pay_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work, p.perf_text].join(" ").toLowerCase();
+          const hay = [p.title, p.category, roleOf(p), p.role_level, p.region, p.place_text, p.gear_text, p.duty_text, p.perks_text, p.org_name, p.summary, p.schedule_text, p.pay_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work, p.perf_text, p.reg_text].join(" ").toLowerCase();
           if (!tokens.every((t) => hay.includes(t))) return false;
         }
       }
@@ -1450,6 +1463,15 @@
       if (pfDetail.config) metaRows.push(["공연 구성", pfDetail.config]);
       if (pfDetail.time) metaRows.push(["공연 시간", pfDetail.time]);
       if (pfDetail.pa) metaRows.push(["PA 음향", pfDetail.pa]);
+    }
+    // 등록·매표 → 현장 조건 5항목 (예상 인원 · 필요 장비 · 출입증/명찰 사양 · 유선 인터넷·전원 · 지정업체 필수 여부)
+    const rgDetail = parseReg(p.reg_text);
+    if (rgDetail) {
+      if (rgDetail.people) metaRows.push(["예상 인원", rgDetail.people]);
+      if (rgDetail.gear) metaRows.push(["필요 장비", rgDetail.gear]);
+      if (rgDetail.badge) metaRows.push(["출입증·명찰 사양", rgDetail.badge]);
+      if (rgDetail.wire) metaRows.push(["유선 인터넷·전원", rgDetail.wire]);
+      if (rgDetail.venue) metaRows.push(["지정업체 필수 여부", rgDetail.venue]);
     }
     if (p.gear_text) metaRows.push([isDirMeta ? "담당 역할·업무" : (isTkMeta ? "필요 파트" : "장비·범위"), p.gear_text]);
     if (p.duty_text) metaRows.push([isTkMeta ? "역할·세부 조건" : "담당 역할·업무", p.duty_text]);
