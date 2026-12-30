@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>큐 온 — 전국 행사 입찰·인력·장비 올인원</title>
-<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 71건(예시 포함 총 119건)과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구·지역·분야·역할·결제 조건 필터, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
+<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 71건(예시 포함 총 120건)과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구 버튼·📅 날짜별 보기와 지역·역할·콘솔·장소명 검색, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
 <link rel="canonical" href="https://jabezbae.github.io/event-matching/">
 <meta name="theme-color" content="#0f172a">
 <meta name="robots" content="index,follow">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="큐 온">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
-<meta property="og:description" content="전국 행사 입찰 공고 71건(예시 포함 총 119건)·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구·지역·분야·역할 필터, 나라장터 공고 원문 링크.">
+<meta property="og:description" content="전국 행사 입찰 공고 71건(예시 포함 총 120건)·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·📅 날짜별 보기·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
 <meta property="og:url" content="https://jabezbae.github.io/event-matching/">
 <meta property="og:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
-<meta name="twitter:description" content="전국 행사 입찰 공고 71건(예시 포함 총 119건)·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구·지역·분야·역할 필터, 나라장터 공고 원문 링크.">
+<meta name="twitter:description" content="전국 행사 입찰 공고 71건(예시 포함 총 120건)·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·📅 날짜별 보기·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
 <meta name="twitter:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta name="twitter:image:alt" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
 
@@ -510,15 +510,16 @@
       <span class="hero-pill">앱 설치 없이 바로 열람</span>
     </div>
     <div class="kpi-row">
-      <div class="kpi"><strong id="kpiOpen">0</strong><span>모집중</span></div>
-      <div class="kpi"><strong id="kpiUrgent">0</strong><span>급구</span></div>
-      <div class="kpi"><strong id="kpiTurnkey">0</strong><span>턴키</span></div>
-      <div class="kpi"><strong id="kpiPublic">0</strong><span>입찰 정보</span></div>
+      <button type="button" class="kpi" data-kpi="all" aria-label="전체 — 전체 글 보기(마감 포함)"><strong id="kpiOpen">0</strong><span>전체</span></button>
+      <button type="button" class="kpi" data-kpi="team" aria-label="인력·팀 — 턴키 제외 인력·팀 모집 보기"><strong id="kpiTeam">0</strong><span>인력·팀</span></button>
+      <button type="button" class="kpi" data-kpi="turnkey" aria-label="턴키 — 턴키 일괄 글 보기"><strong id="kpiTurnkey">0</strong><span>턴키</span></button>
+      <button type="button" class="kpi" data-kpi="public" aria-label="입찰 — 공공입찰 공고 보기"><strong id="kpiPublic">0</strong><span>입찰</span></button>
     </div>
     <div class="hero-actions">
       <button type="button" class="btn btn-amber" id="openComposeBtn">+ 글 올리기</button>
       <button type="button" class="btn btn-ghost" id="openGuideBtn">현장 용어</button>
       <button type="button" class="btn btn-ghost" id="festTabBtn" aria-pressed="false">📅 월별 축제</button>
+      <button type="button" class="btn btn-ghost" id="activityBtn" aria-haspopup="dialog" aria-controls="activityBackdrop">내 활동 <span class="act-badge" id="activityCount" hidden>0</span></button>
     </div>
   </header>
 
@@ -531,58 +532,9 @@
       <button type="button" class="tab" data-kind="public" role="tab" aria-selected="false">입찰</button>
     </div>
     <div class="search-row" id="searchRow">
-      <input type="search" class="input" id="searchInput" placeholder="지역·콘솔·역할 검색" aria-label="검색">
+      <input type="search" class="input" id="searchInput" placeholder="지역·역할·콘솔·장소명 검색" aria-label="검색">
       <button type="button" class="chip hot search-chip" id="urgentChip" aria-pressed="false">급구</button>
-      <button type="button" class="filter-toggle" id="filterToggleBtn" aria-expanded="false" aria-controls="filterPanel">필터 ▾</button>
-    </div>
-    <div class="filter-panel" id="filterPanel">
-      <div class="filter-label">분야</div>
-      <div class="chips-scroll" id="catChips" aria-label="분야 필터"></div>
-      <div class="filters">
-        <select class="select" id="levelSelect" aria-label="역할 필터">
-          <option value="전체">전체 역할</option>
-          <option value="턴키(일괄)">턴키(일괄)</option>
-          <option value="총감독">총감독</option>
-          <option value="무대감독(SM)·조감독(AD)">무대감독(SM)·조감독(AD)</option>
-          <option value="음향감독">음향감독</option>
-          <option value="조명감독">조명감독</option>
-          <option value="LED·영상감독">LED·영상감독</option>
-          <option value="중계감독(PD·TD)">중계감독(PD·TD)</option>
-          <option value="드론·항공촬영">드론·항공촬영</option>
-          <option value="설치·철거 크루">설치·철거 크루</option>
-          <option value="운행·장비 기사">운행·장비 기사</option>
-          <option value="진행·MC·공연">진행·MC·공연</option>
-          <option value="악기·백라인">악기·백라인</option>
-          <option value="경호·안전·주차">경호·안전·주차</option>
-          <option value="장비·렌탈 공급">장비·렌탈 공급</option>
-          <option value="입점·셀러">입점·셀러</option>
-          <option value="기타">기타</option>
-        </select>
-        <div class="region-pair">
-          <select class="select" id="sidoSelect" aria-label="시·도 필터">
-            <option value="전체">시·도 전체</option>
-          </select>
-          <select class="select" id="sggSelect" aria-label="시·군·구 필터">
-            <option value="전체">시·군·구 전체</option>
-          </select>
-        </div>
-        <select class="select" id="sortSelect" aria-label="정렬">
-          <option value="urgent">급구·최신순</option>
-          <option value="latest">최신순</option>
-        </select>
-        <select class="select" id="paySelect" aria-label="결제 조건 필터">
-          <option value="전체">결제 조건 전체</option>
-          <option value="당일·익일 지급">당일·익일 지급</option>
-          <option value="행사 후 1주">행사 후 1주</option>
-          <option value="익월말">익월말</option>
-          <option value="세금계산서">세금계산서</option>
-          <option value="2.2% 원천징수">2.2% 원천징수</option>
-        </select>
-      </div>
-      <div class="filter-tools">
-        <button type="button" class="toggle-pill" id="hideClosedBtn" aria-pressed="false">마감 숨기기</button>
-        <button type="button" class="toggle-pill" id="resetFiltersBtn">필터 초기화</button>
-      </div>
+      <button type="button" class="chip search-chip" id="dateBtn" aria-pressed="false" aria-controls="dateSection">📅 날짜</button>
     </div>
   </section>
 
@@ -618,6 +570,28 @@
       • <strong>출처:</strong> 공공데이터포털 전국문화축제표준데이터 · 문화체육관광부 지역축제 목록 · 지자체 공식 공고 (2026-12-28 수집)<br>
       • <strong>매년 예정</strong>은 2026년 최근 회차 기준 일정이며, 2027년 일정이 발표되면 기간이 달라질 수 있습니다. 입찰·계약 전 공식 공고 원문에서 꼭 확인하세요.<br>
       • <strong>활용 팁:</strong> 축제는 보통 개최 <strong>2~3개월 전</strong> 나라장터·지자체 입찰 공고와 업체 선정이 이뤄지므로, 카드의 준비 팁을 보고 미리 영업·견적을 준비하세요.
+    </div>
+  </section>
+
+  <!-- 📅 날짜별 보기 (날짜 하나로 그날 입찰·일감 + 2027 확정 축제 + 같은 달 예정 축제를 정확히 나눠 보기) -->
+  <section id="dateSection" style="display:none;" aria-label="날짜별 보기">
+    <div class="panel">
+      <div class="field-head" style="margin-bottom:2px;">
+        <div><strong style="font-size:15px;" id="dateHeading">📅 날짜별 보기</strong></div>
+        <button type="button" class="btn btn-secondary" id="dateBackBtn" style="min-height:40px;padding:0 12px;font-size:12.5px;flex:0 0 auto;">← 목록으로</button>
+      </div>
+      <p class="date-guide" id="dateGuide">날짜를 고르면 그날 진행·마감인 공고와 축제를 모아 봐요.</p>
+      <div class="date-controls">
+        <input type="date" class="input" id="dateInput" aria-label="날짜 선택">
+        <button type="button" class="btn btn-secondary" id="dateClearBtn" style="min-height:44px;padding:0 12px;font-size:12.5px;flex:0 0 auto;">날짜 해제</button>
+      </div>
+      <div class="date-quick" id="dateQuick" role="group" aria-label="빠른 날짜"></div>
+      <div class="date-summary" id="dateSummary" aria-live="polite"></div>
+    </div>
+    <div class="date-zones" id="dateZones"></div>
+    <div class="notice-bar">
+      • <strong>날짜 기준:</strong> 입찰·일감은 일정 문구에 <strong>날짜가 적힌 글만</strong> 정확히 맞춥니다. 일정이 비어 있거나 <strong>협의·당일·D-1</strong>처럼 날짜가 없는 글은 이 화면에 넣지 않았어요.<br>
+      • <strong>축제 기준:</strong> ②는 기간이 이 날짜와 겹치는 <strong>2027 확정</strong> 축제, ③은 <strong>매년 예정</strong> 축제를 <strong>월 기준 참고</strong>로만 보여 줍니다. 실제 일정은 공식 공고·주최 측에서 확인하세요.
     </div>
   </section>
 
@@ -660,12 +634,32 @@
   </div>
 </div>
 
+<!-- 내 활동 시트 -->
+<div class="backdrop" id="activityBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="activityTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="activityTitle">내 활동</h2>
+      <button type="button" class="icon-btn" id="closeActivityBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="tabs act-tabs" id="activityTabs" role="tablist" aria-label="내 활동 목록">
+      <button type="button" class="tab" data-act="posts" role="tab" aria-selected="false">내 글</button>
+      <button type="button" class="tab" data-act="saved" role="tab" aria-selected="false">찜<span class="act-n" id="actNSaved"></span></button>
+      <button type="button" class="tab" data-act="inq" role="tab" aria-selected="false">내 지원</button>
+    </div>
+    <div class="act-list" id="activityList"></div>
+    <button type="button" class="btn btn-secondary" id="activityBackBtn">← 목록으로</button>
+  </div>
+</div>
+
 <!-- 상세 시트 -->
 <div class="backdrop" id="detailBackdrop">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
     <div class="sheet-head">
       <h2 class="sheet-title" id="dTitle">상세 정보</h2>
-      <button type="button" class="icon-btn" id="closeDetailBtn" aria-label="닫기">✕</button>
+      <div class="sheet-actions">
+        <button type="button" class="fav-btn" id="detailFavBtn" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.8h11a1 1 0 0 1 1 1v15.4l-6.5-4-6.5 4V4.8a1 1 0 0 1 1-1z"/></svg></button>
+        <button type="button" class="icon-btn" id="closeDetailBtn" aria-label="닫기">✕</button>
+      </div>
     </div>
     <div class="badges" id="dBadges"></div>
     <div class="detail-box" id="dMeta"></div>
@@ -711,7 +705,7 @@
       • <b>드론·항공촬영</b>: 드론 항공촬영·비행·야간비행 특별승인·초경량비행장치사용사업<br>
       • <b>설치·철거 크루</b>: 셋업·철거·보조·케이블 정리(팔자 감기)<br>
       • <b>운행·장비 기사</b>: 창고 상차·운행·하차·복귀(화물운송종사자격은 영업용만)<br>
-      • <b>진행·MC·공연</b> / <b>악기·백라인</b> / <b>경호·안전·주차</b> / <b>기타</b><br>
+      • <b>진행·MC·공연</b> / <b>악기·백라인</b> / <b>경호·안전·주차</b> / <b>등록·매표</b>(사전등록 · QR 체크인 · 키오스크 발권 · 출입증 출력 · 등록대 운영 · 세션 출결) / <b>기타</b><br>
       • <b>장비·렌탈 공급</b>: 발전차·천막·집기·전시 부스·안전펜스·화장실·냉난방기·에어조형물 등 부대시설 렌탈<br>
       • <b>입점·셀러</b>: 푸드트럭·케이터링·플리마켓·체험부스 입점 파트너</span>
     </div>
@@ -769,14 +763,14 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=dc71ee59"></script>
+<script src="data/listings.js?v=763925c6"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
-  const FESTIVALS_SRC = "data/festivals.js?v=b8b19f23";
-  const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
-  const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "장비·렌탈 공급", "입점·셀러", "기타"];
+  const FESTIVALS_SRC = "data/festivals.js?v=0e8fa715";
+  const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "등록·매표", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
+  const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "등록·매표", "장비·렌탈 공급", "입점·셀러", "기타"];
   const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
   const SGG = {
     "서울": ["종로구", "중구", "용산구", "성동구", "광진구", "동대문구", "중랑구", "성북구", "강북구", "도봉구", "노원구", "은평구", "서대문구", "마포구", "양천구", "강서구", "구로구", "금천구", "영등포구", "동작구", "관악구", "서초구", "강남구", "송파구", "강동구"],
@@ -826,23 +820,6 @@
     if (!sgg || sgg === "전체" || sgg === "전체/미정") return true;
     return parseRegion(r).sgg === sgg;
   }
-  function fillSidoSelect(sel) {
-    if (!sel) return;
-    sel.textContent = "";
-    const all = el("option", "", "시·도 전체"); all.value = "전체"; sel.appendChild(all);
-    const nat = el("option", "", "전국(지역무관)"); nat.value = "전국"; sel.appendChild(nat);
-    SIDO_LIST.forEach((sd) => { const o = el("option", "", sd); o.value = sd; sel.appendChild(o); });
-  }
-  function populateSgg(sel, sido, cur) {
-    if (!sel) return;
-    sel.textContent = "";
-    const o0 = el("option", "", "시·군·구 전체"); o0.value = "전체"; sel.appendChild(o0);
-    if (sido && SIDO_LIST.indexOf(sido) >= 0 && SGG[sido]) {
-      SGG[sido].forEach((sg) => { const o = el("option", "", sg); o.value = sg; sel.appendChild(o); });
-    }
-    sel.value = cur && Array.from(sel.options).some((o) => o.value === cur) ? cur : "전체";
-  }
-
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, txt) => {
     const n = document.createElement(tag);
@@ -988,6 +965,7 @@
     if (["MC·사회자", "통역·수어", "공연팀·버스킹", "진행·MC", "MC", "사회자", "진행·MC·공연"].indexOf(r) >= 0) return "진행·MC·공연";
     if (["악기·백라인", "백라인", "스테이지핸드"].indexOf(r) >= 0) return "악기·백라인";
     if (["경호·안전", "경호·안전·주차", "경호", "주차"].indexOf(r) >= 0) return "경호·안전·주차";
+    if (["등록·매표", "등록매표", "등록·매표 운영", "등록대 운영", "등록대", "QR 체크인", "키오스크 발권", "사전등록", "현장 발권", "출입증 출력", "매표"].indexOf(r) >= 0) return "등록·매표";
     if (["장비·렌탈 공급", "장비·렌탈", "렌탈 공급"].indexOf(r) >= 0) return "장비·렌탈 공급";
     if (["입점·셀러", "입점", "셀러"].indexOf(r) >= 0) return "입점·셀러";
     if (r === "오퍼") {
@@ -1028,6 +1006,7 @@
     sort: "urgent",
     q: "",
     hideClosed: false,
+    teamOnly: false,
     urgentOnly: false,
     payFilter: "전체",
     activeId: null
@@ -1040,6 +1019,135 @@
     t.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  // ── 찜하기 · 내 활동 (정적 열람 전용: 찜은 localStorage, 내 글·내 지원은 피클 앱 안내) ──
+  const FAV_KEY = "cueon_saved_ids_v1";
+  const FAV_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.8h11a1 1 0 0 1 1 1v15.4l-6.5-4-6.5 4V4.8a1 1 0 0 1 1-1z"/></svg>';
+  let savedKeys = (function () {
+    try {
+      const v = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+    } catch (_) { return []; }
+  })();
+  function persistSaved() {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(savedKeys)); } catch (_) {}
+  }
+  function favKeyOf(p) {
+    if (!p) return "";
+    if (p.deep_key) return p.deep_key;
+    if (p.kind === "public" && !p.is_sample) {
+      const m = /^\[([A-Z0-9]+)\]/.exec(p.title || "");
+      if (m) return "b:" + m[1];
+    }
+    return "id:" + p.id;
+  }
+  function isSaved(p) { const k = favKeyOf(p); return !!k && savedKeys.indexOf(k) >= 0; }
+  function makeFavBtn(p) {
+    const b = el("button", "fav-btn");
+    b.type = "button";
+    b.setAttribute("aria-label", "찜하기");
+    b.dataset.favKey = favKeyOf(p);
+    b.setAttribute("aria-pressed", isSaved(p) ? "true" : "false");
+    b.innerHTML = FAV_ICON;
+    b.addEventListener("click", (e) => { e.stopPropagation(); toggleSaved(p); });
+    b.addEventListener("keydown", (e) => e.stopPropagation());
+    return b;
+  }
+  function toggleSaved(p) {
+    const k = favKeyOf(p);
+    if (!k) return;
+    const i = savedKeys.indexOf(k);
+    const on = i < 0;
+    if (on) savedKeys.push(k); else savedKeys.splice(i, 1);
+    persistSaved();
+    syncFavUi();
+    toast(on ? "찜 목록에 담았어요" : "찜을 해제했어요");
+  }
+  function syncFavUi() {
+    document.querySelectorAll(".fav-btn").forEach((b) => {
+      b.setAttribute("aria-pressed", b.dataset.favKey && savedKeys.indexOf(b.dataset.favKey) >= 0 ? "true" : "false");
+    });
+    updateActivityUi();
+    if ($("activityBackdrop").classList.contains("open")) renderActivity();
+  }
+  function savedRows() {
+    const all = board.listings || [];
+    const byKey = {};
+    all.forEach((p) => { byKey[favKeyOf(p)] = p; });
+    const out = [];
+    for (let i = savedKeys.length - 1; i >= 0; i--) {
+      const p = byKey[savedKeys[i]];
+      if (p && out.indexOf(p) < 0) out.push(p);
+    }
+    return out;
+  }
+  let activityTab = "saved";
+  function updateActivityUi() {
+    const n = savedRows().length;
+    const badge = $("activityCount");
+    if (badge) { badge.textContent = String(n); badge.hidden = n === 0; }
+    const ns = $("actNSaved");
+    if (ns) ns.textContent = n > 0 ? String(n) : "";
+  }
+  function actGuide(title, desc) {
+    const box = el("div", "act-app-box");
+    box.appendChild(el("strong", "", title));
+    box.appendChild(el("p", "", desc));
+    const a = el("a", "btn btn-app btn-block", "피클 앱에서 열기 →");
+    a.href = APP_URL; a.target = "_blank"; a.rel = "noopener";
+    box.appendChild(a);
+    return box;
+  }
+  function renderActivity() {
+    const tab = activityTab;
+    document.querySelectorAll("#activityTabs .tab").forEach((b) => {
+      const on = b.dataset.act === tab;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const box = $("activityList");
+    box.textContent = "";
+    if (tab === "posts") {
+      box.appendChild(actGuide("내 글은 피클 앱에서 확인할 수 있어요", "이 페이지는 열람 전용이에요. 새 글 등록과 내가 올린 글 관리는 피클 앱에서 로그인 후 할 수 있어요."));
+      return;
+    }
+    if (tab === "inq") {
+      box.appendChild(actGuide("내 지원 현황은 피클 앱에서 확인할 수 있어요", "이 페이지는 열람 전용이에요. 지원·문의 내역과 상태(접수 → 검토중 → 섭외확정)는 피클 앱에서 확인할 수 있어요."));
+      return;
+    }
+    const rows = savedRows();
+    if (!rows.length) {
+      box.appendChild(el("div", "act-empty", "아직 찜한 글이 없어요. 마음에 드는 글의 🔖 버튼을 눌러 두세요."));
+      return;
+    }
+    rows.forEach((p) => {
+      const row = el("div", "act-row");
+      const main = el("button", "act-main");
+      main.type = "button";
+      const top = el("div", "badges");
+      if (p.status !== "open") top.appendChild(el("span", "tag closed", "섭외마감"));
+      if (p.is_sample) top.appendChild(el("span", "tag sample", "예시"));
+      if (p.category) top.appendChild(el("span", "tag", p.category));
+      main.appendChild(top);
+      main.appendChild(el("div", "act-title", p.title));
+      const meta = el("div", "act-meta");
+      meta.appendChild(el("span", "", p.region + (p.schedule_text ? " · " + p.schedule_text : "")));
+      if (p.pay_text) meta.appendChild(el("span", "pay", p.pay_text));
+      main.appendChild(meta);
+      main.addEventListener("click", () => openDetail(p.id));
+      row.appendChild(main);
+      row.appendChild(makeFavBtn(p));
+      box.appendChild(row);
+    });
+  }
+  function openActivity() {
+    activityTab = "saved";
+    renderActivity();
+    $("activityBackdrop").classList.add("open");
+  }
+  function closeActivity() {
+    $("activityBackdrop").classList.remove("open");
   }
 
   async function copyText(text) {
@@ -1074,23 +1182,46 @@
     else toast("자동 복사가 안 됐어요. 주소창의 주소를 직접 복사해 주세요");
   }
 
-  function renderChips() {
-    const box = $("catChips");
-    box.textContent = "";
-    CATS.forEach((c) => {
-      const b = el("button", "chip" + (state.cat === c ? " active" : ""), c);
-      b.type = "button";
-      b.addEventListener("click", () => { state.cat = c; renderChips(); renderList(); updateFilterUi(); });
-      box.appendChild(b);
+  function kpiCounts(items) {
+    return {
+      all: items.length,
+      team: items.filter((p) => p.kind === "recruit" && p.category !== "턴키(일괄)").length,
+      turnkey: items.filter((p) => p.category === "턴키(일괄)").length,
+      public: items.filter((p) => p.kind === "public").length
+    };
+  }
+  function renderKpis() {
+    const c = kpiCounts(board.listings || []);
+    $("kpiOpen").textContent = c.all;
+    $("kpiTeam").textContent = c.team;
+    $("kpiTurnkey").textContent = c.turnkey;
+    $("kpiPublic").textContent = c.public;
+  }
+  function activateKindTab(kind) {
+    document.querySelectorAll("#kindTabs .tab").forEach((x) => {
+      const on = x.dataset.kind === kind;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
     });
   }
-
-  function renderKpis() {
-    const items = board.listings || [];
-    $("kpiOpen").textContent = items.filter((p) => p.status === "open").length;
-    $("kpiUrgent").textContent = items.filter((p) => p.status === "open" && p.is_urgent).length;
-    $("kpiTurnkey").textContent = items.filter((p) => p.category === "턴키(일괄)").length;
-    $("kpiPublic").textContent = items.filter((p) => p.kind === "public").length;
+  function setKpiView(view) {
+    // KPI를 전체 글 기준으로 세고, 보기 이동 시에도 마감 글을 숨기지 않아
+    // 목록 헤더의 표시 건수와 KPI 숫자가 항상 일치한다.
+    state.cat = "전체"; state.level = "전체"; state.sido = "전체"; state.sgg = "전체";
+    state.sort = "urgent"; state.q = "";
+    state.hideClosed = false; state.urgentOnly = false; state.payFilter = "전체";
+    state.teamOnly = false;
+    $("searchInput").value = "";
+    $("urgentChip").classList.remove("active"); $("urgentChip").setAttribute("aria-pressed", "false");
+    if (view === "team") { state.kind = "recruit"; state.teamOnly = true; activateKindTab("recruit"); }
+    else if (view === "turnkey") { state.kind = "all"; state.cat = "턴키(일괄)"; activateKindTab("all"); }
+    else if (view === "public") { state.kind = "public"; activateKindTab("public"); }
+    else { state.kind = "all"; activateKindTab("all"); }
+    syncFestTabBtn();
+    applyKindView();
+    renderAll();
+    const labels = { all: "전체", team: "인력·팀", turnkey: "턴키", "public": "입찰" };
+    toast((labels[view] || "전체") + " 보기로 이동했어요");
   }
 
   function paymentBadges(p) {
@@ -1148,11 +1279,16 @@
       if (state.sido !== "전체" && !regionMatchesSido(p.region, state.sido)) return false;
       if (state.sido !== "전체" && state.sgg !== "전체" && !regionMatchesSgg(p.region, state.sgg)) return false;
       if (state.hideClosed && p.status !== "open") return false;
+      if (state.teamOnly && p.category === "턴키(일괄)") return false;
       if (state.urgentOnly && !p.is_urgent) return false;
       if (state.payFilter !== "전체" && !matchesPay(p, state.payFilter)) return false;
       if (q) {
-        const hay = [p.title, p.category, roleOf(p), p.role_level, p.region, p.place_text, p.gear_text, p.perks_text, p.org_name, p.summary, p.pay_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work, p.perf_text].join(" ").toLowerCase();
-        if (!hay.includes(q)) return false;
+        // 공백으로 구분한 여러 단어는 모두 포함(AND)해야 매칭 — "대전 조명", "킨텍스 부스" 등
+        const tokens = q.split(/\s+/).filter(Boolean);
+        if (tokens.length) {
+          const hay = [p.title, p.category, roleOf(p), p.role_level, p.region, p.place_text, p.gear_text, p.duty_text, p.perks_text, p.org_name, p.summary, p.schedule_text, p.pay_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work, p.perf_text].join(" ").toLowerCase();
+          if (!tokens.every((t) => hay.includes(t))) return false;
+        }
       }
       return true;
     });
@@ -1164,14 +1300,11 @@
   }
 
   function updateFilterUi() {
-    const count = (state.cat !== "전체" ? 1 : 0) + (state.level !== "전체" ? 1 : 0) + (state.sido !== "전체" ? 1 : 0) + (state.sgg !== "전체" ? 1 : 0) +
-      (state.payFilter !== "전체" ? 1 : 0) + (state.hideClosed ? 1 : 0);
-    const btn = $("filterToggleBtn");
-    btn.textContent = (count > 0 ? "필터 " + count : "필터") + " ▾";
-    btn.classList.toggle("active", count > 0);
-    btn.setAttribute("aria-expanded", $("filterPanel").classList.contains("open") ? "true" : "false");
-    $("urgentChip").classList.toggle("active", state.urgentOnly);
-    $("urgentChip").setAttribute("aria-pressed", state.urgentOnly ? "true" : "false");
+    const uc = $("urgentChip");
+    if (uc) {
+      uc.classList.toggle("active", state.urgentOnly);
+      uc.setAttribute("aria-pressed", state.urgentOnly ? "true" : "false");
+    }
   }
 
   function cardBadges(p, badges) {
@@ -1183,24 +1316,10 @@
     else if (p.kind === "public") badges.appendChild(el("span", "tag public", "행사 입찰 정보"));
   }
 
-  function renderList() {
-    const grid = $("listGrid");
-    grid.textContent = "";
-    const rows = filtered();
-    const all = (board.listings || []).length;
-    const counts = (board.meta && board.meta.counts) || {};
-    $("resultCount").textContent = rows.length;
-    $("resultSummary").textContent = rows.length === all
-      ? "· 전체 " + all + "건 (실제 입찰 공고 " + (counts.g2b || 0) + " · 예시 " + (counts.sample || 0) + ")"
-      : "· 전체 " + all + "건 중";
-
-    if (!rows.length) {
-      grid.appendChild(el("div", "empty", "조건에 맞는 글이 없어요. 필터를 넓히거나 '필터 초기화'를 눌러 보세요."));
-      return;
-    }
-    rows.forEach((p) => {
-      const card = el("button", "card" + (p.status !== "open" ? " closed" : ""));
-      card.type = "button";
+  function makeListingCard(p) {
+      const card = el("article", "card" + (p.status !== "open" ? " closed" : ""));
+      card.setAttribute("role", "button");
+      card.tabIndex = 0;
       card.dataset.id = String(p.id);
       card.dataset.source = p.source || "sample";
       card.dataset.deepKey = p.deep_key || "";
@@ -1212,7 +1331,7 @@
       }
       badges.appendChild(el("span", "tag" + (p.category === "턴키(일괄)" ? " turnkey" : ""), p.category));
       const rn = roleOf(p);
-      if (rn) badges.appendChild(el("span", "tag", rn));
+      if (rn && rn !== p.category) badges.appendChild(el("span", "tag", rn));
       const pfCard = parsePerf(p.perf_text);
       if (pfCard && pfCard.sub) badges.appendChild(el("span", "tag talent", pfCard.sub));
       const vn = venueOf(p);
@@ -1220,6 +1339,7 @@
       paymentBadges(p).forEach((b) => badges.appendChild(el("span", "tag pay", b)));
 
       card.appendChild(badges);
+      card.appendChild(makeFavBtn(p));
       card.appendChild(el("h3", "card-title", p.title));
 
       const meta = el("div", "card-meta");
@@ -1236,8 +1356,27 @@
       card.appendChild(foot);
 
       card.addEventListener("click", () => openDetail(p.id));
-      grid.appendChild(card);
-    });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(p.id); }
+      });
+      return card;
+  }
+
+  function renderList() {
+    const grid = $("listGrid");
+    grid.textContent = "";
+    const rows = filtered();
+    const all = (board.listings || []).length;
+    const counts = (board.meta && board.meta.counts) || {};
+    $("resultCount").textContent = rows.length;
+    $("resultSummary").textContent = rows.length === all
+      ? "· 전체 " + all + "건 (실제 입찰 공고 " + (counts.g2b || 0) + " · 예시 " + (counts.sample || 0) + ")"
+      : "· 전체 " + all + "건 중";
+    if (!rows.length) {
+      grid.appendChild(el("div", "empty", "검색어와 맞는 글이 없어요. 다른 검색어로 찾아보세요."));
+      return;
+    }
+    rows.forEach((p) => grid.appendChild(makeListingCard(p)));
   }
 
   function detailUrl(p) {
@@ -1274,13 +1413,18 @@
     const p = (board.listings || []).find((x) => x.id === state.activeId);
     if (!p) { closeDetail(); return; }
     $("dTitle").textContent = p.title;
+    const dfb = $("detailFavBtn");
+    if (dfb) {
+      dfb.dataset.favKey = favKeyOf(p);
+      dfb.setAttribute("aria-pressed", isSaved(p) ? "true" : "false");
+    }
 
     const badges = $("dBadges");
     badges.textContent = "";
     cardBadges(p, badges);
     badges.appendChild(el("span", "tag" + (p.category === "턴키(일괄)" ? " turnkey" : ""), p.category));
     const rn = roleOf(p);
-    if (rn) badges.appendChild(el("span", "tag", rn));
+    if (rn && rn !== p.category) badges.appendChild(el("span", "tag", rn));
     const pfDetail = parsePerf(p.perf_text);
     if (pfDetail && pfDetail.sub) badges.appendChild(el("span", "tag talent", pfDetail.sub));
     const vDetail = venueOf(p);
@@ -1358,9 +1502,11 @@
 
   function renderAll() {
     renderKpis();
-    renderChips();
     renderList();
     updateFilterUi();
+    updateActivityUi();
+    if (state.kind === "date") { syncDateBtn(); renderDateView(); }
+    if ($("activityBackdrop").classList.contains("open")) renderActivity();
     if ($("detailBackdrop").classList.contains("open")) renderDetail();
   }
 
@@ -1434,15 +1580,16 @@
       festState.loaded = true;
       festState.loading = false;
       if (state.kind === "festival") renderFestivals();
+      if (state.kind === "date") renderDateView();
     };
     if (window.CUEON_FESTIVALS) { finish(window.CUEON_FESTIVALS); return; }
     const sc = document.createElement("script");
     sc.src = FESTIVALS_SRC;
     sc.onload = () => {
       if (window.CUEON_FESTIVALS) finish(window.CUEON_FESTIVALS);
-      else { festState.error = true; festState.loading = false; if (state.kind === "festival") renderFestivals(); }
+      else { festState.error = true; festState.loading = false; if (state.kind === "festival") renderFestivals(); if (state.kind === "date") renderDateView(); }
     };
-    sc.onerror = () => { festState.error = true; festState.loading = false; if (state.kind === "festival") renderFestivals(); };
+    sc.onerror = () => { festState.error = true; festState.loading = false; if (state.kind === "festival") renderFestivals(); if (state.kind === "date") renderDateView(); };
     document.head.appendChild(sc);
   }
   function festFiltered() {
@@ -1522,17 +1669,311 @@
       grid.appendChild(card);
     });
   }
+  // ── 📅 날짜별 보기 ─────────────────────────────────────────────
+  // 날짜 하나를 고르면 ① 그날 입찰·일감(정확 매칭) ② 그날 겹치는 2027 확정 축제 ③ 같은 달 매년 예정 축제(월 기준 참고)를 나눠 보여 준다.
+  // 축제는 기존 festState(data/festivals.js lazy 로드)를 그대로 쓰므로 목록 데이터와 별도로 읽는다.
+  const WD_KO = ["일", "월", "화", "수", "목", "금", "토"];
+  const dateState = { value: "", returnKind: "all" };
+  const dateSetCache = {};
+  function isoPad(n, w) { return String(n).padStart(w, "0"); }
+  function isoFromParts(y, m, d) { return isoPad(y, 4) + "-" + isoPad(m, 2) + "-" + isoPad(d, 2); }
+  function isoValidYMD(y, m, d) {
+    if (!(y >= 2000 && y <= 2099) || m < 1 || m > 12 || d < 1 || d > 31) return false;
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+  function isValidISO(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ""))) return false;
+    return isoValidYMD(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)), Number(iso.slice(8, 10)));
+  }
+  function todayISO() { const n = new Date(); return isoFromParts(n.getFullYear(), n.getMonth() + 1, n.getDate()); }
+  function isoDayNum(iso) { return Math.round(Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10))) / 86400000); }
+  function isoFromDayNum(n) { const dt = new Date(n * 86400000); return isoFromParts(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate()); }
+  function isoAddDays(iso, n) { return isoFromDayNum(isoDayNum(iso) + n); }
+  function isoWeekday(iso) { return new Date(isoDayNum(iso) * 86400000).getUTCDay(); }
+  function nearestYearISO(m, d) {
+    // 연도가 없는 MM-DD / M월 D일은 오늘과 가장 가까운 해로 읽는다(예: 12-29 → 2026, 01-04 → 2027).
+    const ref = isoDayNum(todayISO());
+    let best = "", bestGap = Infinity;
+    const y0 = Number(todayISO().slice(0, 4));
+    for (let y = y0 - 1; y <= y0 + 1; y++) {
+      if (!isoValidYMD(y, m, d)) continue;
+      const iso = isoFromParts(y, m, d);
+      const gap = Math.abs(isoDayNum(iso) - ref);
+      if (gap < bestGap) { best = iso; bestGap = gap; }
+    }
+    return best;
+  }
+  // 일정 문구에서 "진짜 날짜"만 뽑는다: YYYY-MM-DD·YYYY.MM.DD·YYYY/MM/DD, 전체 날짜 범위(a ~ b), MM-DD, M월 D일.
+  // "협의"·"당일"·"전일"·"D-1"·"주말 2일"·"1월 셋째 주"처럼 날짜가 없는 문구는 아무것도 뽑지 않는다.
+  function listingDateSet(p) {
+    const text = (p && p.schedule_text) || "";
+    const ck = (p ? p.id : "") + "|" + text;
+    if (dateSetCache[ck]) return dateSetCache[ck];
+    const out = new Set();
+    const addRange = (a, b) => {
+      const na = isoDayNum(a), nb = isoDayNum(b);
+      if (nb < na || nb - na > 90) return;
+      for (let n = na; n <= nb; n++) out.add(isoFromDayNum(n));
+    };
+    const covered = [];
+    for (const mm of text.matchAll(/(20\d{2})[.\-/](\d{1,2})[.\-/](\d{1,2})\s*[~∼]\s*(?:(20\d{2})[.\-/])?(\d{1,2})[.\-/](\d{1,2})/g)) {
+      const y1 = +mm[1], mo1 = +mm[2], d1 = +mm[3];
+      const y2 = mm[4] ? +mm[4] : y1, mo2 = +mm[5], d2 = +mm[6];
+      if (!isoValidYMD(y1, mo1, d1) || !isoValidYMD(y2, mo2, d2)) continue;
+      addRange(isoFromParts(y1, mo1, d1), isoFromParts(y2, mo2, d2));
+      covered.push([mm.index, mm.index + mm[0].length]);
+    }
+    for (const mm of text.matchAll(/(20\d{2})[.\-/](\d{1,2})[.\-/](\d{1,2})/g)) {
+      const s = mm.index, e = s + mm[0].length;
+      if (covered.some((c) => s >= c[0] && e <= c[1])) continue;
+      const y = +mm[1], mo = +mm[2], d = +mm[3];
+      if (isoValidYMD(y, mo, d)) out.add(isoFromParts(y, mo, d));
+    }
+    // 전체 날짜 부분은 공백으로 지운 뒤 연도 없는 날짜만 찾는다(전체 날짜 안의 05-13 같은 부분을 다시 잡지 않도록).
+    const masked = text.replace(/(20\d{2})[.\-/](\d{1,2})[.\-/](\d{1,2})/g, (s) => " ".repeat(s.length));
+    for (const mm of masked.matchAll(/(^|[^\d:.\-])(\d{1,2})-(\d{1,2})(?![\d:\-])/g)) {
+      const iso = nearestYearISO(+mm[2], +mm[3]);
+      if (iso) out.add(iso);
+    }
+    for (const mm of masked.matchAll(/(^|[^\d])(\d{1,2})\s*월\s*(\d{1,2})\s*일/g)) {
+      const iso = nearestYearISO(+mm[2], +mm[3]);
+      if (iso) out.add(iso);
+    }
+    dateSetCache[ck] = out;
+    return out;
+  }
+  const festPeriodCache = {};
+  function parseFestivalPeriod(period) {
+    const key = String(period || "");
+    if (Object.prototype.hasOwnProperty.call(festPeriodCache, key)) return festPeriodCache[key];
+    const s = key.replace(/\s*\(\d+일\)\s*$/, "").trim();
+    const parts = s.split(/\s*[~∼]\s*/);
+    const fp = (t) => {
+      const mm = /^(\d{4})\.(\d{1,2})\.(\d{1,2})$/.exec(String(t).trim());
+      if (!mm) return "";
+      const y = +mm[1], mo = +mm[2], d = +mm[3];
+      return isoValidYMD(y, mo, d) ? isoFromParts(y, mo, d) : "";
+    };
+    let res = null;
+    const a = fp(parts[0]);
+    if (a) {
+      if (parts.length < 2) res = { start: a, end: a };
+      else {
+        const b = fp(parts[1]);
+        if (b) res = { start: a, end: b };
+        else {
+          const sm = /^(\d{1,2})\.(\d{1,2})$/.exec(String(parts[1]).trim());
+          if (sm) {
+            const mo = +sm[1], d = +sm[2];
+            const y = Number(a.slice(0, 4)) + (mo < Number(a.slice(5, 7)) ? 1 : 0);
+            if (isoValidYMD(y, mo, d)) res = { start: a, end: isoFromParts(y, mo, d) };
+          }
+        }
+      }
+    }
+    festPeriodCache[key] = res;
+    return res;
+  }
+  function dateConfirmedFestivals(iso) {
+    if (!festState.loaded) return [];
+    return festState.list.filter((f) => {
+      if (f.status !== "확정") return false;
+      const pr = parseFestivalPeriod(f.period);
+      return !!pr && pr.start <= iso && iso <= pr.end;
+    });
+  }
+  function dateMonthlyFestivals(iso) {
+    if (!festState.loaded) return [];
+    const mo = Number(iso.slice(5, 7));
+    return festState.list.filter((f) => f.status !== "확정" && Number(f.m) === mo);
+  }
+  function quickDateList() {
+    const t = todayISO();
+    const sat = isoAddDays(t, (6 - isoWeekday(t) + 7) % 7);
+    const ty = Number(t.slice(0, 4)), tm = Number(t.slice(5, 7));
+    const nmY = tm === 12 ? ty + 1 : ty, nmM = tm === 12 ? 1 : tm + 1;
+    const mid = isoFromParts(nmY, nmM, 15);
+    return [
+      { key: "today", label: "오늘", iso: t },
+      { key: "tomorrow", label: "내일", iso: isoAddDays(t, 1) },
+      { key: "weekend", label: "이번 주말(토)", iso: sat },
+      { key: "mid", label: nmM + "월 15일(" + WD_KO[isoWeekday(mid)] + ")", iso: mid }
+    ];
+  }
+  function syncDateBtn() {
+    const b = $("dateBtn");
+    if (!b) return;
+    const on = !!dateState.value;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.textContent = dateState.value ? "📅 " + Number(dateState.value.slice(5, 7)) + "/" + Number(dateState.value.slice(8, 10)) : "📅 날짜";
+  }
+  function setDateValue(iso) {
+    if (!isValidISO(iso)) return;
+    dateState.value = iso;
+    syncDateBtn();
+    renderDateView();
+  }
+  function makeDateFestList(list, expected) {
+    const box = el("div", "date-fest-list");
+    list.forEach((f) => {
+      const row = el("article", "date-fest");
+      const top = el("div", "date-fest-top");
+      top.appendChild(el("span", "date-fest-name", f.name));
+      top.appendChild(el("span", "tag " + (f.status === "확정" ? "confirmed" : "expected"), f.status === "확정" ? "2027 확정" : "매년 예정"));
+      row.appendChild(top);
+      const meta = el("div", "date-fest-meta");
+      meta.appendChild(el("span", "", "📍 " + [f.sido, f.sgg].filter(Boolean).join(" ") + (f.venue ? " · " + f.venue : "")));
+      meta.appendChild(el("span", "", "🗓 " + (f.period || "-")));
+      if (f.org && !expected) meta.appendChild(el("span", "", "주최·주관 " + f.org));
+      row.appendChild(meta);
+      box.appendChild(row);
+    });
+    return box;
+  }
+  function renderDateView() {
+    const zones = $("dateZones");
+    if (!zones) return;
+    const iso = isValidISO(dateState.value) ? dateState.value : todayISO();
+    dateState.value = iso;
+    const input = $("dateInput");
+    if (input && input.value !== iso) input.value = iso;
+    const y = Number(iso.slice(0, 4)), mo = Number(iso.slice(5, 7)), d = Number(iso.slice(8, 10));
+    const wd = WD_KO[isoWeekday(iso)];
+    const heading = $("dateHeading");
+    if (heading) heading.textContent = "📅 " + y + "년 " + mo + "월 " + d + "일 (" + wd + ")";
+    const quick = $("dateQuick");
+    if (quick) {
+      quick.textContent = "";
+      quickDateList().forEach((q) => {
+        const on = q.iso === iso;
+        const b = el("button", "pick-chip" + (on ? " active" : ""), q.label);
+        b.type = "button";
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-label", q.label + " · " + q.iso + " 보기");
+        b.addEventListener("click", () => setDateValue(q.iso));
+        quick.appendChild(b);
+      });
+    }
+    const rows = (board.listings || []).filter((p) => listingDateSet(p).has(iso)).slice().sort((a, b) => {
+      const pin = (p) => (p.is_urgent && p.status === "open") ? 1 : 0;
+      return (pin(b) - pin(a)) || (b.id - a.id);
+    });
+    const conf = dateConfirmedFestivals(iso);
+    const monthly = dateMonthlyFestivals(iso);
+    const summary = $("dateSummary");
+    if (summary) summary.textContent = "그날 입찰·일감 " + rows.length + "건 · 2027 확정 축제 " + (festState.loaded ? conf.length + "건" : "불러오는 중") + " · 같은 달 매년 예정 " + (festState.loaded ? monthly.length + "건" : "불러오는 중");
+    zones.textContent = "";
+
+    // ① 그날 입찰·일감 (정확 매칭)
+    const z1 = el("section", "date-zone");
+    z1.setAttribute("aria-label", "그날 입찰·일감");
+    const h1 = el("div", "date-zone-head");
+    h1.appendChild(el("h3", "date-zone-title", "① 그날 입찰·일감"));
+    h1.appendChild(el("span", "date-count", rows.length + "건"));
+    z1.appendChild(h1);
+    z1.appendChild(el("p", "date-zone-sub", "등록·제출·개찰·행사 일정에 이 날짜가 들어 있는 글만 정확히 골랐어요."));
+    if (rows.length) {
+      const g = el("div", "grid");
+      rows.forEach((p) => g.appendChild(makeListingCard(p)));
+      z1.appendChild(g);
+    } else {
+      z1.appendChild(el("div", "date-empty", "이 날짜에 마감·진행 일정이 잡힌 입찰·일감은 없어요. 다른 날짜를 골라 보세요."));
+    }
+    zones.appendChild(z1);
+
+    // ② 그날 겹치는 2027 확정 축제
+    const z2 = el("section", "date-zone");
+    z2.setAttribute("aria-label", "그날 2027 확정 축제");
+    const h2 = el("div", "date-zone-head");
+    h2.appendChild(el("h3", "date-zone-title", "② 그날 겹치는 2027 확정 축제"));
+    h2.appendChild(el("span", "date-count", festState.loaded ? conf.length + "건" : "…"));
+    z2.appendChild(h2);
+    z2.appendChild(el("p", "date-zone-sub", "기간에 이 날짜가 포함되는 2027 확정 일정만 표시해요."));
+    if (!festState.loaded) {
+      z2.appendChild(el("div", festState.error ? "date-empty" : "fest-loading", festState.error ? "축제 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요." : "축제 데이터를 불러오는 중…"));
+    } else if (!conf.length) {
+      z2.appendChild(el("div", "date-empty", "이 날짜에 기간이 겹치는 2027 확정 축제는 없어요."));
+    } else {
+      z2.appendChild(makeDateFestList(conf, false));
+    }
+    zones.appendChild(z2);
+
+    // ③ 참고 · 같은 달 매년 예정 축제 (월 기준)
+    const det = el("details", "date-monthly");
+    det.setAttribute("aria-label", "같은 달 매년 예정 축제");
+    const sum = el("summary");
+    sum.appendChild(el("span", "", "③ 참고 · 같은 달(" + mo + "월) 매년 예정 축제"));
+    sum.appendChild(el("span", "date-monthly-note", "매년 예정 · 월 기준 참고"));
+    sum.appendChild(el("span", "date-count", festState.loaded ? monthly.length + "건" : "…"));
+    det.appendChild(sum);
+    const body = el("div", "date-monthly-body");
+    body.appendChild(el("p", "date-monthly-hint", "2027 확정 날짜가 아니라 2026년 최근 회차 기준 예상 일정이에요. 월 단위 참고로만 봐 주세요."));
+    if (!festState.loaded) {
+      body.appendChild(el("div", festState.error ? "date-empty" : "fest-loading", festState.error ? "축제 데이터를 불러오지 못했어요." : "축제 데이터를 불러오는 중…"));
+    } else if (!monthly.length) {
+      body.appendChild(el("div", "date-empty", mo + "월에 매년 예정 축제는 없어요."));
+    } else {
+      body.appendChild(makeDateFestList(monthly, true));
+    }
+    det.appendChild(body);
+    zones.appendChild(det);
+  }
+  function openDateView(presetIso) {
+    if (state.kind !== "date") dateState.returnKind = state.kind;
+    if (presetIso && isValidISO(presetIso)) dateState.value = presetIso;
+    if (!dateState.value) dateState.value = todayISO();
+    state.kind = "date";
+    document.querySelectorAll("#kindTabs .tab").forEach((x) => { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
+    syncFestTabBtn();
+    syncDateBtn();
+    applyKindView();
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
+  function closeDateView(clearDate) {
+    if (clearDate) dateState.value = "";
+    const back = dateState.returnKind && dateState.returnKind !== "date" && dateState.returnKind !== "festival" ? dateState.returnKind : "all";
+    state.kind = back;
+    document.querySelectorAll("#kindTabs .tab").forEach((x) => {
+      const on = x.dataset.kind === back;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    syncFestTabBtn();
+    syncDateBtn();
+    applyKindView();
+    updateFilterUi();
+  }
+  function initDateUi() {
+    const btn = $("dateBtn");
+    if (btn) btn.addEventListener("click", () => {
+      if (state.kind === "date") closeDateView(false);
+      else openDateView();
+    });
+    const input = $("dateInput");
+    if (input) input.addEventListener("change", () => { if (isValidISO(input.value)) setDateValue(input.value); else if (dateState.value) input.value = dateState.value; });
+    const back = $("dateBackBtn");
+    if (back) back.addEventListener("click", () => closeDateView(false));
+    const clear = $("dateClearBtn");
+    if (clear) clear.addEventListener("click", () => closeDateView(true));
+  }
+
   function applyKindView() {
     const fest = state.kind === "festival";
+    const dview = state.kind === "date";
     $("searchRow").style.display = fest ? "none" : "";
-    $("filterPanel").style.display = fest ? "none" : "";
-    $("filterToggleBtn").style.display = fest ? "none" : "";
-    $("resultLine").style.display = fest ? "none" : "";
-    $("listGrid").style.display = fest ? "none" : "";
+    $("resultLine").style.display = (fest || dview) ? "none" : "";
+    $("listGrid").style.display = (fest || dview) ? "none" : "";
     $("festivalSection").style.display = fest ? "block" : "none";
+    const ds = $("dateSection");
+    if (ds) ds.style.display = dview ? "block" : "none";
     if (fest) {
       ensureFestivals();
       renderFestivals();
+    } else if (dview) {
+      ensureFestivals();
+      renderDateView();
     } else {
       renderList();
     }
@@ -1542,6 +1983,7 @@
   document.querySelectorAll("#kindTabs .tab").forEach((b) => {
     b.addEventListener("click", () => {
       state.kind = b.dataset.kind;
+      state.teamOnly = false;
       document.querySelectorAll("#kindTabs .tab").forEach((x) => {
         const on = x === b;
         x.classList.toggle("active", on);
@@ -1549,57 +1991,30 @@
       });
       syncFestTabBtn();
       applyKindView();
+      updateFilterUi();
     });
   });
-  $("searchInput").addEventListener("input", (e) => { state.q = e.target.value; renderList(); });
-  $("urgentChip").addEventListener("click", () => { state.urgentOnly = !state.urgentOnly; renderList(); updateFilterUi(); });
-  $("filterToggleBtn").addEventListener("click", () => {
-    const pn = $("filterPanel");
-    pn.classList.toggle("open");
-    $("filterToggleBtn").setAttribute("aria-expanded", pn.classList.contains("open") ? "true" : "false");
+  $("searchInput").addEventListener("input", (e) => { state.q = e.target.value; if (state.kind === "date") closeDateView(false); else renderList(); });
+  $("urgentChip").addEventListener("click", () => { state.urgentOnly = !state.urgentOnly; if (state.kind === "date") closeDateView(false); else renderList(); updateFilterUi(); });
+  document.querySelectorAll(".kpi-row .kpi").forEach((b) => {
+    b.addEventListener("click", () => setKpiView(b.dataset.kpi));
   });
-  $("levelSelect").addEventListener("change", (e) => { state.level = e.target.value; renderList(); updateFilterUi(); });
-  $("sidoSelect").addEventListener("change", (e) => {
-    state.sido = e.target.value; state.sgg = "전체";
-    populateSgg($("sggSelect"), state.sido === "전체" ? "" : state.sido, "전체");
-    renderList(); updateFilterUi();
-  });
-  $("sggSelect").addEventListener("change", (e) => { state.sgg = e.target.value; renderList(); updateFilterUi(); });
-  $("sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; renderList(); });
-  $("paySelect").addEventListener("change", (e) => { state.payFilter = e.target.value; renderList(); updateFilterUi(); });
-  $("hideClosedBtn").addEventListener("click", () => {
-    state.hideClosed = !state.hideClosed;
-    $("hideClosedBtn").classList.toggle("active", state.hideClosed);
-    $("hideClosedBtn").setAttribute("aria-pressed", state.hideClosed ? "true" : "false");
-    renderList(); updateFilterUi();
-  });
-  $("resetFiltersBtn").addEventListener("click", () => {
-    state.kind = "all"; state.cat = "전체"; state.level = "전체"; state.sido = "전체"; state.sgg = "전체";
-    state.sort = "urgent"; state.q = "";
-    state.hideClosed = false; state.urgentOnly = false; state.payFilter = "전체";
-    $("searchInput").value = ""; $("levelSelect").value = "전체";
-    $("sidoSelect").value = "전체"; populateSgg($("sggSelect"), "", "전체");
-    $("sortSelect").value = "urgent";
-    $("paySelect").value = "전체";
-    document.querySelectorAll("#kindTabs .tab").forEach((x) => {
-      const on = x.dataset.kind === "all";
-      x.classList.toggle("active", on);
-      x.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    $("hideClosedBtn").classList.remove("active");
-    $("hideClosedBtn").setAttribute("aria-pressed", "false");
-    syncFestTabBtn();
-    applyKindView();
-    renderAll();
-    toast("필터를 초기화했어요");
-  });
-
   $("openComposeBtn").addEventListener("click", () => $("composeBackdrop").classList.add("open"));
   $("closeComposeBtn").addEventListener("click", () => $("composeBackdrop").classList.remove("open"));
   $("openGuideBtn").addEventListener("click", () => $("guideBackdrop").classList.add("open"));
   $("closeGuideBtn").addEventListener("click", () => $("guideBackdrop").classList.remove("open"));
   $("closeDetailBtn").addEventListener("click", closeDetail);
-  ["composeBackdrop", "detailBackdrop", "guideBackdrop"].forEach((id) => {
+  $("activityBtn").addEventListener("click", openActivity);
+  $("closeActivityBtn").addEventListener("click", closeActivity);
+  $("activityBackBtn").addEventListener("click", closeActivity);
+  document.querySelectorAll("#activityTabs .tab").forEach((b) => {
+    b.addEventListener("click", () => { activityTab = b.dataset.act; renderActivity(); });
+  });
+  $("detailFavBtn").addEventListener("click", () => {
+    const p = (board.listings || []).find((x) => x.id === state.activeId);
+    if (p) toggleSaved(p);
+  });
+  ["composeBackdrop", "detailBackdrop", "guideBackdrop", "activityBackdrop"].forEach((id) => {
     $(id).addEventListener("click", (e) => {
       if (e.target !== $(id)) return;
       $(id).classList.remove("open");
@@ -1609,6 +2024,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if ($("detailBackdrop").classList.contains("open")) { closeDetail(); return; }
+    if ($("activityBackdrop").classList.contains("open")) { closeActivity(); return; }
     $("composeBackdrop").classList.remove("open");
     $("guideBackdrop").classList.remove("open");
   });
@@ -1640,9 +2056,8 @@
       ? meta.generated_at + " 기준 · 실제 나라장터 공공입찰 " + (counts.g2b || 0) + "건 + 예시 " + (counts.sample || 0) + "건 (총 " + (counts.total || 0) + "건). 공고 금액·마감·자격은 나라장터 공고서 원문에서 최신 내용을 확인하세요."
       : "-";
 
-    fillSidoSelect($("sidoSelect"));
-    populateSgg($("sggSelect"), "", "전체");
     initFestivalUi();
+    initDateUi();
     applyKindView();
     renderAll();
 
