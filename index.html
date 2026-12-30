@@ -383,6 +383,32 @@
   .official-url { font-size: 12px; color: var(--muted); word-break: break-all; line-height: 1.4; margin-bottom: 7px; }
   .fest-loading { grid-column: 1 / -1; text-align: center; padding: 32px 16px; color: var(--muted); }
 
+  /* ── 🏆 낙찰·하도급 탭 (계약 체결 완료 · 원청 확정 행사) ── */
+  .hero-actions .btn-award { grid-column: 1 / -1; background: rgba(245, 158, 11, 0.2); border-color: rgba(253, 224, 71, 0.6); color: #fde68a; font-weight: 800; }
+  .hero-actions .btn-award.active { background: #f59e0b; color: #0f172a; border-color: transparent; }
+  .award-guide { margin: 2px 2px 9px; font-size: 13px; line-height: 1.5; color: var(--text); background: var(--accent-weak); border: 1px solid rgba(217, 119, 6, 0.3); border-radius: 11px; padding: 9px 11px; }
+  .award-guide strong { color: var(--accent); }
+  .award-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+  .award-tools .chip { min-height: 40px; }
+  .award-search { width: 100%; min-height: 44px; font-size: 13.5px; padding: 8px 11px; margin-bottom: 6px; }
+  .award-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 720px) { .award-list { grid-template-columns: 1fr; } }
+  .award-card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 13px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); text-align: left; min-width: 0; }
+  .award-card.featured { border-color: rgba(217, 119, 6, 0.6); box-shadow: 0 6px 20px rgba(217, 119, 6, 0.16); }
+  .award-card .card-title { font-size: 15.5px; line-height: 1.4; }
+  .tag.award { background: var(--accent-weak); color: var(--accent); }
+  .award-money { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; background: var(--primary-weak); border: 1px solid rgba(29, 78, 216, 0.2); border-radius: 11px; padding: 8px 11px; }
+  .award-money span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .award-money strong { font-size: 19px; font-weight: 800; color: var(--primary); letter-spacing: -0.01em; }
+  .award-money em { font-style: normal; font-size: 11.5px; color: var(--muted); }
+  .award-facts { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+  .award-facts div { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+  .award-facts dt { flex: 0 0 56px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .award-facts dd { margin: 0; font-size: 13px; color: var(--text); line-height: 1.45; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  .award-facts dd.winner { font-weight: 800; font-size: 14px; }
+  .award-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .award-empty { grid-column: 1 / -1; text-align: center; padding: 28px 14px; background: var(--card-2); border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
   /* ── 📅 날짜별 보기 ── */
   .date-guide { margin: 5px 2px 8px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
   .date-controls { display: flex; gap: 6px; align-items: center; }
@@ -523,6 +549,7 @@
       <button type="button" class="btn btn-ghost" id="openGuideBtn">현장 용어</button>
       <button type="button" class="btn btn-ghost" id="festTabBtn" aria-pressed="false">📅 월별 축제</button>
       <button type="button" class="btn btn-ghost" id="activityBtn" aria-haspopup="dialog" aria-controls="activityBackdrop">내 활동 <span class="act-badge" id="activityCount" hidden>0</span></button>
+      <button type="button" class="btn btn-ghost btn-award" id="awardTabBtn" aria-pressed="false">🏆 낙찰·하도급</button>
     </div>
   </header>
 
@@ -573,6 +600,29 @@
       • <strong>출처:</strong> 공공데이터포털 전국문화축제표준데이터 · 문화체육관광부 지역축제 목록 · 지자체 공식 공고 (2026-12-28 수집)<br>
       • <strong>매년 예정</strong>은 2026년 최근 회차 기준 일정이며, 2027년 일정이 발표되면 기간이 달라질 수 있습니다. 입찰·계약 전 공식 공고 원문에서 꼭 확인하세요.<br>
       • <strong>활용 팁:</strong> 축제는 보통 개최 <strong>2~3개월 전</strong> 나라장터·지자체 입찰 공고와 업체 선정이 이뤄지므로, 카드의 준비 팁을 보고 미리 영업·견적을 준비하세요.
+    </div>
+  </section>
+
+  <!-- 🏆 낙찰·하도급 (계약 체결 완료 · 원청 확정 행사 — '모집 중 입찰'과 완전 분리된 별도 탭, 탭 첫 클릭 시 data/awards.js lazy 로드) -->
+  <section id="awardSection" style="display:none;" aria-label="낙찰·하도급">
+    <div class="panel">
+      <div class="field-head" style="margin-bottom:7px;">
+        <div><strong style="font-size:15px;">🏆 낙찰·계약 완료 <span class="hint-txt">(원청 확정 행사)</span></strong></div>
+        <button type="button" class="btn btn-secondary" id="awardBackBtn" style="min-height:40px;padding:0 12px;font-size:12.5px;flex:0 0 auto;">← 목록으로</button>
+      </div>
+      <p class="award-guide">공고는 끝났고, 이제 <strong>돈 쥔 원청(대행사)</strong>이 무대·음향·조명·LED·등록·스태프를 섭외할 차례입니다.</p>
+      <div class="award-tools" id="awardTagChips" role="group" aria-label="분야 선택"></div>
+      <input type="search" class="input award-search" id="awardSearch" placeholder="사업명·원청·발주처 검색" aria-label="낙찰·하도급 검색">
+      <div class="result-line" style="margin:0 2px 0;">
+        <span><strong id="awardCount">0</strong>건 <span id="awardMetaLine" class="hint-txt"></span></span>
+        <span id="awardActiveHint" class="hint-txt"></span>
+      </div>
+    </div>
+    <div class="award-list" id="awardList"></div>
+    <div class="notice-bar" id="awardNote">
+      • <strong>출처:</strong> 나라장터 계약정보(조달청 공개 계약 체결 자료) · 2026-12-31 수집, 2026-12-24~12-30 계약 체결분 20건<br>
+      • <strong>보는 법:</strong> 공고는 끝나고 계약이 체결된 건입니다. 계약상대자(원청)가 하도급·협력 업체를 찾을 때 바로 접촉할 수 있도록 공개된 법인·기관명만 표시했습니다.<br>
+      • <strong>확인:</strong> 계약금액·조건은 나라장터 원문에서 최종 확인하세요. 이 화면은 공개 정보 열람용입니다.
     </div>
   </section>
 
@@ -766,12 +816,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=913b319f"></script>
+<script src="data/listings.js?v=3674a4ef"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
-  const FESTIVALS_SRC = "data/festivals.js?v=c4881487";
+  const FESTIVALS_SRC = "data/festivals.js?v=fc80b6de";
+  const AWARDS_SRC = "data/awards.js?v=fc791a5d";
   const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "등록·매표", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
   const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "등록·매표", "장비·렌탈 공급", "입점·셀러", "기타"];
   const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
@@ -1541,6 +1592,7 @@
     const on = state.kind === "festival";
     fb.classList.toggle("active", on);
     fb.setAttribute("aria-pressed", on ? "true" : "false");
+    syncAwardTabBtn();
   }
   function initFestivalUi() {
     const fbBtn = $("festTabBtn");
@@ -1686,6 +1738,150 @@
         const a2 = el("a", "fest-link", "축제 홈페이지 ↗");
         a2.href = f.home; a2.target = "_blank"; a2.rel = "noopener";
         links.appendChild(a2);
+      }
+      if (links.childNodes.length) card.appendChild(links);
+      grid.appendChild(card);
+    });
+  }
+  // ── 🏆 낙찰·하도급 전용 탭 (계약 체결 완료 · 원청 확정 행사 · 메인 '모집 중 입찰'과 완전 분리 · 탭 첫 클릭 시 data/awards.js lazy 로드) ──
+  const AWARD_TAGS = ["전체", "축제·행사", "시스템·장비", "전시·컨벤션"];
+  const awardState = { loaded: false, loading: false, error: false, list: [], meta: null, tag: "전체", q: "" };
+  function syncAwardTabBtn() {
+    const ab = $("awardTabBtn");
+    if (!ab) return;
+    const on = state.kind === "awards";
+    ab.classList.toggle("active", on);
+    ab.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  function openAwardView() {
+    state.kind = "awards";
+    document.querySelectorAll("#kindTabs .tab").forEach((x) => { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
+    syncFestTabBtn();
+    syncAwardTabBtn();
+    applyKindView();
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
+  function initAwardUi() {
+    const btn = $("awardTabBtn");
+    if (btn) btn.addEventListener("click", () => { if (state.kind !== "awards") openAwardView(); });
+    const back = $("awardBackBtn");
+    if (back) back.addEventListener("click", () => {
+      state.kind = "all";
+      document.querySelectorAll("#kindTabs .tab").forEach((x) => {
+        const on = x.dataset.kind === "all";
+        x.classList.toggle("active", on); x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      syncFestTabBtn();
+      applyKindView();
+    });
+    const chips = $("awardTagChips");
+    if (chips && !chips.childNodes.length) {
+      AWARD_TAGS.forEach((t) => {
+        const c = el("button", "chip" + (awardState.tag === t ? " active" : ""), t);
+        c.type = "button"; c.dataset.tag = t; c.setAttribute("aria-pressed", awardState.tag === t ? "true" : "false");
+        c.addEventListener("click", () => {
+          awardState.tag = t;
+          chips.querySelectorAll(".chip").forEach((x) => { const on = x.dataset.tag === t; x.classList.toggle("active", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+          renderAwards();
+        });
+        chips.appendChild(c);
+      });
+    }
+    const inp = $("awardSearch");
+    if (inp) inp.addEventListener("input", (e) => { awardState.q = e.target.value; renderAwards(); });
+  }
+  function ensureAwards() {
+    if (awardState.loaded || awardState.loading) return;
+    awardState.loading = true;
+    awardState.error = false;
+    const finish = (data) => {
+      awardState.list = (data && Array.isArray(data.awards)) ? data.awards : [];
+      awardState.meta = (data && data.meta) || null;
+      awardState.loaded = true;
+      awardState.loading = false;
+      if (state.kind === "awards") renderAwards();
+    };
+    if (window.CUEON_AWARDS) { finish(window.CUEON_AWARDS); return; }
+    const sc = document.createElement("script");
+    sc.src = AWARDS_SRC;
+    sc.onload = () => {
+      if (window.CUEON_AWARDS) finish(window.CUEON_AWARDS);
+      else { awardState.error = true; awardState.loading = false; if (state.kind === "awards") renderAwards(); }
+    };
+    sc.onerror = () => { awardState.error = true; awardState.loading = false; if (state.kind === "awards") renderAwards(); };
+    document.head.appendChild(sc);
+  }
+  function awardMoneyShort(n) {
+    n = Number(n) || 0;
+    if (n >= 100000000) { const eok = Math.floor(n / 100000000); const man = Math.round((n % 100000000) / 10000); return eok + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만" : "") + " 원"; }
+    if (n >= 10000) return Math.round(n / 10000).toLocaleString("ko-KR") + "만 원";
+    return n.toLocaleString("ko-KR") + "원";
+  }
+  function awardMoneyExact(n) { return (Number(n) || 0).toLocaleString("ko-KR") + "원"; }
+  function awardFiltered() {
+    const q = awardState.q.trim().toLowerCase();
+    return awardState.list.filter((a) => {
+      if (awardState.tag !== "전체" && a.tag !== awardState.tag) return false;
+      if (q) {
+        const hay = [a.title, a.org, a.winner, a.tag, a.notice_no || ""].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+  function renderAwards() {
+    const grid = $("awardList");
+    if (!grid) return;
+    grid.textContent = "";
+    const meta = awardState.meta;
+    if ($("awardMetaLine")) $("awardMetaLine").textContent = meta ? "· " + meta.period + " · " + meta.asis + " 기준" : "";
+    if (!awardState.loaded) {
+      if (awardState.error) {
+        grid.appendChild(el("div", "award-empty", "낙찰·계약 완료 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요."));
+        $("awardCount").textContent = "0";
+        return;
+      }
+      grid.appendChild(el("div", "fest-loading", "나라장터 계약 체결 자료를 불러오는 중…"));
+      $("awardCount").textContent = "0";
+      return;
+    }
+    const rows = awardFiltered();
+    $("awardCount").textContent = rows.length;
+    if ($("awardActiveHint")) $("awardActiveHint").textContent = "전체 " + awardState.list.length + "건 · " + (awardState.tag === "전체" ? "분야 전체" : awardState.tag) + (awardState.q.trim() ? " · '" + awardState.q.trim() + "'" : "");
+    if (!rows.length) {
+      grid.appendChild(el("div", "award-empty", "조건에 맞는 계약 완료 건이 없어요. 다른 분야를 골라 보세요."));
+      return;
+    }
+    rows.forEach((a) => {
+      const card = el("article", "award-card" + (a.featured ? " featured" : ""));
+      const badges = el("div", "badges");
+      badges.appendChild(el("span", "tag award", a.tag));
+      badges.appendChild(el("span", "tag confirmed", "계약 체결 완료"));
+      if (a.featured) badges.appendChild(el("span", "tag expected", "🔥 대표"));
+      card.appendChild(badges);
+      card.appendChild(el("h3", "card-title", a.title));
+      const money = el("div", "award-money");
+      money.appendChild(el("span", "", "계약금액"));
+      money.appendChild(el("strong", "", awardMoneyShort(a.amount)));
+      money.appendChild(el("em", "", awardMoneyExact(a.amount)));
+      card.appendChild(money);
+      const facts = el("dl", "award-facts");
+      const addFact = (k, v, cls) => {
+        const row = el("div");
+        row.appendChild(el("dt", "", k));
+        row.appendChild(el("dd", cls || "", v));
+        facts.appendChild(row);
+      };
+      addFact("낙찰 원청", a.winner, "winner");
+      addFact("발주처", a.org);
+      addFact("계약일", a.date);
+      if (a.notice_no) addFact("공고번호", a.notice_no);
+      card.appendChild(facts);
+      const links = el("div", "award-links");
+      if (a.url && /^https?:\/\//.test(a.url)) {
+        const link = el("a", "fest-link", "나라장터 보기 ↗");
+        link.href = a.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+        links.appendChild(link);
       }
       if (links.childNodes.length) card.appendChild(links);
       grid.appendChild(card);
@@ -1984,10 +2180,13 @@
   function applyKindView() {
     const fest = state.kind === "festival";
     const dview = state.kind === "date";
-    $("searchRow").style.display = fest ? "none" : "";
-    $("resultLine").style.display = (fest || dview) ? "none" : "";
-    $("listGrid").style.display = (fest || dview) ? "none" : "";
+    const aw = state.kind === "awards";
+    $("searchRow").style.display = (fest || aw) ? "none" : "";
+    $("resultLine").style.display = (fest || dview || aw) ? "none" : "";
+    $("listGrid").style.display = (fest || dview || aw) ? "none" : "";
     $("festivalSection").style.display = fest ? "block" : "none";
+    const asec = $("awardSection");
+    if (asec) asec.style.display = aw ? "block" : "none";
     const ds = $("dateSection");
     if (ds) ds.style.display = dview ? "block" : "none";
     if (fest) {
@@ -1996,6 +2195,9 @@
     } else if (dview) {
       ensureFestivals();
       renderDateView();
+    } else if (aw) {
+      ensureAwards();
+      renderAwards();
     } else {
       renderList();
     }
@@ -2079,6 +2281,7 @@
       : "-";
 
     initFestivalUi();
+    initAwardUi();
     initDateUi();
     applyKindView();
     renderAll();
