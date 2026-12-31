@@ -998,7 +998,7 @@
       <div class="mv-submit-zone">
         <button type="submit" class="mv-submit">요청서 만들기</button>
         <p class="mv-trust"><span aria-hidden="true">✔</span> 실제 업체 확인 후 연결해 드립니다 (광고 도배 0건)</p>
-        <p class="mv-note" id="mvSubmitNote">요청서를 만들면 요청 내용을 복사할 수 있어요.</p>
+        <p class="mv-note" id="mvSubmitNote">요청서를 만들면 요청 내용을 확인하고 바로 전달할 수 있어요.</p>
       </div>
     </form>
   </section>
@@ -1578,14 +1578,14 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=065c8600"></script>
+<script src="data/listings.js?v=107acd5a"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
   const MV_API = "";  // 양방향 시장 v2 — 독립 웹은 백엔드 없음(1분 요청서는 복사 방식)
-  const FESTIVALS_SRC = "data/festivals.js?v=d80f7497";
-  const AWARDS_SRC = "data/awards.js?v=43bf5adc";
+  const FESTIVALS_SRC = "data/festivals.js?v=f04e1bf6";
+  const AWARDS_SRC = "data/awards.js?v=f64c8f28";
   const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "등록·매표", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
   const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "등록·매표", "장비·렌탈 공급", "입점·셀러", "기타"];
   const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
@@ -3150,7 +3150,7 @@
     if (mode === "saved") {
       title = "요청서를 보관했어요";
       mark = "✓";
-      sub = "내 큐 온 저장소에 보관했어요. 아래 [요청 내용 복사]로 복사한 뒤 접수 창구로 보내 주시면 확인 후 알맞은 협력 파트너를 연결해 드려요. (외부로 자동 전송되지는 않아요.)";
+      sub = "내 큐 온 저장소에 보관했어요. 아래 [요청 내용 복사]로 복사해 협력 파트너에게 바로 전달해 주세요. 확인 후 알맞은 협력 파트너를 연결해 드려요.";
     } else if (mode === "fail") {
       title = "요청서를 저장하지 못했어요";
       mark = "!";
@@ -3163,7 +3163,7 @@
       '<p class="mv-done-title">' + mvEsc(title) + '</p>' +
       '<p class="mv-done-sub">' + mvEsc(sub) + '</p></div>' +
       mvSumListHtml(mvReqRows(d)) +
-      '<button type="button" class="mv-btn mv-btn-amber" data-mv-copy="last" data-mv-copy-msg="요청 내용을 복사했어요 — 접수 창구로 보내 주세요">요청 내용 복사</button>' +
+      '<button type="button" class="mv-btn mv-btn-amber" data-mv-copy="last" data-mv-copy-msg="요청 내용을 복사했어요 — 파트너에게 보내 주세요">요청 내용 복사</button>' +
       extra +
       '<button type="button" class="mv-btn mv-btn-secondary" data-mv-close>닫기 (내용 수정)</button>';
     mvOpenSheet("🙋 1분 행사·견적 요청", html);
@@ -3251,31 +3251,86 @@
       '<p class="mv-done-title">' + mvEsc(title) + '</p>' +
       '<p class="mv-done-sub">' + mvEsc(sub) + '</p></div>' +
       '<textarea class="mv-copy-box" id="mvCopyBox" readonly>' + mvEsc(text) + '</textarea>' +
-      '<button type="button" class="mv-btn mv-btn-amber" data-mv-copy="last" data-mv-copy-msg="복사했어요 — 접수 창구로 보내 주세요">다시 복사</button>' +
+      '<button type="button" class="mv-btn mv-btn-amber" data-mv-copy="last" data-mv-copy-msg="복사했어요 — 담당자에게 보내 주세요">다시 복사</button>' +
       '<button type="button" class="mv-btn mv-btn-secondary" data-mv-close>닫기</button>';
   }
-  function mvOpenContactSheet(company, note) {
+  // ── 🏢 업체 명함 문의 보내기 (실제 접수 · 복사 흐름 없음) ──
+  var MV_INQUIRY_API = "https://cueon-directory-api.vercel.app/api/inquiry";
+  var MV_CUEON_WEB = "https://jabezbae.github.io/event-matching/";
+  function mvInquiryOnline() {
+    if (MV_API === "") return true; // 독립 웹 빌드
+    if (window.CueonDirectory && window.CueonDirectory.__installed) return true;
+    return /(^|\.)github\.io$/i.test((window.location && window.location.hostname) || "");
+  }
+  function mvOpenContactSheet(company, note, category) {
     company = company || "업체";
+    category = category || "";
     mvLastCopyText = "";
+    if (company.indexOf("[예시]") === 0) {
+      const exHtml =
+        '<div class="mv-done-wrap"><div class="mv-done-mark amber" aria-hidden="true">📇</div>' +
+        '<p class="mv-done-title">' + mvEsc(company) + '</p>' +
+        '<p class="mv-done-sub">화면 구성을 보여 드리기 위한 예시 명함입니다.</p></div>' +
+        '<button type="button" class="mv-btn mv-btn-secondary" data-mv-close>닫기</button>';
+      mvOpenSheet(mvEsc(company) + " 안내", exHtml);
+      return;
+    }
+    if (!mvInquiryOnline()) {
+      const miniHtml =
+        '<div class="mv-done-wrap"><div class="mv-done-mark amber" aria-hidden="true">🏢</div>' +
+        '<p class="mv-done-title">' + mvEsc(company) + '에 문의하기</p>' +
+        '<p class="mv-done-sub">실시간 문의 접수는 웹 버전에서 바로 이용하실 수 있어요.</p></div>' +
+        '<a class="mv-btn mv-btn-amber" href="' + MV_CUEON_WEB + '" target="_blank" rel="noopener">웹에서 문의 남기기 ↗</a>' +
+        '<button type="button" class="mv-btn mv-btn-secondary" data-mv-close>닫기</button>';
+      mvOpenSheet(mvEsc(company) + "에 문의 남기기", miniHtml);
+      return;
+    }
     const html =
-      '<p class="mv-sheet-lead">' + (note ? mvEsc(note) + "<br>" : "") + "행사 날짜·장소·필요한 것만 적어 주세요. 문의서를 복사해 접수 창구로 보내 주시면 해당 업체에 전달합니다.</p>" +
-      '<div class="field"><label class="label" for="mvCtMsg">문의 내용</label><textarea class="textarea" id="mvCtMsg" rows="3" placeholder="예: 5월 20일 대전 체육관 입학식, 무대·음향 필요"></textarea></div>' +
-      '<div class="field"><label class="label" for="mvCtContact">연락처 *</label><input class="input" id="mvCtContact" type="text" placeholder="전화번호 또는 이메일"></div>' +
-      '<p class="mv-err" id="mvCtErr" style="display:none;">연락처를 적어 주세요.</p>' +
-      '<button type="button" class="mv-btn mv-btn-amber" id="mvCtCopyBtn" data-mv-company="' + mvEsc(company) + '">문의서 만들기 · 복사</button>' +
-      '<p class="mv-note">온라인 자동 전송 전 단계예요 · 복사한 문의서를 접수 창구로 보내 주세요.</p>';
+      '<p class="mv-sheet-lead">' + (note ? mvEsc(note) + "<br>" : "") + "행사 날짜·장소·필요한 것만 적어 주세요. 보내 주신 문의는 담당자 확인 후 해당 업체에 전달합니다.</p>" +
+      '<div class="field"><label class="label" for="mvCtMsg">행사·문의 내용 *</label><textarea class="textarea" id="mvCtMsg" rows="3" placeholder="예: 5월 20일 대전 체육관 입학식, 무대·음향 필요"></textarea></div>' +
+      '<div class="field"><label class="label" for="mvCtContact">연락처 (전화번호 또는 이메일) *</label><input class="input" id="mvCtContact" type="text" placeholder="전화번호 또는 이메일"></div>' +
+      '<p class="mv-err" id="mvCtErr" style="display:none;"></p>' +
+      '<button type="button" class="mv-btn mv-btn-amber" id="mvCtSendBtn" data-mv-company="' + mvEsc(company) + '" data-mv-category="' + mvEsc(category) + '">문의 보내기</button>';
     mvOpenSheet(mvEsc(company) + "에 문의 남기기", html);
   }
-  function mvSubmitContact(btn) {
-    const ct = $("mvCtContact");
+  async function mvSubmitContact(btn) {
+    const msgEl = $("mvCtMsg");
+    const ctEl = $("mvCtContact");
     const err = $("mvCtErr");
-    if (!ct || !ct.value.trim()) { if (err) err.style.display = "block"; return; }
+    const msg = (msgEl && msgEl.value || "").trim();
+    const ct = (ctEl && ctEl.value || "").trim();
+    const showErr = (text) => { if (err) { err.textContent = text; err.style.display = "block"; } };
+    if (err) { err.style.display = "none"; err.textContent = ""; }
+    if (!msg) { showErr("행사·문의 내용을 적어 주세요."); if (msgEl) msgEl.focus(); return; }
+    if (!ct) { showErr("연락처를 적어 주세요."); if (ctEl) ctEl.focus(); return; }
     const company = btn.getAttribute("data-mv-company") || "업체";
-    const msg = ($("mvCtMsg") && $("mvCtMsg").value || "").trim();
-    const text = "【큐 온 · 업체 문의】\n- 대상 업체: " + company + "\n- 문의 내용: " + (msg || "(내용 없음)") + "\n- 연락처: " + ct.value.trim();
-    mvLastCopyText = text;
-    mvCopy(text, "문의서를 복사했어요 — 접수 창구로 보내 주세요");
-    $("mvSheetBody").innerHTML = mvReadySheet(text, "문의서가 준비됐어요", "복사한 문의서를 접수 창구로 보내 주시면 확인 후 해당 업체에 전달합니다.");
+    const category = btn.getAttribute("data-mv-category") || "";
+    const oldLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "보내는 중…";
+    let res = null;
+    try {
+      res = await fetch(MV_INQUIRY_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ partner_name: company, category: category, message: msg, requester_contact: ct, source: "web" })
+      });
+    } catch (_) { res = null; }
+    let out = null;
+    if (res) { try { out = await res.json(); } catch (_) { out = null; } }
+    if (res && res.ok && out && out.ok) {
+      $("mvSheetBody").innerHTML =
+        '<div class="mv-done-wrap"><div class="mv-done-mark" aria-hidden="true">✓</div>' +
+        '<p class="mv-done-title">문의 접수 완료</p>' +
+        '<p class="mv-done-sub">✅ 문의가 접수되었습니다. 담당자 확인 후 안내해 드리겠습니다.</p></div>' +
+        '<button type="button" class="mv-btn mv-btn-secondary" data-mv-close>닫기</button>';
+      return;
+    }
+    btn.disabled = false;
+    btn.textContent = oldLabel;
+    if (res && res.status === 429) showErr("요청이 너무 많아요. 잠시 후 다시 시도해 주세요.");
+    else if (out && out.message) showErr(out.message);
+    else showErr("문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.");
   }
   function mvOpenRegisterSheet() {
     const regions = ["전국", "서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
@@ -3284,7 +3339,7 @@
     const html =
       '<p class="mv-sheet-lead">1단계 접수 → 검증 후 중앙 등재. 1업체 1명함으로 정리해 주최·기획 측에 보여 드립니다.</p>' +
       '<ol class="mv-step-list">' +
-        '<li><b>1단계 · 접수</b><span>아래 내용을 적어 신청서를 복사한 뒤 접수 창구로 보내 주세요.</span></li>' +
+        '<li><b>1단계 · 접수</b><span>아래 내용을 적어 [신청서 복사]로 복사한 뒤 큐 온 담당자에게 보내 주세요.</span></li>' +
         '<li><b>2단계 · 검증</b><span>공개 홈페이지·사업자 정보와 실제 수행 범위를 대조합니다.</span></li>' +
         '<li><b>3단계 · 중앙 등재</b><span>검증 배지를 붙여 큐 온 업체 명함 디렉터리에 올립니다.</span></li>' +
       '</ol>' +
@@ -3295,10 +3350,10 @@
       '</div>' +
       '<div class="field"><label class="label" for="mvRegCat">주 분야</label><select class="select" id="mvRegCat">' + cats.map((c) => '<option value="' + c + '">' + c + '</option>').join("") + '</select></div>' +
       '<div class="field"><label class="label" for="mvRegVideo">홈페이지·영상·SNS 링크 <span class="label-sub">(선택, 1줄)</span></label><input class="input" id="mvRegVideo" type="text" placeholder="예: 홈페이지·유튜브·인스타그램 주소"></div>' +
-      '<div class="field"><label class="label" for="mvRegContact">연락처 (전화 또는 이메일) *</label><input class="input" id="mvRegContact" type="text" placeholder="예: 010-0000-0000 또는 메일 주소"></div>' +
+      '<div class="field"><label class="label" for="mvRegContact">연락처 (전화 또는 이메일) *</label><input class="input" id="mvRegContact" type="text" placeholder="예: 전화번호 또는 메일 주소"></div>' +
       '<p class="mv-err" id="mvRegErr" style="display:none;">업체명과 연락처를 적어 주세요.</p>' +
       '<button type="button" class="mv-btn mv-btn-amber" id="mvRegCopyBtn">신청서 만들기 · 복사</button>' +
-      '<p class="mv-note">온라인 자동 접수 전 단계예요 · 복사한 신청서를 접수 창구로 보내 주시면 확인 후 등재 안내를 드립니다.</p>';
+      '<p class="mv-note">복사한 신청서를 담당자에게 보내 주시면 확인 후 등재 안내를 드립니다.</p>';
     mvOpenSheet("+ 명함 등록 신청", html);
     // 분야 필터를 고른 상태에서 열면 그 분야를 주 분야로 미리 선택해 둔다.
     if (mvDirState.cat && mvDirState.cat !== "전체") {
@@ -3317,8 +3372,8 @@
     const video = ($("mvRegVideo") && $("mvRegVideo").value || "").trim();
     const text = "【큐 온 · 업체 명함 등록 신청 (1단계)】\n- 업체명: " + name + "\n- 대표자: " + (ceo || "미정") + "\n- 지역: " + region + "\n- 주 분야: " + cat + (video ? "\n- 홈페이지·영상·SNS 링크: " + video : "") + "\n- 연락처: " + contact;
     mvLastCopyText = text;
-    mvCopy(text, "신청서를 복사했어요 — 접수 창구로 보내 주세요");
-    $("mvSheetBody").innerHTML = mvReadySheet(text, "신청서가 준비됐어요", "복사한 신청서를 접수 창구로 보내 주시면 검증(2단계) 후 중앙 등재를 안내해 드립니다.");
+    mvCopy(text, "신청서를 복사했어요 — 담당자에게 보내 주세요");
+    $("mvSheetBody").innerHTML = mvReadySheet(text, "신청서가 준비됐어요", "복사한 신청서를 담당자에게 보내 주시면 검증(2단계) 후 중앙 등재를 안내해 드립니다.");
   }
 
   function initMarketUi() {
@@ -3361,8 +3416,8 @@
     }
     const note = $("mvSubmitNote");
     if (note) note.textContent = MV_API
-      ? "요청서는 큐 온 앱 저장소에 보관되고, 복사해서 접수 창구로 보낼 수 있어요."
-      : "지금은 온라인 자동 접수 전 단계예요 — [요청서 만들기]를 누르면 요청 내용을 복사할 수 있어요.";
+      ? "요청서는 큐 온 앱 저장소에 보관돼요. [요청서 만들기]를 누르면 요청 내용을 확인할 수 있어요."
+      : "요청서를 만들면 요청 내용을 확인하고 바로 전달할 수 있어요.";
 
     on("mvDirSearch", "input", mvApplyDirFilter);
     on("mvDirRegion", "change", (e) => {
@@ -3374,7 +3429,11 @@
       mvApplyDirFilter();
     });
     document.querySelectorAll("[data-mv-contact]").forEach((btn) => {
-      btn.addEventListener("click", () => mvOpenContactSheet(btn.getAttribute("data-mv-contact"), btn.getAttribute("data-mv-contact-note") || ""));
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".mv-biz-card");
+        const cat = card ? (card.getAttribute("data-cats") || "").split(",")[0] : "";
+        mvOpenContactSheet(btn.getAttribute("data-mv-contact"), btn.getAttribute("data-mv-contact-note") || "", cat);
+      });
     });
 
     const body = $("mvSheetBody");
@@ -3387,7 +3446,7 @@
         if (go) { mvGoList(go.getAttribute("data-mv-go")); return; }
         const cp = t.closest("[data-mv-copy]");
         if (cp) { mvCopy(mvLastCopyText, cp.getAttribute("data-mv-copy-msg") || "복사했어요"); return; }
-        const ctBtn = t.closest("#mvCtCopyBtn");
+        const ctBtn = t.closest("#mvCtSendBtn");
         if (ctBtn) { mvSubmitContact(ctBtn); return; }
         const rgBtn = t.closest("#mvRegCopyBtn");
         if (rgBtn) { mvSubmitRegister(); return; }
@@ -3897,7 +3956,7 @@ window.CUEON_DIRECTORY_API_BASE = 'https://cueon-directory-api.vercel.app';
       '</div>' +
       '<div class="field"><label class="label" for="cdRegSummary">한 줄 소개 <span class="label-sub">(선택)</span></label><input class="input" id="cdRegSummary" type="text" maxlength="60" placeholder="예: 10kW~3200kW 발전차 주문제작·설치"></div>' +
       '<div class="field"><label class="label" for="cdRegUrl">홈페이지·영상·SNS 링크 <span class="label-sub">(선택)</span></label><input class="input" id="cdRegUrl" type="url" maxlength="300" inputmode="url" placeholder="예: https://... 또는 youtube.com/..."></div>' +
-      '<div class="field"><label class="label" for="cdRegContact">연락처 (전화 또는 이메일) * <span class="label-sub">비공개 · 화면 미표시</span></label><input class="input" id="cdRegContact" type="text" maxlength="120" placeholder="예: 010-0000-0000 또는 메일 주소"></div>' +
+      '<div class="field"><label class="label" for="cdRegContact">연락처 (전화 또는 이메일) * <span class="label-sub">비공개 · 화면 미표시</span></label><input class="input" id="cdRegContact" type="text" maxlength="120" placeholder="예: 전화번호 또는 메일 주소"></div>' +
       '<div class="field"><label class="label" for="cdRegCeo">대표자명 <span class="label-sub">(선택 · 비공개)</span></label><input class="input" id="cdRegCeo" type="text" maxlength="30" autocomplete="name" placeholder="성함"></div>' +
       '<div class="field"><label class="label" for="cdRegBizNo">사업자등록번호 <span class="label-sub">(선택 · 국세청 자동 확인)</span></label><input class="input" id="cdRegBizNo" type="text" inputmode="numeric" maxlength="12" placeholder="예: 123-45-67890 · 프리랜서·공연팀은 비워 두세요"></div>' +
       '<div class="cd-hp" aria-hidden="true"><label>웹사이트<input id="cdRegHp" type="text" tabindex="-1" autocomplete="off"></label></div>' +
