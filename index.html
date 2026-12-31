@@ -542,9 +542,9 @@
   .mv-search-wrap { display: flex; align-items: center; gap: 8px; background: var(--card-2); border: 1.5px solid var(--line); border-radius: 12px; padding: 0 11px; min-height: 46px; }
   .mv-search-wrap:focus-within { border-color: var(--accent); }
   .mv-search-wrap input { border: 0; outline: 0; flex: 1; min-width: 0; font-size: 13.5px; padding: 10px 0; background: transparent; color: var(--text); font-family: inherit; }
-  .mv-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .mv-fchip { min-height: 40px; flex: 0 0 auto; border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; padding: 0 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-  .mv-fchip.is-on { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .mv-dir-filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .mv-dir-select { width: 100%; min-width: 0; min-height: 44px; border-radius: 11px; border: 1.5px solid var(--line); background-color: var(--card-2); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700; padding: 0 30px 0 11px; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; background-size: 11px 7px; cursor: pointer; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+  .mv-dir-select:focus { outline: none; border-color: var(--accent); }
   .mv-dir-count { margin: 9px 2px 0; font-size: 12px; color: var(--muted); }
   .mv-dir-count strong { color: var(--text); font-weight: 800; }
   .mv-biz-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 13px; box-shadow: var(--shadow); margin-bottom: 10px; }
@@ -575,6 +575,11 @@
   .mv-reg-cta h3 { margin: 0; font-size: 15px; font-weight: 800; }
   .mv-reg-cta p { margin: 4px 0 10px; font-size: 11.5px; color: #dbeafe; line-height: 1.45; }
   .mv-reg-cta .mv-btn { width: 100%; }
+  .mv-reg-cta-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 9px 8px 12px; margin: 9px 0 0; border-radius: 13px; background: linear-gradient(120deg, #0f172a 0%, #1e40af 60%, #2563eb 100%); box-shadow: 0 4px 14px rgba(29, 78, 216, 0.22); }
+  .mv-reg-cta-top .mv-reg-cta-copy { min-width: 0; flex: 1 1 auto; }
+  .mv-reg-cta-top h3 { margin: 0; font-size: 12.5px; font-weight: 800; line-height: 1.3; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mv-reg-cta-top p { margin: 1px 0 0; font-size: 11px; font-weight: 700; color: #fde68a; line-height: 1.3; white-space: nowrap; }
+  .mv-reg-cta-top .mv-btn { width: auto; flex: 0 0 auto; min-height: 40px; padding: 0 11px; font-size: 12px; border-radius: 10px; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4); }
 
   /* ── 양방향 시장 시트 (요청 결과 · 명함 등록 · 문의 · 입찰·협력 요약) ── */
   .mv-sheet-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -921,41 +926,91 @@
         <button type="button" class="btn btn-secondary" id="mvDirBackBtn" style="min-height:40px;padding:0 12px;font-size:12.5px;flex:0 0 auto;">← 목록으로</button>
       </div>
       <p class="hint-txt" style="display:block;margin-top:6px;">1업체 1명함 · 검증 배지로 믿고 고르는 행사 업체</p>
-      <div class="mv-search-wrap" style="margin-top:9px;">
+      <section class="mv-reg-cta mv-reg-cta-top" aria-labelledby="mvRegCtaTitle">
+        <div class="mv-reg-cta-copy">
+          <h3 id="mvRegCtaTitle">🪪 업체 명함 무료 등록</h3>
+          <p>0원 · 1업체 1명함</p>
+        </div>
+        <button type="button" class="mv-btn mv-btn-amber" id="mvDirRegBtn">+ 무료 명함 등록 신청</button>
+      </section>
+      <div class="mv-search-wrap" style="margin-top:8px;">
         <span aria-hidden="true">🔍</span>
         <input type="search" id="mvDirSearch" placeholder="지역·분야·키워드 검색 (서울, 음향, 코엑스 지정)" aria-label="업체 검색">
       </div>
-      <div class="mv-filters" id="mvDirRegionChips" role="group" aria-label="지역 필터">
-        <button type="button" class="mv-fchip is-on" data-filter-region="전체">지역 전체</button>
-        <button type="button" class="mv-fchip" data-filter-region="서울">서울</button>
-        <button type="button" class="mv-fchip" data-filter-region="대전">대전</button>
-        <button type="button" class="mv-fchip" data-filter-region="경기">경기</button>
-        <button type="button" class="mv-fchip" data-filter-region="울산">울산</button>
-        <button type="button" class="mv-fchip" data-filter-region="충북">충북</button>
-        <button type="button" class="mv-fchip" data-filter-region="충남">충남</button>
-      </div>
-      <div class="mv-filters" id="mvDirCatChips" role="group" aria-label="분야 필터">
-        <button type="button" class="mv-fchip is-on" data-filter-cat="전체">분야 전체</button>
-        <button type="button" class="mv-fchip" data-filter-cat="무대·트러스">무대·트러스</button>
-        <button type="button" class="mv-fchip" data-filter-cat="음향">음향</button>
-        <button type="button" class="mv-fchip" data-filter-cat="조명">조명</button>
-        <button type="button" class="mv-fchip" data-filter-cat="LED">LED</button>
-        <button type="button" class="mv-fchip" data-filter-cat="중계">중계</button>
-        <button type="button" class="mv-fchip" data-filter-cat="등록·매표">등록·매표</button>
-        <button type="button" class="mv-fchip" data-filter-cat="공연·퍼포먼스">🎤 공연·퍼포먼스</button>
-        <button type="button" class="mv-fchip" data-filter-cat="발전차·발전기">발전차·발전기</button>
-        <button type="button" class="mv-fchip" data-filter-cat="푸드트럭">푸드트럭</button>
-        <button type="button" class="mv-fchip" data-filter-cat="천막·텐트·가구">천막·텐트·가구</button>
-        <button type="button" class="mv-fchip" data-filter-cat="전시·부스">전시·부스</button>
-        <button type="button" class="mv-fchip" data-filter-cat="특수효과">특수효과</button>
-        <button type="button" class="mv-fchip" data-filter-cat="MC·진행·스태프">MC·진행·스태프</button>
-        <button type="button" class="mv-fchip" data-filter-cat="경호·안전·의료">경호·안전·의료</button>
-        <button type="button" class="mv-fchip" data-filter-cat="촬영·사진·영상">촬영·사진·영상</button>
+      <div class="mv-dir-filter-row">
+        <select class="select mv-dir-select" id="mvDirRegion" aria-label="지역 선택">
+          <option value="전체">지역 전체</option>
+          <option value="서울">서울</option>
+          <option value="부산">부산</option>
+          <option value="대구">대구</option>
+          <option value="인천">인천</option>
+          <option value="광주">광주</option>
+          <option value="대전">대전</option>
+          <option value="울산">울산</option>
+          <option value="세종">세종</option>
+          <option value="경기">경기</option>
+          <option value="강원">강원</option>
+          <option value="충북">충북</option>
+          <option value="충남">충남</option>
+          <option value="전북">전북</option>
+          <option value="전남">전남</option>
+          <option value="경북">경북</option>
+          <option value="경남">경남</option>
+          <option value="제주">제주</option>
+        </select>
+        <select class="select mv-dir-select" id="mvDirCat" aria-label="분야 선택">
+          <option value="전체">분야 전체</option>
+          <option value="무대·트러스">무대·트러스</option>
+          <option value="음향">음향</option>
+          <option value="조명">조명</option>
+          <option value="LED">LED</option>
+          <option value="중계">중계</option>
+          <option value="등록·매표">등록·매표</option>
+          <option value="공연·퍼포먼스">공연·퍼포먼스</option>
+          <option value="발전차·발전기">발전차·발전기</option>
+          <option value="푸드트럭">푸드트럭</option>
+          <option value="천막·텐트·가구">천막·텐트·가구</option>
+          <option value="전시·부스">전시·부스</option>
+          <option value="특수효과">특수효과</option>
+          <option value="MC·진행·스태프">MC·진행·스태프</option>
+          <option value="경호·안전·의료">경호·안전·의료</option>
+          <option value="촬영·사진·영상">촬영·사진·영상</option>
+          <option value="체험·레저">체험·레저</option>
+        </select>
       </div>
       <p class="mv-dir-count" id="mvDirCount">업체 <strong>12곳</strong> <span>등재·시범 8 · 화면 예시 4</span></p>
     </div>
 
     <div id="mvDirList">
+      <!-- 최우선 고정 1 · 주식회사 짜릿 (data-pin="1") -->
+      <article class="mv-biz-card" data-pin="1" data-region="서울" data-cats="등록·매표" data-keywords="짜릿 zzarit 장동재 서울 코엑스 세텍 2027 지정업체 등록 매표 등록·매표 qr 체크인 키오스크 발권 직접 개발">
+        <div class="mv-biz-top">
+          <div class="mv-biz-logo" aria-hidden="true">Z</div>
+          <div class="mv-biz-head">
+            <div class="mv-biz-name-row">
+              <h3 class="mv-biz-name">주식회사 짜릿</h3>
+              <span class="mv-sample-badge">시범 카드</span>
+            </div>
+            <p class="mv-biz-meta">대표 장동재 · 서울 코엑스 / 세텍</p>
+          </div>
+        </div>
+        <p class="mv-biz-desc">2027 코엑스·세텍 등록·매표 분야 지정업체 · QR 체크인·키오스크 발권</p>
+        <div class="mv-cat-row">
+          <span class="mv-cat">등록·매표</span>
+          <span class="mv-cat">QR 체크인</span>
+          <span class="mv-cat">키오스크 발권</span>
+        </div>
+        <div class="mv-badge-row">
+          <span class="mv-badge mv-badge-designated">지정업체</span>
+          <span class="mv-badge mv-badge-dev">직접 개발</span>
+        </div>
+        <p class="mv-biz-memo">※ 공개 홈페이지 기준 시범 카드 · 실제 등재 전 확인 단계</p>
+        <div class="mv-biz-foot">
+          <span>전시·컨퍼런스 등록·매표</span>
+          <button type="button" class="mv-btn mv-btn-navy-outline" data-mv-contact="주식회사 짜릿" data-mv-contact-note="공개 홈페이지 기준 시범 카드">문의 남기기</button>
+        </div>
+      </article>
+
       <!-- 등록 파트너 1 · 대호발전기 -->
       <article class="mv-biz-card" data-region="울산" data-cats="발전차·발전기" data-keywords="대호발전기 발전차 발전기 전기 분전반 분전함 케이블 10kW 3200kW 주문제작 설치 방송 콘서트 행사 울산 남구 발전차·발전기">
         <div class="mv-biz-top">
@@ -1136,35 +1191,6 @@
         </div>
       </article>
 
-      <!-- 시범 카드 1 · 주식회사 짜릿 -->
-      <article class="mv-biz-card" data-region="서울" data-cats="등록·매표" data-keywords="짜릿 zzarit 장동재 서울 코엑스 세텍 2027 지정업체 등록 매표 등록·매표 qr 체크인 키오스크 발권 직접 개발">
-        <div class="mv-biz-top">
-          <div class="mv-biz-logo" aria-hidden="true">Z</div>
-          <div class="mv-biz-head">
-            <div class="mv-biz-name-row">
-              <h3 class="mv-biz-name">주식회사 짜릿</h3>
-              <span class="mv-sample-badge">시범 카드</span>
-            </div>
-            <p class="mv-biz-meta">대표 장동재 · 서울 코엑스 / 세텍</p>
-          </div>
-        </div>
-        <p class="mv-biz-desc">2027 코엑스·세텍 등록·매표 분야 지정업체 · QR 체크인·키오스크 발권</p>
-        <div class="mv-cat-row">
-          <span class="mv-cat">등록·매표</span>
-          <span class="mv-cat">QR 체크인</span>
-          <span class="mv-cat">키오스크 발권</span>
-        </div>
-        <div class="mv-badge-row">
-          <span class="mv-badge mv-badge-designated">지정업체</span>
-          <span class="mv-badge mv-badge-dev">직접 개발</span>
-        </div>
-        <p class="mv-biz-memo">※ 공개 홈페이지 기준 시범 카드 · 실제 등재 전 확인 단계</p>
-        <div class="mv-biz-foot">
-          <span>전시·컨퍼런스 등록·매표</span>
-          <button type="button" class="mv-btn mv-btn-navy-outline" data-mv-contact="주식회사 짜릿" data-mv-contact-note="공개 홈페이지 기준 시범 카드">문의 남기기</button>
-        </div>
-      </article>
-
       <!-- 화면 예시 · 한빛사운드 -->
       <article class="mv-biz-card" data-sample="1" data-region="경기" data-cats="음향" data-keywords="예시 한빛사운드 한빛 사운드 경기 라인어레이 디지털 콘솔 음향">
         <div class="mv-biz-top">
@@ -1274,14 +1300,8 @@
 
     <div class="mv-empty" id="mvDirEmpty" hidden>
       <strong>조건에 맞는 업체가 없습니다</strong>
-      <span id="mvDirEmptySub">검색어를 바꾸거나 아래 [무료 명함 등록 신청]으로 첫 명함의 주인이 되어 주세요.</span>
+      <span id="mvDirEmptySub">검색어를 바꾸거나 위 [무료 명함 등록 신청]으로 첫 명함의 주인이 되어 주세요.</span>
     </div>
-
-    <section class="mv-reg-cta" aria-labelledby="mvRegCtaTitle">
-      <h3 id="mvRegCtaTitle">🪪 우리 업체 명함도 무료로 올리세요</h3>
-      <p>0원 · 1단계 접수 → 검증 후 중앙 등재 · 1업체 1명함</p>
-      <button type="button" class="mv-btn mv-btn-amber" id="mvDirRegBtn">+ 무료 명함 등록 신청</button>
-    </section>
   </section>
 
   <footer class="notice-bar">
@@ -1475,14 +1495,14 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=e39c9311"></script>
+<script src="data/listings.js?v=bb689587"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
   const MV_API = "";  // 양방향 시장 v2 — 독립 웹은 백엔드 없음(1분 요청서는 복사 방식)
-  const FESTIVALS_SRC = "data/festivals.js?v=cb63065e";
-  const AWARDS_SRC = "data/awards.js?v=252dd0f1";
+  const FESTIVALS_SRC = "data/festivals.js?v=7310b78a";
+  const AWARDS_SRC = "data/awards.js?v=63546e46";
   const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "등록·매표", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
   const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "등록·매표", "장비·렌탈 공급", "입점·셀러", "기타"];
   const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
@@ -3100,12 +3120,14 @@
     const input = $("mvDirSearch");
     const q = (input && input.value ? input.value : "").trim().toLowerCase();
     const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
-    // 정렬 규칙: 실제·검증·시범 명함(isSample 아님)은 항상 위, [예시] 카드(isSample)는 항상 맨 아래.
+    // 정렬 규칙: 최우선 고정(data-pin="1" · 주식회사 짜릿) → 실제·검증·시범 명함(isSample 아님) → [예시] 카드(isSample)는 항상 맨 아래.
     const listBox = $("mvDirList");
     const isSample = (el) => el.getAttribute("data-sample") === "1";
+    const isPin = (el) => el.getAttribute("data-pin") === "1";
+    const dirRank = (el) => (isPin(el) ? 0 : (isSample(el) ? 2 : 1));
     const cards = Array.from(document.querySelectorAll("#mvDirList .mv-biz-card"));
     if (listBox) {
-      cards.slice().sort((a, b) => Number(isSample(a)) - Number(isSample(b)))
+      cards.slice().sort((a, b) => dirRank(a) - dirRank(b))
         .forEach((c) => { if (c.parentNode === listBox) listBox.appendChild(c); });
     }
     let shown = 0;
@@ -3129,8 +3151,8 @@
         if (et) et.textContent = catOn ? "아직 '" + mvDirState.cat + "' 분야 등록 업체가 없어요" : "조건에 맞는 업체가 없습니다";
         const es = $("mvDirEmptySub");
         if (es) es.textContent = catOn
-          ? "이 분야 첫 번째 등록 업체가 되어 보세요. 아래 [무료 명함 등록 신청]을 누르면 주 분야가 '" + mvDirState.cat + "'로 미리 선택된 채 열립니다."
-          : "이 분야 첫 번째 등록 업체가 되어 보세요. 아래 [무료 명함 등록 신청]으로 첫 명함의 주인이 되어 주세요.";
+          ? "이 분야 첫 번째 등록 업체가 되어 보세요. 위 [무료 명함 등록 신청]을 누르면 주 분야가 '" + mvDirState.cat + "'로 미리 선택된 채 열립니다."
+          : "이 분야 첫 번째 등록 업체가 되어 보세요. 위 [무료 명함 등록 신청]으로 첫 명함의 주인이 되어 주세요.";
       }
     }
     const cnt = $("mvDirCount");
@@ -3173,8 +3195,8 @@
     $("mvSheetBody").innerHTML = mvReadySheet(text, "문의서가 준비됐어요", "복사한 문의서를 접수 창구로 보내 주시면 확인 후 해당 업체에 전달합니다.");
   }
   function mvOpenRegisterSheet() {
-    const regions = ["전국", "서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
-    const cats = ["무대·트러스", "음향", "조명", "LED", "중계", "등록·매표", "공연·퍼포먼스", "발전차·발전기", "푸드트럭", "천막·텐트·가구", "전시·부스", "특수효과", "MC·진행·스태프", "경호·안전·의료", "촬영·사진·영상", "기타"];
+    const regions = ["전국", "서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
+    const cats = ["무대·트러스", "음향", "조명", "LED", "중계", "등록·매표", "공연·퍼포먼스", "발전차·발전기", "푸드트럭", "천막·텐트·가구", "전시·부스", "특수효과", "MC·진행·스태프", "경호·안전·의료", "촬영·사진·영상", "체험·레저", "기타"];
     mvLastCopyText = "";
     const html =
       '<p class="mv-sheet-lead">0원 · 1단계 접수 → 검증 후 중앙 등재. 1업체 1명함으로 정리해 주최·기획 측에 보여 드립니다.</p>' +
@@ -3254,19 +3276,13 @@
       : "지금은 온라인 자동 접수 전 단계예요 — [요청서 만들기]를 누르면 요청 내용을 복사할 수 있어요.";
 
     on("mvDirSearch", "input", mvApplyDirFilter);
-    document.querySelectorAll("#mvDirRegionChips .mv-fchip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        mvDirState.region = chip.getAttribute("data-filter-region") || "전체";
-        document.querySelectorAll("#mvDirRegionChips .mv-fchip").forEach((c) => c.classList.toggle("is-on", c === chip));
-        mvApplyDirFilter();
-      });
+    on("mvDirRegion", "change", (e) => {
+      mvDirState.region = (e.target && e.target.value) || "전체";
+      mvApplyDirFilter();
     });
-    document.querySelectorAll("#mvDirCatChips .mv-fchip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        mvDirState.cat = chip.getAttribute("data-filter-cat") || "전체";
-        document.querySelectorAll("#mvDirCatChips .mv-fchip").forEach((c) => c.classList.toggle("is-on", c === chip));
-        mvApplyDirFilter();
-      });
+    on("mvDirCat", "change", (e) => {
+      mvDirState.cat = (e.target && e.target.value) || "전체";
+      mvApplyDirFilter();
     });
     document.querySelectorAll("[data-mv-contact]").forEach((btn) => {
       btn.addEventListener("click", () => mvOpenContactSheet(btn.getAttribute("data-mv-contact"), btn.getAttribute("data-mv-contact-note") || ""));
