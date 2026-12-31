@@ -615,6 +615,82 @@
   .mv-done-sub { margin: 3px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
   .mv-copy-box { width: 100%; min-height: 130px; font-size: 12px; line-height: 1.5; border-radius: 11px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); padding: 9px 10px; font-family: inherit; }
 
+
+/* ===== 큐 온 업체 명함 자율 등록 스타일 (CueonDirectory) ===== */
+/* 큐 온 업체 명함 자율 등록 — 추가 스타일 (기존 index.html 의 .mv-* 클래스와 함께 로드) */
+
+/* 검증 배지 2단계 — 사칭 불가: biz_status 로만 결정된다 */
+.mv-badge-verified {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #86efac;
+  white-space: nowrap;
+}
+.mv-badge-general {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+  white-space: nowrap;
+}
+.mv-badge-plain {
+  background: var(--card-2, #f8fafc);
+  color: var(--muted, #64748b);
+  border-color: var(--line, #e2e8f0);
+}
+
+/* 분야별 아이콘 컬러 (기존 c-ticket/c-power/c-fire/c-drum/c-light/c-expo/c-drone/c-leisure 는 index.html 에 이미 있음) */
+.mv-biz-logo.c-stage   { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+.mv-biz-logo.c-sound   { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+.mv-biz-logo.c-led     { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+.mv-biz-logo.c-relay   { background: #ede9fe; color: #6d28d9; border-color: #ddd6fe; }
+.mv-biz-logo.c-food    { background: #ffedd5; color: #c2410c; border-color: #fed7aa; }
+.mv-biz-logo.c-tent    { background: #ecfccb; color: #4d7c0f; border-color: #d9f99d; }
+.mv-biz-logo.c-mc      { background: #fce7f3; color: #be185d; border-color: #fbcfe8; }
+.mv-biz-logo.c-guard   { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.mv-biz-logo.c-etc     { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+/* 카드 하단 링크·신고 버튼 */
+.cd-link-row { margin: 7px 0 0; }
+.cd-link {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--primary, #1d4ed8);
+  text-decoration: underline;
+  word-break: break-all;
+}
+.cd-card-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.cd-report-btn {
+  background: none;
+  border: 0;
+  color: var(--muted, #64748b);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+/* 등록 완료 카드 */
+.cd-done-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--card-2, #f8fafc);
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+
+/* 허니팟(봇 차단) — 사람에게는 보이지 않는다 */
+.cd-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
   /* ── 독립 웹 버전 추가 스타일 ───────────────────────── */
   .hero-pill {
     display: inline-flex; align-items: center; gap: 6px;
@@ -1504,14 +1580,14 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=ba861a4a"></script>
+<script src="data/listings.js?v=fcaa0a4b"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
   const MV_API = "";  // 양방향 시장 v2 — 독립 웹은 백엔드 없음(1분 요청서는 복사 방식)
-  const FESTIVALS_SRC = "data/festivals.js?v=6539b74b";
-  const AWARDS_SRC = "data/awards.js?v=eb765875";
+  const FESTIVALS_SRC = "data/festivals.js?v=c5f99486";
+  const AWARDS_SRC = "data/awards.js?v=72f85f99";
   const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "등록·매표", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
   const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "등록·매표", "장비·렌탈 공급", "입점·셀러", "기타"];
   const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
@@ -3254,7 +3330,13 @@
     on("mvLiveBtn", "click", mvOpenLiveSheet);
     on("mvReqBackBtn", "click", mvCloseView);
     on("mvDirBackBtn", "click", mvCloseView);
-    on("mvDirRegBtn", "click", mvOpenRegisterSheet);
+    on("mvDirRegBtn", "click", () => {
+      if (window.CueonDirectory && window.CueonDirectory.__installed && window.CueonDirectory.openRegisterSheet) {
+        window.CueonDirectory.openRegisterSheet();
+        return;
+      }
+      mvOpenRegisterSheet();
+    });
     on("mvSheetClose", "click", mvCloseSheet);
     on("mvBackdrop", "click", (e) => { if (e.target === $("mvBackdrop")) mvCloseSheet(); });
     document.addEventListener("keydown", (e) => {
@@ -3360,6 +3442,10 @@
     } else {
       renderList();
     }
+    // [CueonDirectory] 업체 명함 뷰가 열릴 때마다 자율 등록 DB 카드를 반영 (API 미연결이면 조용히 유지)
+    if (mvdir && window.CueonDirectory && window.CueonDirectory.__installed) {
+      try { window.CueonDirectory.mount(); } catch (_) {}
+    }
   }
 
   // ── 이벤트 ──────────────────────────────────────────────
@@ -3422,6 +3508,13 @@
   });
 
   // ── 초기 데이터 ─────────────────────────────────────────
+  // [CueonDirectory] 업체 명함 자율 등록 모듈이 쓰는 함수·상태를 전역으로 노출 (IIFE 내부 → window)
+  window.mvOpenSheet = mvOpenSheet;
+  window.mvCloseSheet = mvCloseSheet;
+  window.mvOpenContactSheet = mvOpenContactSheet;
+  window.mvApplyDirFilter = mvApplyDirFilter;
+  window.mvDirState = mvDirState;
+  window.toast = toast;
   async function boot() {
     if (!window.CUEON_DATA) {
       try {
@@ -3465,6 +3558,530 @@
   }
 
   boot();
+})();
+</script>
+<!-- 큐 온 업체 명함 자율 등록 (CueonDirectory) — Vercel API + Supabase -->
+<script>
+window.CUEON_DIRECTORY_API_BASE = 'https://cueon-directory-api.vercel.app';
+</script>
+<script>
+/*!
+ * 큐 온 업체 명함 자율 등록 — 프론트엔드 연동 모듈 (의존성 0 · 일반 <script> 태그로 로드)
+ * -----------------------------------------------------------------------------
+ * 역할
+ *   1) GET  {API}/api/cards               → 공개 명함 목록을 받아 #mvDirList 에 카드로 그린다
+ *   2) POST {API}/api/verify-and-register → 무료 명함 등록 (사업자번호 있으면 국세청 자동 확인)
+ *   3) POST {API}/api/report              → 스팸·사칭·폐업 업체 신고 (3건 누적 시 자동 숨김)
+ *
+ * 사용법 (상세는 README.md 5장)
+ *   1) HTML 로드:   <script src="cueon-directory-client.js"><\/script>
+ *   2) 단일 HTML 인라인: 이 파일 전체를 <script> … <\/script> 안에 붙여넣기 (이 주석의 <\/script> 는 HTML 파서가 닫지 않도록 이스케이프됨)
+ *   3) 연동:        window.CUEON_DIRECTORY_API_BASE = 'https://내-프로젝트.vercel.app';
+ *                  CueonDirectory.configure({ apiBase: window.CUEON_DIRECTORY_API_BASE });
+ *                  CueonDirectory.install();   // 명함 뷰 열기 + 등록 버튼을 자동 연결
+ *
+ * 모든 사용자 입력은 textContent / createElement 로만 렌더링한다 (innerHTML 에 사용자 값 금지).
+ */
+(function (global) {
+  'use strict';
+
+  var ICONS = {
+    ticket: { emoji: '🎫', cls: 'c-ticket' },
+    stage: { emoji: '🏗️', cls: 'c-stage' },
+    sound: { emoji: '🔊', cls: 'c-sound' },
+    light: { emoji: '💡', cls: 'c-light' },
+    led: { emoji: '📺', cls: 'c-led' },
+    relay: { emoji: '📡', cls: 'c-relay' },
+    performance: { emoji: '🎤', cls: 'c-drum' },
+    power: { emoji: '⚡', cls: 'c-power' },
+    food: { emoji: '🚚', cls: 'c-food' },
+    tent: { emoji: '⛺', cls: 'c-tent' },
+    expo: { emoji: '🎪', cls: 'c-expo' },
+    sfx: { emoji: '🔥', cls: 'c-fire' },
+    mc: { emoji: '🎙️', cls: 'c-mc' },
+    guard: { emoji: '🛡️', cls: 'c-guard' },
+    camera: { emoji: '🚁', cls: 'c-drone' },
+    leisure: { emoji: '🪂', cls: 'c-leisure' },
+    etc: { emoji: '🏷️', cls: 'c-etc' }
+  };
+
+  var REGIONS = ['전국', '서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종',
+    '경기', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
+
+  var CATEGORIES = ['무대·트러스', '음향', '조명', 'LED', '중계', '등록·매표', '공연·퍼포먼스', '발전차·발전기',
+    '푸드트럭', '천막·텐트·가구', '전시·부스', '특수효과', 'MC·진행·스태프', '경호·안전·의료',
+    '촬영·사진·영상', '체험·레저', '기타'];
+
+  var REASONS = [
+    ['spam', '스팸·광고'],
+    ['impersonation', '사칭·허위 업체'],
+    ['closed_business', '휴업·폐업 업체'],
+    ['wrong_info', '잘못된 정보'],
+    ['other', '기타']
+  ];
+
+  var state = {
+    apiBase: (typeof global.CUEON_DIRECTORY_API_BASE === 'string')
+      ? global.CUEON_DIRECTORY_API_BASE.replace(/\/+$/, '')
+      : '',
+    loaded: [],
+    lastError: null
+  };
+
+  function $(id) { return global.document ? global.document.getElementById(id) : null; }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function el(tag, cls, text) {
+    var n = global.document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+
+  function val(id) {
+    var n = $(id);
+    return n && n.value ? String(n.value).trim() : '';
+  }
+
+  function apiBase() { return state.apiBase || ''; }
+
+  function request(path, opts) {
+    opts = opts || {};
+    var headers = { Accept: 'application/json' };
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    return global.fetch(apiBase() + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (res) {
+      return res.text().then(function (t) {
+        var data = null;
+        try { data = t ? JSON.parse(t) : null; } catch (e) { data = null; }
+        return { status: res.status, ok: res.ok, data: data };
+      });
+    });
+  }
+
+  // ── 공개 API 래퍼 ──────────────────────────────────────────────
+  function list(params) {
+    params = params || {};
+    var qs = [];
+    if (params.region && params.region !== '전체') qs.push('region=' + encodeURIComponent(params.region));
+    if (params.category && params.category !== '전체') qs.push('category=' + encodeURIComponent(params.category));
+    if (params.q) qs.push('q=' + encodeURIComponent(params.q));
+    if (params.limit) qs.push('limit=' + encodeURIComponent(params.limit));
+    return request('/api/cards' + (qs.length ? '?' + qs.join('&') : ''))
+      .then(function (res) {
+        var out = res.data || {};
+        out.ok = Boolean(res.ok && out.ok);
+        out.status = res.status;
+        if (!Array.isArray(out.cards)) out.cards = [];
+        return out;
+      })
+      .catch(function () {
+        return { ok: false, status: 0, cards: [], total: 0, message: '네트워크 오류로 목록을 불러오지 못했어요.' };
+      });
+  }
+
+  function register(payload) {
+    return request('/api/verify-and-register', { method: 'POST', body: payload })
+      .then(function (res) {
+        var out = res.data || {};
+        out.ok = Boolean(res.ok && out.ok);
+        out.status = res.status;
+        return out;
+      })
+      .catch(function () {
+        return { ok: false, status: 0, message: '네트워크 오류가 났어요. 연결을 확인하고 다시 시도해 주세요.' };
+      });
+  }
+
+  function report(cardId, reason, detail) {
+    return request('/api/report', { method: 'POST', body: { card_id: cardId, reason: reason, detail: detail || '' } })
+      .then(function (res) {
+        var out = res.data || {};
+        out.ok = Boolean(res.ok && out.ok);
+        out.status = res.status;
+        return out;
+      })
+      .catch(function () {
+        return { ok: false, status: 0, message: '네트워크 오류가 났어요. 연결을 확인하고 다시 시도해 주세요.' };
+      });
+  }
+
+  // ── 카드 DOM 생성 (전부 textContent — XSS 원천 차단) ─────────────
+  function prettyUrl(u) {
+    try {
+      var x = new global.URL(u);
+      var p = x.pathname && x.pathname !== '/' ? x.pathname.replace(/\/+$/, '') : '';
+      return x.hostname + p;
+    } catch (e) { return u; }
+  }
+
+  function buildCard(card) {
+    var verified = card.biz_status === 'verified_active';
+    var article = el('article', 'mv-biz-card');
+    article.setAttribute('data-cd-api', '1');
+    article.setAttribute('data-id', card.id || '');
+    article.setAttribute('data-region', card.region || '전국');
+    article.setAttribute('data-cats', card.category || '기타');
+    if (Number(card.pin_order) === 1) article.setAttribute('data-pin', '1');
+    article.setAttribute('data-keywords', [
+      card.business_name, card.summary, card.region, card.category,
+      (card.badges || []).join(' '), card.public_url || ''
+    ].join(' '));
+
+    var top = el('div', 'mv-biz-top');
+    var ic = ICONS[card.icon_type] || ICONS.etc;
+    var logo = el('div', 'mv-biz-logo ' + ic.cls, ic.emoji);
+    logo.setAttribute('aria-hidden', 'true');
+    logo.setAttribute('title', card.category || '');
+    top.appendChild(logo);
+
+    var head = el('div', 'mv-biz-head');
+    var nameRow = el('div', 'mv-biz-name-row');
+    nameRow.appendChild(el('h3', 'mv-biz-name', card.business_name || ''));
+    var badge = el('span', 'mv-badge ' + (verified ? 'mv-badge-verified' : 'mv-badge-general'),
+      verified ? '✅ 사업자 확인' : '일반 등록');
+    badge.setAttribute('title', verified
+      ? '국세청 계속사업자 자동 확인 완료'
+      : '사업자등록번호 미입력 · 프리랜서·공연팀');
+    nameRow.appendChild(badge);
+    head.appendChild(nameRow);
+    head.appendChild(el('p', 'mv-biz-meta', (card.region || '') + ' · ' + (card.category || '')));
+    top.appendChild(head);
+    article.appendChild(top);
+
+    if (card.summary) article.appendChild(el('p', 'mv-biz-desc', card.summary));
+
+    var catRow = el('div', 'mv-cat-row');
+    catRow.appendChild(el('span', 'mv-cat', card.category || '기타'));
+    (card.badges || []).forEach(function (b) {
+      catRow.appendChild(el('span', 'mv-badge mv-badge-plain', b));
+    });
+    article.appendChild(catRow);
+
+    if (card.public_url) {
+      var linkRow = el('p', 'cd-link-row');
+      var a = el('a', 'cd-link', prettyUrl(card.public_url));
+      a.href = card.public_url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer nofollow';
+      linkRow.appendChild(a);
+      article.appendChild(linkRow);
+    }
+
+    var foot = el('div', 'mv-biz-foot');
+    foot.appendChild(el('span', '', '큐 온 자율 등록 · ' + (verified ? '국세청 확인' : '일반 등록')));
+    var actions = el('div', 'cd-card-actions');
+    var contactBtn = el('button', 'mv-btn mv-btn-navy-outline', '문의 남기기');
+    contactBtn.type = 'button';
+    contactBtn.addEventListener('click', function () {
+      if (typeof global.mvOpenContactSheet === 'function') {
+        global.mvOpenContactSheet(card.business_name || '업체', '큐 온 자율 등록 업체');
+      }
+    });
+    var reportBtn = el('button', 'cd-report-btn', '신고');
+    reportBtn.type = 'button';
+    reportBtn.setAttribute('aria-label', (card.business_name || '') + ' 신고');
+    reportBtn.addEventListener('click', function () { openReportSheet(card); });
+    actions.appendChild(contactBtn);
+    actions.appendChild(reportBtn);
+    foot.appendChild(actions);
+    article.appendChild(foot);
+
+    return article;
+  }
+
+  function updateCount() {
+    var listBox = $('mvDirList');
+    var cnt = $('mvDirCount');
+    if (!listBox || !cnt) return;
+    var cards = listBox.querySelectorAll('.mv-biz-card');
+    var total = cards.length;
+    var sample = 0;
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute('data-sample') === '1') sample++;
+    }
+    var qEl = $('mvDirSearch');
+    var q = qEl && qEl.value ? qEl.value.trim() : '';
+    var st = (typeof mvDirState !== 'undefined') ? mvDirState : null;
+    var filtered = !!q || (st && (st.region !== '전체' || st.cat !== '전체'));
+    if (filtered) return; // 필터 중에는 기존 mvApplyDirFilter 가 개수를 표시한다
+    cnt.innerHTML = '업체 <strong>' + total + '곳</strong> <span>등재·시범 ' + (total - sample) + ' · 화면 예시 ' + sample + '</span>';
+  }
+
+  // ── 목록 마운트: 기존 정적 카드(짜릿·파트너 7)·[예시]는 그대로 두고, API 카드를 그 사이에 끼운다 ──
+  function mount(opts) {
+    opts = opts || {};
+    var listBox = $(opts.listId || 'mvDirList');
+    return list({ limit: 500 }).then(function (r) {
+      if (!listBox) return r;
+      if (!r || !r.ok) { state.lastError = (r && r.message) || '목록을 불러오지 못했어요'; return r; }
+      state.loaded = r.cards || [];
+
+      // 이전에 그린 API 카드 제거 (중복 방지)
+      var old = listBox.querySelectorAll('[data-cd-api="1"]');
+      for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+
+      var sampleFirst = listBox.querySelector('[data-sample="1"]');
+      var pinned = [];
+      var rest = [];
+      state.loaded.forEach(function (c) { (Number(c.pin_order) === 1 ? pinned : rest).push(c); });
+
+      // 최우선 고정(pin_order 1)은 맨 위에 — 역순으로 insertBefore
+      for (var p = pinned.length - 1; p >= 0; p--) {
+        listBox.insertBefore(buildCard(pinned[p]), listBox.firstChild);
+      }
+      rest.forEach(function (card) {
+        var node = buildCard(card);
+        if (sampleFirst && sampleFirst.parentNode === listBox) listBox.insertBefore(node, sampleFirst);
+        else listBox.appendChild(node);
+      });
+
+      if (typeof global.mvApplyDirFilter === 'function') {
+        try { global.mvApplyDirFilter(); } catch (e) { /* noop */ }
+      }
+      updateCount();
+      return r;
+    }).catch(function () {
+      state.lastError = '네트워크 오류';
+      return { ok: false, cards: [], message: '네트워크 오류로 목록을 불러오지 못했어요.' };
+    });
+  }
+
+  // ── 시트 도우미 (기존 큐 온 mvOpenSheet/mvCloseSheet 와 연동) ───
+  function openSheet(title, html) {
+    if (typeof global.mvOpenSheet === 'function') { global.mvOpenSheet(title, html); return true; }
+    var b = $('mvSheetBody');
+    if (b) { b.innerHTML = html; return true; }
+    return false;
+  }
+  function closeSheet() {
+    if (typeof global.mvCloseSheet === 'function') global.mvCloseSheet();
+  }
+  function toast(msg) {
+    if (typeof global.toast === 'function') { try { global.toast(msg); } catch (e) { /* noop */ } }
+  }
+
+  function formatBizNoInput(input) {
+    var d = String(input.value || '').replace(/[^0-9]/g, '').slice(0, 10);
+    var out = d;
+    if (d.length > 5) out = d.slice(0, 3) + '-' + d.slice(3, 5) + '-' + d.slice(5);
+    else if (d.length > 3) out = d.slice(0, 3) + '-' + d.slice(3);
+    input.value = out;
+  }
+
+  // ── 자율 등록 시트 ──────────────────────────────────────────────
+  function registerSheetHtml() {
+    var regionOpts = REGIONS.map(function (r) {
+      return '<option value="' + esc(r) + '">' + esc(r) + '</option>';
+    }).join('');
+    var catOpts = CATEGORIES.map(function (c) {
+      return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+    }).join('');
+    return '' +
+      '<p class="mv-sheet-lead">0원 · 1업체 1명함 · 입력하면 <b>바로 게시</b>됩니다. 사업자등록번호를 넣으면 국세청에서 계속사업자인지 자동 확인해 <b>✅ 사업자 확인</b> 배지를 붙여 드려요.</p>' +
+      '<ol class="mv-step-list">' +
+        '<li><b>1단계 · 입력</b><span>업체명·지역·분야·연락처(비공개)만 적으면 끝. 연락처는 화면에 절대 표시되지 않아요.</span></li>' +
+        '<li><b>2단계 · 국세청 자동 확인</b><span>사업자등록번호를 넣으면 계속사업자만 통과. 휴업·폐업·미등록 번호는 즉시 거절돼요.</span></li>' +
+        '<li><b>3단계 · 즉시 게시</b><span>사업자번호 원본은 저장하지 않고 해시만 보관. 번호가 없는 프리랜서·공연팀은 비워 두면 ‘일반 등록’으로 게시돼요.</span></li>' +
+      '</ol>' +
+      '<div class="field"><label class="label" for="cdRegName">업체명 *</label><input class="input" id="cdRegName" type="text" maxlength="60" autocomplete="organization" placeholder="예: OO이벤트"></div>' +
+      '<div class="two-col">' +
+        '<div class="field"><label class="label" for="cdRegRegion">지역 *</label><select class="select" id="cdRegRegion">' + regionOpts + '</select></div>' +
+        '<div class="field"><label class="label" for="cdRegCat">주 분야 *</label><select class="select" id="cdRegCat">' + catOpts + '</select></div>' +
+      '</div>' +
+      '<div class="field"><label class="label" for="cdRegSummary">한 줄 소개 <span class="label-sub">(선택)</span></label><input class="input" id="cdRegSummary" type="text" maxlength="60" placeholder="예: 10kW~3200kW 발전차 주문제작·설치"></div>' +
+      '<div class="field"><label class="label" for="cdRegUrl">홈페이지·영상·SNS 링크 <span class="label-sub">(선택)</span></label><input class="input" id="cdRegUrl" type="url" maxlength="300" inputmode="url" placeholder="예: https://... 또는 youtube.com/..."></div>' +
+      '<div class="field"><label class="label" for="cdRegContact">연락처 (전화 또는 이메일) * <span class="label-sub">비공개 · 화면 미표시</span></label><input class="input" id="cdRegContact" type="text" maxlength="120" placeholder="예: 010-0000-0000 또는 메일 주소"></div>' +
+      '<div class="field"><label class="label" for="cdRegCeo">대표자명 <span class="label-sub">(선택 · 비공개)</span></label><input class="input" id="cdRegCeo" type="text" maxlength="30" autocomplete="name" placeholder="성함"></div>' +
+      '<div class="field"><label class="label" for="cdRegBizNo">사업자등록번호 <span class="label-sub">(선택 · 국세청 자동 확인)</span></label><input class="input" id="cdRegBizNo" type="text" inputmode="numeric" maxlength="12" placeholder="예: 123-45-67890 · 프리랜서·공연팀은 비워 두세요"></div>' +
+      '<div class="cd-hp" aria-hidden="true"><label>웹사이트<input id="cdRegHp" type="text" tabindex="-1" autocomplete="off"></label></div>' +
+      '<p class="mv-err" id="cdRegErr" role="alert" style="display:none;"></p>' +
+      '<button type="button" class="mv-btn mv-btn-amber" id="cdRegSubmit">무료로 등록하기</button>' +
+      '<p class="mv-note">사업자등록번호는 SHA-256 해시로만 저장되며 원본은 공개되지 않습니다. 신고 3건이 누적되면 자동 숨김됩니다.</p>';
+  }
+
+  function openRegisterSheet(opts) {
+    opts = opts || {};
+    if (!openSheet('+ 무료 명함 등록', registerSheetHtml())) return false;
+
+    var preset = opts.category || '';
+    if (!preset && typeof mvDirState !== 'undefined' && mvDirState && mvDirState.cat) preset = mvDirState.cat;
+    var catSel = $('cdRegCat');
+    if (catSel && preset && preset !== '전체') {
+      for (var i = 0; i < catSel.options.length; i++) {
+        if (catSel.options[i].value === preset) { catSel.value = preset; break; }
+      }
+    }
+    var no = $('cdRegBizNo');
+    if (no) no.addEventListener('input', function () { formatBizNoInput(no); });
+    var btn = $('cdRegSubmit');
+    if (btn) btn.addEventListener('click', submitRegister);
+    return true;
+  }
+
+  function submitRegister() {
+    var err = $('cdRegErr');
+    var btn = $('cdRegSubmit');
+    function fail(msg) {
+      if (err) { err.textContent = msg; err.style.display = 'block'; }
+      if (btn) { btn.disabled = false; btn.textContent = '무료로 등록하기'; }
+    }
+    var payload = {
+      business_name: val('cdRegName'),
+      region: val('cdRegRegion'),
+      category: val('cdRegCat'),
+      summary: val('cdRegSummary'),
+      public_url: val('cdRegUrl'),
+      contact: val('cdRegContact'),
+      ceo_name: val('cdRegCeo'),
+      biz_no: val('cdRegBizNo'),
+      hp_website: val('cdRegHp')
+    };
+    if (err) err.style.display = 'none';
+    if (payload.business_name.length < 2) return fail('업체명을 2자 이상 적어 주세요.');
+    if (!payload.contact) return fail('연락처(전화 또는 이메일)를 적어 주세요.');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = payload.biz_no ? '국세청 확인 중…' : '등록 중…';
+    }
+    register(payload).then(function (r) {
+      if (r && r.ok) { showRegisterDone(r); return; }
+      fail((r && r.message) || '등록하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  function showRegisterDone(r) {
+    var card = r.card || {};
+    var verified = card.biz_status === 'verified_active';
+    var html = '' +
+      '<div class="mv-done-wrap"><div class="mv-done-mark" aria-hidden="true">✅</div>' +
+      '<p class="mv-done-title">' + esc(card.business_name || '') + ' 명함이 등록됐어요</p>' +
+      '<p class="mv-done-sub">' + esc(r.message || '') + '</p></div>' +
+      '<div class="cd-done-card">' +
+        '<span class="mv-badge ' + (verified ? 'mv-badge-verified' : 'mv-badge-general') + '">' + esc(card.badge_label || '') + '</span>' +
+        '<span>' + esc(card.region || '') + ' · ' + esc(card.category || '') + '</span>' +
+      '</div>' +
+      '<button type="button" class="mv-btn mv-btn-amber" data-mv-close>명함 목록에서 보기</button>';
+    openSheet('등록 완료', html);
+    mount().then(function () { toast('명함 목록에 반영했어요'); });
+  }
+
+  // ── 신고 시트 ───────────────────────────────────────────────────
+  function openReportSheet(card) {
+    var opts = REASONS.map(function (r) {
+      return '<option value="' + r[0] + '">' + esc(r[1]) + '</option>';
+    }).join('');
+    var html = '' +
+      '<p class="mv-sheet-lead">' + esc(card.business_name || '') + ' 명함을 신고합니다. <b>서로 다른 사람에게 3건</b>이 누적되면 자동으로 숨김 처리돼요.</p>' +
+      '<div class="field"><label class="label" for="cdRepReason">신고 사유 *</label><select class="select" id="cdRepReason">' + opts + '</select></div>' +
+      '<div class="field"><label class="label" for="cdRepDetail">자세한 내용 <span class="label-sub">(선택)</span></label><textarea class="textarea" id="cdRepDetail" rows="3" maxlength="300" placeholder="예: 폐업한 업체인데 계속 올라와 있어요"></textarea></div>' +
+      '<p class="mv-err" id="cdRepErr" role="alert" style="display:none;"></p>' +
+      '<button type="button" class="mv-btn mv-btn-navy" id="cdRepSubmit">신고 접수</button>' +
+      '<p class="mv-note">허위 신고는 삼가 주세요. 같은 명함은 하루 1회만 신고됩니다.</p>';
+    if (!openSheet('신고하기', html)) return;
+
+    var b = $('cdRepSubmit');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var err = $('cdRepErr');
+      if (err) err.style.display = 'none';
+      b.disabled = true;
+      b.textContent = '접수 중…';
+      report(card.id, val('cdRepReason'), val('cdRepDetail')).then(function (r) {
+        if (r && r.ok) {
+          openSheet('신고 접수 완료',
+            '<div class="mv-done-wrap"><div class="mv-done-mark amber" aria-hidden="true">📨</div>' +
+            '<p class="mv-done-title">신고가 접수됐어요</p>' +
+            '<p class="mv-done-sub">' + esc(r.message || '') + '</p></div>' +
+            '<button type="button" class="mv-btn mv-btn-secondary" data-mv-close>닫기</button>');
+          if (r.hidden) mount();
+          return;
+        }
+        if (err) { err.textContent = (r && r.message) || '신고를 접수하지 못했어요.'; err.style.display = 'block'; }
+        b.disabled = false;
+        b.textContent = '신고 접수';
+      });
+    });
+  }
+
+  function configure(opts) {
+    opts = opts || {};
+    if (typeof opts.apiBase === 'string') state.apiBase = opts.apiBase.replace(/\/+$/, '');
+    return apiBase();
+  }
+
+  // ── 기존 큐 온 페이지에 1줄로 붙이기: CueonDirectory.install() ──
+  //  ① 명함 뷰(mvOpenView('mvdir'))가 열릴 때마다 API 목록을 자동 반영
+  //  ② [+ 무료 명함 등록 신청] 버튼의 mvOpenRegisterSheet() 를 자율 등록 시트로 교체
+  //  ※ Vercel 배포 + 무료 키 입력이 끝난 뒤에만 install() 을 켠다 (그 전에는 기존 복사 신청 흐름 유지)
+  var installed = false;
+  function install() {
+    if (installed) return true;
+    installed = true;
+    if (typeof global.mvOpenView === 'function' && !global.mvOpenView.__cdHooked) {
+      var origOpen = global.mvOpenView;
+      var wrapped = function (kind) {
+        var out = origOpen.apply(this, arguments);
+        if (kind === 'mvdir' || kind === 'directory') {
+          try { mount(); } catch (e) { /* noop */ }
+        }
+        return out;
+      };
+      wrapped.__cdHooked = true;
+      global.mvOpenView = wrapped;
+    }
+    if (typeof global.mvOpenRegisterSheet === 'function' && !global.mvOpenRegisterSheet.__cdReplaced) {
+      var replaced = function () { return openRegisterSheet(); };
+      replaced.__cdReplaced = true;
+      global.mvOpenRegisterSheet = replaced;
+    }
+    return true;
+  }
+
+  global.CueonDirectory = {
+    version: '1.0.0',
+    ICONS: ICONS,
+    REGIONS: REGIONS,
+    CATEGORIES: CATEGORIES,
+    REASONS: REASONS,
+    configure: configure,
+    install: install,
+    list: list,
+    register: register,
+    report: report,
+    mount: mount,
+    updateCount: updateCount,
+    openRegisterSheet: openRegisterSheet,
+    openReportSheet: openReportSheet,
+    buildCard: buildCard,
+    _state: state
+  };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script>
+(function () {
+  try {
+    if (!window.CueonDirectory) return;
+    window.CueonDirectory.configure({ apiBase: window.CUEON_DIRECTORY_API_BASE });
+    // API가 실제로 닿을 때만 자율 등록을 켠다 (미니앱 네트워크 샌드박스 등에선 기존 신청 흐름 유지)
+    fetch(window.CUEON_DIRECTORY_API_BASE + '/api/cards?limit=1')
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) {
+          window.CueonDirectory.install();
+          window.CueonDirectory.__installed = true;
+        }
+      })
+      .catch(function () {});
+  } catch (_) {}
 })();
 </script>
 </body>
