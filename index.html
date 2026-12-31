@@ -1013,10 +1013,10 @@
       <p class="hint-txt" style="display:block;margin-top:6px;">1업체 1명함 · 검증 배지로 믿고 고르는 행사 업체</p>
       <section class="mv-reg-cta mv-reg-cta-top" aria-labelledby="mvRegCtaTitle">
         <div class="mv-reg-cta-copy">
-          <h3 id="mvRegCtaTitle">🪪 업체 명함 무료 등록</h3>
-          <p>0원 · 1업체 1명함</p>
+          <h3 id="mvRegCtaTitle">🪪 업체 명함 등록</h3>
+          <p>1업체 1명함 · 전국 주최·기획사 노출</p>
         </div>
-        <button type="button" class="mv-btn mv-btn-amber" id="mvDirRegBtn">+ 무료 명함 등록 신청</button>
+        <button type="button" class="mv-btn mv-btn-amber" id="mvDirRegBtn">+ 명함 등록 신청</button>
       </section>
       <div class="mv-search-wrap" style="margin-top:8px;">
         <span aria-hidden="true">🔍</span>
@@ -1383,7 +1383,7 @@
 
     <div class="mv-empty" id="mvDirEmpty" hidden>
       <strong>조건에 맞는 업체가 없습니다</strong>
-      <span id="mvDirEmptySub">검색어를 바꾸거나 위 [무료 명함 등록 신청]으로 첫 명함의 주인이 되어 주세요.</span>
+      <span id="mvDirEmptySub">검색어를 바꾸거나 위 [명함 등록 신청]으로 첫 명함의 주인이 되어 주세요.</span>
     </div>
   </section>
 
@@ -3234,8 +3234,8 @@
         if (et) et.textContent = catOn ? "아직 '" + mvDirState.cat + "' 분야 등록 업체가 없어요" : "조건에 맞는 업체가 없습니다";
         const es = $("mvDirEmptySub");
         if (es) es.textContent = catOn
-          ? "이 분야 첫 번째 등록 업체가 되어 보세요. 위 [무료 명함 등록 신청]을 누르면 주 분야가 '" + mvDirState.cat + "'로 미리 선택된 채 열립니다."
-          : "이 분야 첫 번째 등록 업체가 되어 보세요. 위 [무료 명함 등록 신청]으로 첫 명함의 주인이 되어 주세요.";
+          ? "이 분야 첫 번째 등록 업체가 되어 보세요. 위 [명함 등록 신청]을 누르면 주 분야가 '" + mvDirState.cat + "'로 미리 선택된 채 열립니다."
+          : "이 분야 첫 번째 등록 업체가 되어 보세요. 위 [명함 등록 신청]으로 첫 명함의 주인이 되어 주세요.";
       }
     }
     const cnt = $("mvDirCount");
@@ -3282,9 +3282,9 @@
     const cats = ["무대·트러스", "음향", "조명", "LED", "중계", "등록·매표", "공연·퍼포먼스", "발전차·발전기", "푸드트럭", "천막·텐트·가구", "전시·부스", "특수효과", "MC·진행·스태프", "경호·안전·의료", "촬영·사진·영상", "체험·레저", "기타"];
     mvLastCopyText = "";
     const html =
-      '<p class="mv-sheet-lead">0원 · 1단계 접수 → 검증 후 중앙 등재. 1업체 1명함으로 정리해 주최·기획 측에 보여 드립니다.</p>' +
+      '<p class="mv-sheet-lead">1단계 접수 → 검증 후 중앙 등재. 1업체 1명함으로 정리해 주최·기획 측에 보여 드립니다.</p>' +
       '<ol class="mv-step-list">' +
-        '<li><b>1단계 · 무료 접수</b><span>아래 내용을 적어 신청서를 복사한 뒤 접수 창구로 보내 주세요.</span></li>' +
+        '<li><b>1단계 · 접수</b><span>아래 내용을 적어 신청서를 복사한 뒤 접수 창구로 보내 주세요.</span></li>' +
         '<li><b>2단계 · 검증</b><span>공개 홈페이지·사업자 정보와 실제 수행 범위를 대조합니다.</span></li>' +
         '<li><b>3단계 · 중앙 등재</b><span>검증 배지를 붙여 큐 온 업체 명함 디렉터리에 올립니다.</span></li>' +
       '</ol>' +
@@ -3299,7 +3299,7 @@
       '<p class="mv-err" id="mvRegErr" style="display:none;">업체명과 연락처를 적어 주세요.</p>' +
       '<button type="button" class="mv-btn mv-btn-amber" id="mvRegCopyBtn">신청서 만들기 · 복사</button>' +
       '<p class="mv-note">온라인 자동 접수 전 단계예요 · 복사한 신청서를 접수 창구로 보내 주시면 확인 후 등재 안내를 드립니다.</p>';
-    mvOpenSheet("+ 무료 명함 등록 신청", html);
+    mvOpenSheet("+ 명함 등록 신청", html);
     // 분야 필터를 고른 상태에서 열면 그 분야를 주 분야로 미리 선택해 둔다.
     if (mvDirState.cat && mvDirState.cat !== "전체") {
       const sel = $("mvRegCat");
@@ -3315,7 +3315,7 @@
     const region = ($("mvRegRegion") && $("mvRegRegion").value) || "";
     const cat = ($("mvRegCat") && $("mvRegCat").value) || "";
     const video = ($("mvRegVideo") && $("mvRegVideo").value || "").trim();
-    const text = "【큐 온 · 업체 명함 등록 신청 (무료 1단계)】\n- 업체명: " + name + "\n- 대표자: " + (ceo || "미정") + "\n- 지역: " + region + "\n- 주 분야: " + cat + (video ? "\n- 홈페이지·영상·SNS 링크: " + video : "") + "\n- 연락처: " + contact;
+    const text = "【큐 온 · 업체 명함 등록 신청 (1단계)】\n- 업체명: " + name + "\n- 대표자: " + (ceo || "미정") + "\n- 지역: " + region + "\n- 주 분야: " + cat + (video ? "\n- 홈페이지·영상·SNS 링크: " + video : "") + "\n- 연락처: " + contact;
     mvLastCopyText = text;
     mvCopy(text, "신청서를 복사했어요 — 접수 창구로 보내 주세요");
     $("mvSheetBody").innerHTML = mvReadySheet(text, "신청서가 준비됐어요", "복사한 신청서를 접수 창구로 보내 주시면 검증(2단계) 후 중앙 등재를 안내해 드립니다.");
@@ -3568,7 +3568,7 @@ window.CUEON_DIRECTORY_API_BASE = 'https://cueon-directory-api.vercel.app';
  * -----------------------------------------------------------------------------
  * 역할
  *   1) GET  {API}/api/cards               → 공개 명함 목록을 받아 #mvDirList 에 카드로 그린다
- *   2) POST {API}/api/verify-and-register → 무료 명함 등록 (사업자번호 있으면 국세청 자동 확인)
+ *   2) POST {API}/api/verify-and-register → 명함 등록 (사업자번호 있으면 국세청 자동 확인)
  *   3) POST {API}/api/report              → 스팸·사칭·폐업 업체 신고 (3건 누적 시 자동 숨김)
  *
  * 사용법 (상세는 README.md 5장)
@@ -3884,7 +3884,7 @@ window.CUEON_DIRECTORY_API_BASE = 'https://cueon-directory-api.vercel.app';
       return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
     }).join('');
     return '' +
-      '<p class="mv-sheet-lead">0원 · 1업체 1명함 · 입력하면 <b>바로 게시</b>됩니다. 사업자등록번호를 넣으면 국세청에서 계속사업자인지 자동 확인해 <b>✅ 사업자 확인</b> 배지를 붙여 드려요.</p>' +
+      '<p class="mv-sheet-lead">1업체 1명함 · 입력하면 <b>바로 게시</b>됩니다. 사업자등록번호를 넣으면 국세청에서 계속사업자인지 자동 확인해 <b>✅ 사업자 확인</b> 배지를 붙여 드려요.</p>' +
       '<ol class="mv-step-list">' +
         '<li><b>1단계 · 입력</b><span>업체명·지역·분야·연락처(비공개)만 적으면 끝. 연락처는 화면에 절대 표시되지 않아요.</span></li>' +
         '<li><b>2단계 · 국세청 자동 확인</b><span>사업자등록번호를 넣으면 계속사업자만 통과. 휴업·폐업·미등록 번호는 즉시 거절돼요.</span></li>' +
@@ -3902,13 +3902,13 @@ window.CUEON_DIRECTORY_API_BASE = 'https://cueon-directory-api.vercel.app';
       '<div class="field"><label class="label" for="cdRegBizNo">사업자등록번호 <span class="label-sub">(선택 · 국세청 자동 확인)</span></label><input class="input" id="cdRegBizNo" type="text" inputmode="numeric" maxlength="12" placeholder="예: 123-45-67890 · 프리랜서·공연팀은 비워 두세요"></div>' +
       '<div class="cd-hp" aria-hidden="true"><label>웹사이트<input id="cdRegHp" type="text" tabindex="-1" autocomplete="off"></label></div>' +
       '<p class="mv-err" id="cdRegErr" role="alert" style="display:none;"></p>' +
-      '<button type="button" class="mv-btn mv-btn-amber" id="cdRegSubmit">무료로 등록하기</button>' +
+      '<button type="button" class="mv-btn mv-btn-amber" id="cdRegSubmit">명함 등록하기</button>' +
       '<p class="mv-note">사업자등록번호는 SHA-256 해시로만 저장되며 원본은 공개되지 않습니다. 신고 3건이 누적되면 자동 숨김됩니다.</p>';
   }
 
   function openRegisterSheet(opts) {
     opts = opts || {};
-    if (!openSheet('+ 무료 명함 등록', registerSheetHtml())) return false;
+    if (!openSheet('+ 명함 등록', registerSheetHtml())) return false;
 
     var preset = opts.category || '';
     if (!preset && typeof mvDirState !== 'undefined' && mvDirState && mvDirState.cat) preset = mvDirState.cat;
@@ -3930,7 +3930,7 @@ window.CUEON_DIRECTORY_API_BASE = 'https://cueon-directory-api.vercel.app';
     var btn = $('cdRegSubmit');
     function fail(msg) {
       if (err) { err.textContent = msg; err.style.display = 'block'; }
-      if (btn) { btn.disabled = false; btn.textContent = '무료로 등록하기'; }
+      if (btn) { btn.disabled = false; btn.textContent = '명함 등록하기'; }
     }
     var payload = {
       business_name: val('cdRegName'),
@@ -4018,7 +4018,7 @@ window.CUEON_DIRECTORY_API_BASE = 'https://cueon-directory-api.vercel.app';
 
   // ── 기존 큐 온 페이지에 1줄로 붙이기: CueonDirectory.install() ──
   //  ① 명함 뷰(mvOpenView('mvdir'))가 열릴 때마다 API 목록을 자동 반영
-  //  ② [+ 무료 명함 등록 신청] 버튼의 mvOpenRegisterSheet() 를 자율 등록 시트로 교체
+  //  ② [+ 명함 등록 신청] 버튼의 mvOpenRegisterSheet() 를 자율 등록 시트로 교체
   //  ※ Vercel 배포 + 무료 키 입력이 끝난 뒤에만 install() 을 켠다 (그 전에는 기존 복사 신청 흐름 유지)
   var installed = false;
   function install() {
