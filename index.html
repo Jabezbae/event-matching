@@ -873,6 +873,7 @@
           <label class="mv-pill"><input type="checkbox" name="mvNeeds" value="LED"><span>LED</span></label>
           <label class="mv-pill"><input type="checkbox" name="mvNeeds" value="중계"><span>중계</span></label>
           <label class="mv-pill"><input type="checkbox" name="mvNeeds" value="등록·매표"><span>등록·매표</span></label>
+          <label class="mv-pill"><input type="checkbox" name="mvNeeds" value="공연·퍼포먼스 팀"><span>공연·퍼포먼스 팀</span></label>
           <label class="mv-pill"><input type="checkbox" name="mvNeeds" value="스태프"><span>스태프</span></label>
           <label class="mv-pill"><input type="checkbox" name="mvNeeds" value="아직 미정"><span>잘 모르겠어요</span></label>
         </div>
@@ -931,8 +932,9 @@
         <button type="button" class="mv-fchip" data-filter-cat="LED">LED</button>
         <button type="button" class="mv-fchip" data-filter-cat="중계">중계</button>
         <button type="button" class="mv-fchip" data-filter-cat="등록·매표">등록·매표</button>
+        <button type="button" class="mv-fchip" data-filter-cat="공연·퍼포먼스">🎤 공연·퍼포먼스</button>
       </div>
-      <p class="mv-dir-count" id="mvDirCount">업체 <strong>2곳</strong> <span>검증 시범 1 · 화면 예시 1</span></p>
+      <p class="mv-dir-count" id="mvDirCount">업체 <strong>3곳</strong> <span>검증 시범 1 · 화면 예시 2</span></p>
     </div>
 
     <div id="mvDirList">
@@ -988,6 +990,34 @@
         <div class="mv-biz-foot">
           <span>실제 업체 정보 아님</span>
           <button type="button" class="mv-btn mv-btn-navy-outline" data-mv-contact="[예시] 한빛사운드" data-mv-contact-note="화면 구성용 예시 업체입니다">문의 남기기</button>
+        </div>
+      </article>
+
+      <!-- 화면 예시 · 한울 퓨전국악·버스킹 -->
+      <article class="mv-biz-card" data-region="경기" data-cats="공연·퍼포먼스" data-keywords="예시 한울 퓨전국악 퓨전 국악 버스킹 공연 퍼포먼스 경기 팀 섭외">
+        <div class="mv-biz-top">
+          <div class="mv-biz-logo sample" aria-hidden="true">예</div>
+          <div class="mv-biz-head">
+            <div class="mv-biz-name-row">
+              <h3 class="mv-biz-name">[예시] 한울 퓨전국악·버스킹</h3>
+              <span class="mv-sample-badge">[예시]</span>
+            </div>
+            <p class="mv-biz-meta">예시 업체 · 경기</p>
+          </div>
+        </div>
+        <p class="mv-biz-desc">퓨전국악·버스킹 공연팀 (화면 구성용 예시 업체입니다)</p>
+        <div class="mv-cat-row">
+          <span class="mv-cat">공연·퍼포먼스</span>
+        </div>
+        <div class="mv-badge-row">
+          <span class="mv-badge mv-badge-example">[예시]</span>
+          <span class="mv-badge mv-badge-example">국악·퓨전</span>
+          <span class="mv-badge mv-badge-example">버스킹</span>
+        </div>
+        <p class="mv-biz-memo">🎬 영상 링크: ※ 예시 카드 — 실제 팀 영상 링크 입력 시 연결</p>
+        <div class="mv-biz-foot">
+          <span>실제 업체 정보 아님</span>
+          <button type="button" class="mv-btn mv-btn-navy-outline" data-mv-contact="[예시] 한울 퓨전국악·버스킹" data-mv-contact-note="화면 구성용 예시 업체입니다">문의 남기기</button>
         </div>
       </article>
     </div>
@@ -1195,14 +1225,14 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=167b57bb"></script>
+<script src="data/listings.js?v=6da49494"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
   const MV_API = "";  // 양방향 시장 v2 — 독립 웹은 백엔드 없음(1분 요청서는 복사 방식)
-  const FESTIVALS_SRC = "data/festivals.js?v=01414500";
-  const AWARDS_SRC = "data/awards.js?v=2b09035e";
+  const FESTIVALS_SRC = "data/festivals.js?v=83eadc5b";
+  const AWARDS_SRC = "data/awards.js?v=37386ae1";
   const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "등록·매표", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
   const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "등록·매표", "장비·렌탈 공급", "입점·셀러", "기타"];
   const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
@@ -2686,7 +2716,7 @@
         mvLiveRow("📋", "실제 나라장터 입찰 <b>" + (c.g2b || "—") + "건</b>", "예시 " + c.sample + "건 포함 총 " + c.total + "건 · 공고 원문 링크") +
         mvLiveRow("🏆", "낙찰·협력 <b>" + (c.awards || "—") + "건</b>", "계약 체결 완료 · 계약 수행사 확정 행사") +
         mvLiveRow("📅", "월별 축제 <b>" + (c.fest || "—") + "건</b>", "2027 확정 + 매년 예정 · 12개월 · 17개 시도") +
-        mvLiveRow("🏢", "업체 명함 <b>2곳</b>", "1업체 1명함 · 검증 시범 1 · 화면 예시 1") +
+        mvLiveRow("🏢", "업체 명함 <b>3곳</b>", "1업체 1명함 · 검증 시범 1 · 화면 예시 2") +
       "</div>" +
       '<button type="button" class="mv-btn mv-btn-navy" data-mv-go="public">📋 입찰 ' + (c.g2b || "") + '건 보기</button>' +
       '<button type="button" class="mv-btn mv-btn-navy-outline" data-mv-go="awards">🏆 낙찰·협력 ' + (c.awards || "") + '건 보기</button>' +
@@ -2838,7 +2868,7 @@
       const filtered = !!q || mvDirState.region !== "전체" || mvDirState.cat !== "전체";
       cnt.innerHTML = filtered
         ? "조건에 맞는 업체 <strong>" + shown + "곳</strong>"
-        : '업체 <strong>2곳</strong> <span>검증 시범 1 · 화면 예시 1</span>';
+        : '업체 <strong>3곳</strong> <span>검증 시범 1 · 화면 예시 2</span>';
     }
   }
   function mvReadySheet(text, title, sub) {
@@ -2874,7 +2904,7 @@
   }
   function mvOpenRegisterSheet() {
     const regions = ["전국", "서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
-    const cats = ["무대·트러스", "음향", "조명", "LED", "중계", "등록·매표", "스태프", "기타"];
+    const cats = ["무대·트러스", "음향", "조명", "LED", "중계", "등록·매표", "공연·퍼포먼스", "스태프", "기타"];
     mvLastCopyText = "";
     const html =
       '<p class="mv-sheet-lead">0원 · 1단계 접수 → 검증 후 중앙 등재. 1업체 1명함으로 정리해 주최·기획 측에 보여 드립니다.</p>' +
@@ -2889,6 +2919,7 @@
         '<div class="field"><label class="label" for="mvRegRegion">지역</label><select class="select" id="mvRegRegion">' + regions.map((r) => '<option value="' + r + '">' + r + '</option>').join("") + '</select></div>' +
       '</div>' +
       '<div class="field"><label class="label" for="mvRegCat">주 분야</label><select class="select" id="mvRegCat">' + cats.map((c) => '<option value="' + c + '">' + c + '</option>').join("") + '</select></div>' +
+      '<div class="field"><label class="label" for="mvRegVideo">공연 영상·SNS 링크 <span class="label-sub">(선택, 1줄)</span></label><input class="input" id="mvRegVideo" type="text" placeholder="예: 유튜브·인스타그램·블로그 주소"></div>' +
       '<div class="field"><label class="label" for="mvRegContact">연락처 (전화 또는 이메일) *</label><input class="input" id="mvRegContact" type="text" placeholder="예: 010-0000-0000 또는 메일 주소"></div>' +
       '<p class="mv-err" id="mvRegErr" style="display:none;">업체명과 연락처를 적어 주세요.</p>' +
       '<button type="button" class="mv-btn mv-btn-amber" id="mvRegCopyBtn">신청서 만들기 · 복사</button>' +
@@ -2903,7 +2934,8 @@
     const ceo = ($("mvRegCeo") && $("mvRegCeo").value || "").trim();
     const region = ($("mvRegRegion") && $("mvRegRegion").value) || "";
     const cat = ($("mvRegCat") && $("mvRegCat").value) || "";
-    const text = "【큐 온 · 업체 명함 등록 신청 (무료 1단계)】\n- 업체명: " + name + "\n- 대표자: " + (ceo || "미정") + "\n- 지역: " + region + "\n- 주 분야: " + cat + "\n- 연락처: " + contact;
+    const video = ($("mvRegVideo") && $("mvRegVideo").value || "").trim();
+    const text = "【큐 온 · 업체 명함 등록 신청 (무료 1단계)】\n- 업체명: " + name + "\n- 대표자: " + (ceo || "미정") + "\n- 지역: " + region + "\n- 주 분야: " + cat + (video ? "\n- 공연 영상·SNS 링크: " + video : "") + "\n- 연락처: " + contact;
     mvLastCopyText = text;
     mvCopy(text, "신청서를 복사했어요 — 접수 창구로 보내 주세요");
     $("mvSheetBody").innerHTML = mvReadySheet(text, "신청서가 준비됐어요", "복사한 신청서를 접수 창구로 보내 주시면 검증(2단계) 후 중앙 등재를 안내해 드립니다.");
