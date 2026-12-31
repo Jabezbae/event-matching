@@ -1063,7 +1063,7 @@
           <option value="체험·레저">체험·레저</option>
         </select>
       </div>
-      <p class="mv-dir-count" id="mvDirCount">업체 <strong>12곳</strong> <span>등재·시범 8 · 화면 예시 4</span></p>
+      <p class="mv-dir-count" id="mvDirCount">업체 <strong>12곳</strong> <span>등재 8 · 화면 예시 4</span></p>
     </div>
 
     <div id="mvDirList">
@@ -1074,7 +1074,6 @@
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">주식회사 짜릿</h3>
-              <span class="mv-sample-badge">시범 카드</span>
             </div>
             <p class="mv-biz-meta">대표 장동재 · 서울 코엑스 / 세텍</p>
           </div>
@@ -1089,10 +1088,9 @@
           <span class="mv-badge mv-badge-designated">지정업체</span>
           <span class="mv-badge mv-badge-dev">직접 개발</span>
         </div>
-        <p class="mv-biz-memo">※ 공개 홈페이지 기준 시범 카드 · 실제 등재 전 확인 단계</p>
         <div class="mv-biz-foot">
           <span>전시·컨퍼런스 등록·매표</span>
-          <button type="button" class="mv-btn mv-btn-navy-outline" data-mv-contact="주식회사 짜릿" data-mv-contact-note="공개 홈페이지 기준 시범 카드">문의 남기기</button>
+          <button type="button" class="mv-btn mv-btn-navy-outline" data-mv-contact="주식회사 짜릿" data-mv-contact-note="등록 파트너 · 연락처는 문의 접수 후 안내합니다">문의 남기기</button>
         </div>
       </article>
 
@@ -3071,7 +3069,7 @@
         mvLiveRow("📋", "실제 나라장터 입찰 <b>" + (c.g2b || "—") + "건</b>", "예시 " + c.sample + "건 포함 총 " + c.total + "건 · 공고 원문 링크") +
         mvLiveRow("🏆", "낙찰·협력 <b>" + (c.awards || "—") + "건</b>", "계약 체결 완료 · 계약 수행사 확정 행사") +
         mvLiveRow("📅", "월별 축제 <b>" + (c.fest || "—") + "건</b>", "2027 확정 + 매년 예정 · 12개월 · 17개 시도") +
-        mvLiveRow("🏢", "업체 명함 <b>12곳</b>", "1업체 1명함 · 등재·시범 8 · 화면 예시 4") +
+        mvLiveRow("🏢", "업체 명함 <b>12곳</b>", "1업체 1명함 · 등재 8 · 화면 예시 4") +
       "</div>" +
       '<button type="button" class="mv-btn mv-btn-navy" data-mv-go="public">📋 입찰 ' + (c.g2b || "") + '건 보기</button>' +
       '<button type="button" class="mv-btn mv-btn-navy-outline" data-mv-go="awards">🏆 낙찰·협력 ' + (c.awards || "") + '건 보기</button>' +
@@ -3205,7 +3203,7 @@
     const input = $("mvDirSearch");
     const q = (input && input.value ? input.value : "").trim().toLowerCase();
     const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
-    // 정렬 규칙: 최우선 고정(data-pin="1" · 주식회사 짜릿) → 실제·검증·시범 명함(isSample 아님) → [예시] 카드(isSample)는 항상 맨 아래.
+    // 정렬 규칙: 최우선 고정(data-pin="1" · 주식회사 짜릿) → 실제·검증 명함(isSample 아님) → [예시] 카드(isSample)는 항상 맨 아래.
     const listBox = $("mvDirList");
     const isSample = (el) => el.getAttribute("data-sample") === "1";
     const isPin = (el) => el.getAttribute("data-pin") === "1";
@@ -3245,7 +3243,7 @@
       const filtered = !!q || mvDirState.region !== "전체" || mvDirState.cat !== "전체";
       cnt.innerHTML = filtered
         ? "조건에 맞는 업체 <strong>" + shown + "곳</strong>"
-        : '업체 <strong>12곳</strong> <span>등재·시범 8 · 화면 예시 4</span>';
+        : '업체 <strong>12곳</strong> <span>등재 8 · 화면 예시 4</span>';
     }
   }
   function mvReadySheet(text, title, sub) {
@@ -3813,7 +3811,7 @@ window.CUEON_DIRECTORY_API_BASE = 'https://cueon-directory-api.vercel.app';
     var st = (typeof mvDirState !== 'undefined') ? mvDirState : null;
     var filtered = !!q || (st && (st.region !== '전체' || st.cat !== '전체'));
     if (filtered) return; // 필터 중에는 기존 mvApplyDirFilter 가 개수를 표시한다
-    cnt.innerHTML = '업체 <strong>' + total + '곳</strong> <span>등재·시범 ' + (total - sample) + ' · 화면 예시 ' + sample + '</span>';
+    cnt.innerHTML = '업체 <strong>' + total + '곳</strong> <span>등재 ' + (total - sample) + ' · 화면 예시 ' + sample + '</span>';
   }
 
   // ── 목록 마운트: 기존 정적 카드(짜릿·파트너 7)·[예시]는 그대로 두고, API 카드를 그 사이에 끼운다 ──
