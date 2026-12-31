@@ -3255,14 +3255,6 @@
         : '업체 <strong>12곳</strong> <span>등재 8 · 화면 예시 4</span>';
     }
   }
-  function mvReadySheet(text, title, sub) {
-    return '<div class="mv-done-wrap"><div class="mv-done-mark amber" aria-hidden="true">📋</div>' +
-      '<p class="mv-done-title">' + mvEsc(title) + '</p>' +
-      '<p class="mv-done-sub">' + mvEsc(sub) + '</p></div>' +
-      '<textarea class="mv-copy-box" id="mvCopyBox" readonly>' + mvEsc(text) + '</textarea>' +
-      '<button type="button" class="mv-btn mv-btn-amber" data-mv-copy="last" data-mv-copy-msg="복사했어요 — 담당자에게 보내 주세요">다시 복사</button>' +
-      '<button type="button" class="mv-btn mv-btn-secondary" data-mv-close>닫기</button>';
-  }
   // ── 🏢 업체 명함 문의 보내기 (실제 접수 · 복사 흐름 없음) ──
   var MV_INQUIRY_API = "https://cueon-directory-api.vercel.app/api/inquiry";
   var MV_CUEON_WEB = "https://jabezbae.github.io/event-matching/";
@@ -3346,47 +3338,23 @@
     else showErr("문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.");
   }
   function mvOpenRegisterSheet() {
-    const regions = ["전국", "서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
-    const cats = ["무대·트러스", "무대 전식", "음향", "조명", "LED", "중계", "등록·매표", "공연·퍼포먼스", "발전차·발전기", "푸드트럭", "천막·텐트·가구", "전시·부스", "특수효과", "MC·진행·스태프", "경호·안전·의료", "촬영·사진·영상", "체험·레저", "기타"];
     mvLastCopyText = "";
-    const html =
-      '<p class="mv-sheet-lead">1단계 접수 → 검증 후 중앙 등재. 1업체 1명함으로 정리해 주최·기획 측에 보여 드립니다.</p>' +
-      '<ol class="mv-step-list">' +
-        '<li><b>1단계 · 접수</b><span>아래 내용을 적어 [신청서 복사]로 복사한 뒤 큐 온 담당자에게 보내 주세요.</span></li>' +
-        '<li><b>2단계 · 검증</b><span>공개 홈페이지·사업자 정보와 실제 수행 범위를 대조합니다.</span></li>' +
-        '<li><b>3단계 · 중앙 등재</b><span>검증 배지를 붙여 큐 온 업체 명함 디렉터리에 올립니다.</span></li>' +
-      '</ol>' +
-      '<div class="field"><label class="label" for="mvRegName">업체명 *</label><input class="input" id="mvRegName" type="text" autocomplete="organization" placeholder="예: OO이벤트"></div>' +
-      '<div class="two-col">' +
-        '<div class="field"><label class="label" for="mvRegCeo">대표자</label><input class="input" id="mvRegCeo" type="text" autocomplete="name" placeholder="성함"></div>' +
-        '<div class="field"><label class="label" for="mvRegRegion">지역</label><select class="select" id="mvRegRegion">' + regions.map((r) => '<option value="' + r + '">' + r + '</option>').join("") + '</select></div>' +
-      '</div>' +
-      '<div class="field"><label class="label" for="mvRegCat">주 분야</label><select class="select" id="mvRegCat">' + cats.map((c) => '<option value="' + c + '">' + c + '</option>').join("") + '</select></div>' +
-      '<div class="field"><label class="label" for="mvRegVideo">홈페이지·영상·SNS 링크 <span class="label-sub">(선택, 1줄)</span></label><input class="input" id="mvRegVideo" type="text" placeholder="예: 홈페이지·유튜브·인스타그램 주소"></div>' +
-      '<div class="field"><label class="label" for="mvRegContact">연락처 (전화 또는 이메일) *</label><input class="input" id="mvRegContact" type="text" placeholder="예: 전화번호 또는 메일 주소"></div>' +
-      '<p class="mv-err" id="mvRegErr" style="display:none;">업체명과 연락처를 적어 주세요.</p>' +
-      '<button type="button" class="mv-btn mv-btn-amber" id="mvRegCopyBtn">신청서 만들기 · 복사</button>' +
-      '<p class="mv-note">복사한 신청서를 담당자에게 보내 주시면 확인 후 등재 안내를 드립니다.</p>';
-    mvOpenSheet("+ 명함 등록 신청", html);
-    // 분야 필터를 고른 상태에서 열면 그 분야를 주 분야로 미리 선택해 둔다.
-    if (mvDirState.cat && mvDirState.cat !== "전체") {
-      const sel = $("mvRegCat");
-      if (sel && Array.from(sel.options).some((o) => o.value === mvDirState.cat)) sel.value = mvDirState.cat;
+    // 독립 웹: 실시간 자율 등록 시트(CueonDirectory) — 사업자 확인 포함
+    if (window.CueonDirectory && window.CueonDirectory.__installed && window.CueonDirectory.openRegisterSheet) {
+      window.CueonDirectory.openRegisterSheet();
+      return;
     }
-  }
-  function mvSubmitRegister() {
-    const name = ($("mvRegName") && $("mvRegName").value || "").trim();
-    const contact = ($("mvRegContact") && $("mvRegContact").value || "").trim();
-    const err = $("mvRegErr");
-    if (!name || !contact) { if (err) err.style.display = "block"; return; }
-    const ceo = ($("mvRegCeo") && $("mvRegCeo").value || "").trim();
-    const region = ($("mvRegRegion") && $("mvRegRegion").value) || "";
-    const cat = ($("mvRegCat") && $("mvRegCat").value) || "";
-    const video = ($("mvRegVideo") && $("mvRegVideo").value || "").trim();
-    const text = "【큐 온 · 업체 명함 등록 신청 (1단계)】\n- 업체명: " + name + "\n- 대표자: " + (ceo || "미정") + "\n- 지역: " + region + "\n- 주 분야: " + cat + (video ? "\n- 홈페이지·영상·SNS 링크: " + video : "") + "\n- 연락처: " + contact;
-    mvLastCopyText = text;
-    mvCopy(text, "신청서를 복사했어요 — 담당자에게 보내 주세요");
-    $("mvSheetBody").innerHTML = mvReadySheet(text, "신청서가 준비됐어요", "복사한 신청서를 담당자에게 보내 주시면 검증(2단계) 후 중앙 등재를 안내해 드립니다.");
+    // 미니앱 WebView 샌드박스: 실시간 명함 등록은 웹 버전에서만 가능하므로
+    // '문의 남기기'와 같은 방식(주소 복사 버튼 + 주소 박스 + 인라인 확인 문구)으로 안내한다. 동적 <a> 0개.
+    const miniHtml =
+      '<div class="mv-done-wrap"><div class="mv-done-mark amber" aria-hidden="true">📇</div>' +
+      '<p class="mv-done-title">실시간 명함 등록은 웹 버전에서</p>' +
+      '<p class="mv-done-sub">실시간 명함 등록(사업자 확인 포함)은 웹 버전에서 바로 이용하실 수 있어요. 아래 버튼으로 주소를 복사해 인터넷 브라우저 주소창에 붙여넣어 열어 주세요.</p></div>' +
+      '<button type="button" class="mv-btn mv-btn-amber" id="mvCopyWebBtn" data-mv-copy-url="' + mvEsc(MV_CUEON_WEB) + '">웹 주소 복사 (브라우저에서 등록)</button>' +
+      '<code class="mv-url-box" id="mvWebUrlBox">' + mvEsc(MV_CUEON_WEB) + '</code>' +
+      '<p class="mv-url-ok" id="mvCopyWebMsg" role="status" aria-live="polite" hidden></p>' +
+      '<button type="button" class="mv-btn mv-btn-secondary" data-mv-close>닫기</button>';
+    mvOpenSheet("+ 명함 등록 신청", miniHtml);
   }
 
   function initMarketUi() {
@@ -3396,13 +3364,7 @@
     on("mvLiveBtn", "click", mvOpenLiveSheet);
     on("mvReqBackBtn", "click", mvCloseView);
     on("mvDirBackBtn", "click", mvCloseView);
-    on("mvDirRegBtn", "click", () => {
-      if (window.CueonDirectory && window.CueonDirectory.__installed && window.CueonDirectory.openRegisterSheet) {
-        window.CueonDirectory.openRegisterSheet();
-        return;
-      }
-      mvOpenRegisterSheet();
-    });
+    on("mvDirRegBtn", "click", () => { mvOpenRegisterSheet(); });
     on("mvSheetClose", "click", mvCloseSheet);
     on("mvBackdrop", "click", (e) => { if (e.target === $("mvBackdrop")) mvCloseSheet(); });
     document.addEventListener("keydown", (e) => {
@@ -3474,12 +3436,9 @@
         }
         const ctBtn = t.closest("#mvCtSendBtn");
         if (ctBtn) { mvSubmitContact(ctBtn); return; }
-        const rgBtn = t.closest("#mvRegCopyBtn");
-        if (rgBtn) { mvSubmitRegister(); return; }
       });
       body.addEventListener("input", () => {
         const e1 = $("mvCtErr"); if (e1) e1.style.display = "none";
-        const e2 = $("mvRegErr"); if (e2) e2.style.display = "none";
       });
     }
 
@@ -3816,7 +3775,7 @@ window.CUEON_DIRECTORY_API_BASE = 'https://cueon-directory-api.vercel.app';
     article.setAttribute('data-cats', card.category || '기타');
     if (Number(card.pin_order) === 1) article.setAttribute('data-pin', '1');
     article.setAttribute('data-keywords', [
-      card.business_name, card.summary, card.region, card.category,
+      card.business_name, card.ceo_name || '', card.summary, card.region, card.category,
       (card.badges || []).join(' '), card.public_url || ''
     ].join(' '));
 
@@ -3837,7 +3796,16 @@ window.CUEON_DIRECTORY_API_BASE = 'https://cueon-directory-api.vercel.app';
       : '사업자등록번호 미입력 · 프리랜서·공연팀');
     nameRow.appendChild(badge);
     head.appendChild(nameRow);
-    head.appendChild(el('p', 'mv-biz-meta', (card.region || '') + ' · ' + (card.category || '')));
+    var ceo = String(card.ceo_name || '').trim();
+    var ceoPrefix = '';
+    if (ceo && !/[<>]/.test(ceo)) {
+      // 직함이 이미 들어 있으면 그대로, 이름만 있으면 '대표 ○○○' 로 (정적 등재 파트너 메타 형식과 동일)
+      ceoPrefix = /^(대표|본부장|스쿨장|교관|원장|소장|팀장|이사|실장|국장|회장|사무국장|센터장|지부장|파트장)\s/.test(ceo)
+        ? ceo
+        : '대표 ' + ceo;
+      ceoPrefix += ' · ';
+    }
+    head.appendChild(el('p', 'mv-biz-meta', ceoPrefix + (card.region || '') + ' · ' + (card.category || '')));
     top.appendChild(head);
     article.appendChild(top);
 
