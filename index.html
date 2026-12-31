@@ -550,8 +550,17 @@
   .mv-biz-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 13px; box-shadow: var(--shadow); margin-bottom: 10px; }
   .mv-biz-card[hidden] { display: none; }
   .mv-biz-top { display: flex; gap: 10px; align-items: flex-start; }
-  .mv-biz-logo { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 18px; font-weight: 900; flex: 0 0 auto; color: #fff; line-height: 1; background: linear-gradient(140deg, #d97706, #f59e0b); }
-  .mv-biz-logo.sample { background: var(--card-2); color: var(--muted); border: 1px dashed var(--line); }
+  /* 🏢 업체 명함 아바타 — 분야를 0.5초에 구분하는 아이콘 + 분야 컬러 팔레트 */
+  .mv-biz-logo { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 23px; font-weight: 900; flex: 0 0 auto; line-height: 1; background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+  .mv-biz-logo.c-ticket { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+  .mv-biz-logo.c-power { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .mv-biz-logo.c-fire { background: #fee2e2; color: #c2410c; border-color: #fecaca; }
+  .mv-biz-logo.c-drum { background: #f3e8ff; color: #7e22ce; border-color: #e9d5ff; }
+  .mv-biz-logo.c-light { background: #fef9c3; color: #a16207; border-color: #fef08a; }
+  .mv-biz-logo.c-expo { background: #ccfbf1; color: #0f766e; border-color: #99f6e4; }
+  .mv-biz-logo.c-drone { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .mv-biz-logo.c-leisure { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+  .mv-biz-logo.sample { background: #f1f5f9; color: var(--muted); border: 1px dashed var(--line); }
   .mv-biz-head { min-width: 0; flex: 1; }
   .mv-biz-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .mv-biz-name { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
@@ -985,7 +994,7 @@
       <!-- 최우선 고정 1 · 주식회사 짜릿 (data-pin="1") -->
       <article class="mv-biz-card" data-pin="1" data-region="서울" data-cats="등록·매표" data-keywords="짜릿 zzarit 장동재 서울 코엑스 세텍 2027 지정업체 등록 매표 등록·매표 qr 체크인 키오스크 발권 직접 개발">
         <div class="mv-biz-top">
-          <div class="mv-biz-logo" aria-hidden="true">Z</div>
+          <div class="mv-biz-logo c-ticket" aria-hidden="true" title="등록·매표">🎫</div>
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">주식회사 짜릿</h3>
@@ -1014,7 +1023,7 @@
       <!-- 등록 파트너 1 · 대호발전기 -->
       <article class="mv-biz-card" data-region="울산" data-cats="발전차·발전기" data-keywords="대호발전기 발전차 발전기 전기 분전반 분전함 케이블 10kW 3200kW 주문제작 설치 방송 콘서트 행사 울산 남구 발전차·발전기">
         <div class="mv-biz-top">
-          <div class="mv-biz-logo" aria-hidden="true">대</div>
+          <div class="mv-biz-logo c-power" aria-hidden="true" title="발전차·발전기">⚡</div>
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">대호발전기</h3>
@@ -1040,7 +1049,7 @@
       <!-- 등록 파트너 2 · FIREALBUM -->
       <article class="mv-biz-card" data-region="서울" data-cats="공연·퍼포먼스" data-keywords="FIREALBUM 파이어앨범 불 퍼포먼스 fire performance team 파이어쇼 공연 퍼포먼스 서울 광진구 firealbum.co.kr">
         <div class="mv-biz-top">
-          <div class="mv-biz-logo" aria-hidden="true">F</div>
+          <div class="mv-biz-logo c-fire" aria-hidden="true" title="공연·퍼포먼스">🔥</div>
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">FIREALBUM</h3>
@@ -1065,7 +1074,7 @@
       <!-- 등록 파트너 3 · Dem Lucky (뎀 럭키) -->
       <article class="mv-biz-card" data-region="전국" data-cats="공연·퍼포먼스" data-keywords="Dem Lucky 뎀 럭키 아프리카 음악 버스킹 공연 팀 NANJI GROOVE KETAKE 전국 출장 ig @dem_lucky yt Dem Lucky 공연·퍼포먼스">
         <div class="mv-biz-top">
-          <div class="mv-biz-logo" aria-hidden="true">D</div>
+          <div class="mv-biz-logo c-drum" aria-hidden="true" title="공연·퍼포먼스">🥁</div>
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">Dem Lucky (뎀 럭키)</h3>
@@ -1091,7 +1100,7 @@
       <!-- 등록 파트너 4 · 빛소리 -->
       <article class="mv-biz-card" data-region="충북" data-cats="조명" data-keywords="빛소리 방송조명 이벤트조명 조명 충북 청주">
         <div class="mv-biz-top">
-          <div class="mv-biz-logo" aria-hidden="true">빛</div>
+          <div class="mv-biz-logo c-light" aria-hidden="true" title="조명">💡</div>
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">빛소리</h3>
@@ -1117,7 +1126,7 @@
       <!-- 등록 파트너 5 · (주)오피코리아 (OPCOREA) -->
       <article class="mv-biz-card" data-region="서울,대전" data-cats="전시·부스" data-keywords="오피코리아 OPCOREA opcorea.com MICE 국제회의 전시 컨벤션 이벤트 프로모션 서울 마포 대전 중구 전시·부스">
         <div class="mv-biz-top">
-          <div class="mv-biz-logo" aria-hidden="true">O</div>
+          <div class="mv-biz-logo c-expo" aria-hidden="true" title="전시·부스">🎪</div>
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">(주)오피코리아 (OPCOREA)</h3>
@@ -1143,7 +1152,7 @@
       <!-- 등록 파트너 6 · 드론천국교육원 -->
       <article class="mv-biz-card" data-region="충남" data-cats="촬영·사진·영상" data-keywords="드론천국교육원 드론 XAG 공식인증대리점 드론 교육 장비 충남 홍성 항공 촬영·사진·영상">
         <div class="mv-biz-top">
-          <div class="mv-biz-logo" aria-hidden="true">천</div>
+          <div class="mv-biz-logo c-drone" aria-hidden="true" title="촬영·사진·영상">🚁</div>
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">드론천국교육원</h3>
@@ -1169,7 +1178,7 @@
       <!-- 등록 파트너 7 · 드림레저스쿨 -->
       <article class="mv-biz-card" data-region="충북,울산" data-cats="기타,체험·레저" data-keywords="드림레저스쿨 체험 레저 패러글라이딩 스쿨 행사 체험 프로그램 충북 단양 울산 울주">
         <div class="mv-biz-top">
-          <div class="mv-biz-logo" aria-hidden="true">레</div>
+          <div class="mv-biz-logo c-leisure" aria-hidden="true" title="체험·레저">🪂</div>
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">드림레저스쿨</h3>
@@ -1194,7 +1203,7 @@
       <!-- 화면 예시 · 한빛사운드 -->
       <article class="mv-biz-card" data-sample="1" data-region="경기" data-cats="음향" data-keywords="예시 한빛사운드 한빛 사운드 경기 라인어레이 디지털 콘솔 음향">
         <div class="mv-biz-top">
-          <div class="mv-biz-logo sample" aria-hidden="true">예</div>
+          <div class="mv-biz-logo sample" aria-hidden="true" title="음향">🔊</div>
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">[예시] 한빛사운드</h3>
@@ -1220,7 +1229,7 @@
       <!-- 화면 예시 · 한울 퓨전국악·버스킹 -->
       <article class="mv-biz-card" data-sample="1" data-region="경기" data-cats="공연·퍼포먼스" data-keywords="예시 한울 퓨전국악 퓨전 국악 버스킹 공연 퍼포먼스 경기 팀 섭외">
         <div class="mv-biz-top">
-          <div class="mv-biz-logo sample" aria-hidden="true">예</div>
+          <div class="mv-biz-logo sample" aria-hidden="true" title="공연·퍼포먼스">🎤</div>
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">[예시] 한울 퓨전국악·버스킹</h3>
@@ -1248,7 +1257,7 @@
       <!-- 화면 예시 · 한강발전차 -->
       <article class="mv-biz-card" data-sample="1" data-region="서울" data-cats="발전차·발전기" data-keywords="예시 한강발전차 한강 발전차 발전기 전기 분전반 분전함 케이블 서울 야외 행사 전력">
         <div class="mv-biz-top">
-          <div class="mv-biz-logo sample" aria-hidden="true">예</div>
+          <div class="mv-biz-logo sample" aria-hidden="true" title="발전차·발전기">⚡</div>
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">[예시] 한강발전차</h3>
@@ -1274,7 +1283,7 @@
       <!-- 화면 예시 · 별밤 푸드트럭 -->
       <article class="mv-biz-card" data-sample="1" data-region="대전" data-cats="푸드트럭" data-keywords="예시 별밤 푸드트럭 푸드트럭 커피 디저트 케이터링 간식차 대전 축제 입점">
         <div class="mv-biz-top">
-          <div class="mv-biz-logo sample" aria-hidden="true">예</div>
+          <div class="mv-biz-logo sample" aria-hidden="true" title="푸드트럭">🚚</div>
           <div class="mv-biz-head">
             <div class="mv-biz-name-row">
               <h3 class="mv-biz-name">[예시] 별밤 푸드트럭</h3>
@@ -1495,14 +1504,14 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=bb689587"></script>
+<script src="data/listings.js?v=ba861a4a"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
   const MV_API = "";  // 양방향 시장 v2 — 독립 웹은 백엔드 없음(1분 요청서는 복사 방식)
-  const FESTIVALS_SRC = "data/festivals.js?v=7310b78a";
-  const AWARDS_SRC = "data/awards.js?v=63546e46";
+  const FESTIVALS_SRC = "data/festivals.js?v=6539b74b";
+  const AWARDS_SRC = "data/awards.js?v=eb765875";
   const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "무대·트러스", "LED(영상)", "중계", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "등록·매표", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "악기·백라인 세팅/철수", "기타"];
   const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "LED·영상감독", "중계감독(PD·TD)", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "악기·백라인", "경호·안전·주차", "등록·매표", "장비·렌탈 공급", "입점·셀러", "기타"];
   const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
