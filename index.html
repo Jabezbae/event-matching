@@ -56,6 +56,8 @@
     --public-weak: #f5f3ff;
     --private: #0f766e;
     --private-weak: #ccfbf1;
+    --broadcast: #be185d;
+    --broadcast-weak: #fce7f3;
     --sky: #0369a1;
     --sky-weak: #e0f2fe;
     --hero-a: #0f172a;
@@ -82,6 +84,8 @@
       --public-weak: rgba(139, 92, 246, 0.18);
       --private: #5eead4;
       --private-weak: rgba(20, 184, 166, 0.16);
+      --broadcast: #f472b6;
+      --broadcast-weak: rgba(236, 72, 153, 0.18);
       --sky: #7dd3fc;
       --sky-weak: rgba(14, 165, 233, 0.16);
       --hero-a: #020617;
@@ -163,6 +167,34 @@
   .chip.active { background: var(--primary-weak); color: var(--primary); border-color: var(--primary); }
   .chip.hot { color: var(--danger); border-color: var(--danger); font-weight: 800; }
   .chip.hot.active { background: var(--danger-weak); color: var(--danger); border-color: var(--danger); }
+  /* 입찰 하위 3갈래 필터 — 전체 · 나라장터 · 자체·민간 · 방송사 (390px 4열 고정, 터치 44px) */
+  .bid-filter {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px; margin-top: 7px; min-width: 0;
+  }
+  .bid-chip {
+    min-width: 0; min-height: 44px; padding: 0 3px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--card-2); color: var(--muted);
+    font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    white-space: nowrap; overflow: hidden;
+  }
+  .bid-chip .bid-n {
+    flex: 0 0 auto; min-width: 17px; padding: 1px 4px; border-radius: 999px;
+    background: var(--line); color: var(--muted); font-size: 10.5px; font-weight: 800; line-height: 1.35;
+  }
+  .bid-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .bid-chip.active .bid-n { background: rgba(255, 255, 255, 0.24); color: #fff; }
+  .bid-chip[data-bid="g2b"].active { background: var(--public); border-color: var(--public); }
+  .bid-chip[data-bid="private"].active { background: var(--private); border-color: var(--private); }
+  .bid-chip[data-bid="broadcast"].active { background: var(--broadcast); border-color: var(--broadcast); }
+  @media (max-width: 359px) {
+    .bid-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .bid-cta { display: none; flex-direction: column; gap: 6px; }
+  .bid-cta.show { display: flex; }
+  .bid-cta-hint { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .empty.bid-empty { padding: 22px 14px; }
   .hint-txt { font-size: 11px; color: var(--muted); }
   .label-sub { font-weight: 600; color: var(--muted); font-size: 11px; }
   .field-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -232,6 +264,7 @@
   .tag.talent { background: var(--ok-weak); color: var(--ok); }
   .tag.public { background: var(--public-weak); color: var(--public); }
   .tag.private { background: var(--private-weak); color: var(--private); }
+  .tag.broadcast { background: var(--broadcast-weak); color: var(--broadcast); }
   .tag.turnkey { background: var(--accent-weak); color: var(--accent); }
   .tag.equip { background: #e0f2fe; color: #0369a1; }
   .tag.food { background: #ffedd5; color: #c2410c; }
@@ -863,6 +896,12 @@
       <input type="search" class="input" id="searchInput" placeholder="지역·역할·콘솔·장소명 검색" aria-label="검색">
       <button type="button" class="chip hot search-chip" id="urgentChip" aria-pressed="false">급구</button>
       <button type="button" class="chip search-chip" id="dateBtn" aria-pressed="false" aria-controls="dateSection">📅 날짜</button>
+    </div>
+    <div class="bid-filter" id="bidSubFilter" role="group" aria-label="입찰 구분" style="display:none;">
+      <button type="button" class="bid-chip active" data-bid="all" aria-pressed="true">전체 <span class="bid-n" id="bidNAll">0</span></button>
+      <button type="button" class="bid-chip" data-bid="g2b" aria-pressed="false">나라장터 <span class="bid-n" id="bidNG2b">0</span></button>
+      <button type="button" class="bid-chip" data-bid="private" aria-pressed="false">자체·민간 <span class="bid-n" id="bidNPrivate">0</span></button>
+      <button type="button" class="bid-chip" data-bid="broadcast" aria-pressed="false">방송사 <span class="bid-n" id="bidNBroadcast">0</span></button>
     </div>
   </section>
 
@@ -1607,7 +1646,7 @@
   </section>
 
   <footer class="notice-bar">
-    • <strong>입찰 정보 구분:</strong> <strong>나라장터</strong>는 지자체·공공기관의 공식 공개 공고(계약·투찰은 나라장터 절차), <strong>자체 발주·민간 입찰</strong>은 나라장터 외 지자체·재단·대학·기업·기획사의 직접 발주·견적 요청(RFQ)입니다. 금액·마감·자격은 원문 공고에서 최종 확인하세요.<br>
+    • <strong>입찰 정보 구분:</strong> <strong>나라장터</strong>는 지자체·공공기관의 공식 공개 공고(계약·투찰은 나라장터 절차), <strong>자체 발주·민간 입찰</strong>은 나라장터 외 지자체·재단·대학·기업·기획사의 직접 발주·견적 요청(RFQ), <strong>방송사</strong>는 지상파·방송사 계열사의 협력업체·장비 임대차 모집 공고입니다. 금액·마감·자격은 원문 공고에서 최종 확인하세요.<br>
     • <strong>원천징수 2.2% (2027년~):</strong> 지급일 기준 2027년 1월 1일부터 일반 인적용역 사업소득 원천징수세율(지방소득세 포함)이 3.3%에서 <strong>2.2%</strong>로 인하됩니다(소득세법 개정, 법률 제22151호).<br>
     • <strong>개인정보 보호:</strong> 이 페이지는 공개 정보 열람과 접수 기능을 제공하며, 입력하신 연락처는 담당자 확인·전달 목적으로만 쓰이고 공개되지 않습니다.<br>
     • <strong>접수 안내:</strong> 글 등록·지원·문의는 이 페이지에서 바로 접수할 수 있고, 담당자 확인 후 게시·전달됩니다. 피클 앱에서는 더 편하게 쓸 수 있습니다.<br>
@@ -1708,7 +1747,12 @@
     <div class="detail-box" id="dSummary"></div>
     <div id="dOfficialWrap" style="display:none;">
       <div class="badges" id="dDomainBadge" style="margin-bottom:6px;"></div>
-      <a class="btn btn-secondary btn-block" id="dOfficialLink" href="https://www.g2b.go.kr/" target="_blank" rel="noopener">공식 공고 원문 열기 ↗</a>
+      <a class="btn btn-secondary btn-block" id="dOfficialLink" href="https://www.g2b.go.kr/" target="_blank" rel="noopener">원문 보기 ↗</a>
+    </div>
+
+    <div class="bid-cta" id="dBidCta">
+      <p class="bid-cta-hint">이 입찰을 준비하거나 수주했다면, 이 현장에 필요한 크루·장비를 바로 구인할 수 있어요.</p>
+      <button type="button" class="btn btn-amber btn-block" id="dCrewBtn">이 현장 크루·장비 구인 올리기</button>
     </div>
 
     <button type="button" class="btn btn-secondary btn-block" id="copyDetailLinkBtn">🔗 이 글 링크 복사</button>
@@ -1850,9 +1894,10 @@
       • <b>푸드트럭</b>: 이동용 음식점 <b>영업신고증·보건증</b> 보유 및 전기·가스(발전차) 지원 여부 필수 확인</span>
     </div>
     <div class="guide-row">
-      <strong>입찰 정보 구분 — 나라장터 vs 자체 발주·민간 입찰</strong>
+      <strong>입찰 정보 구분 — 나라장터 vs 자체 발주·민간 입찰 vs 방송사</strong>
       <span><b>나라장터</b>: 지자체·공공기관이 나라장터에 올린 공식 공고 — 계약·투찰은 반드시 나라장터 절차로 진행합니다.<br>
-      <b>자체 발주·민간 입찰</b>: 나라장터 외 지자체·재단·대학·기업·기획사의 직접 발주·견적 요청(RFQ) — 발주처 자체 절차로 진행합니다.</span>
+      <b>자체 발주·민간 입찰</b>: 나라장터 외 지자체·재단·대학·기업·기획사의 직접 발주·견적 요청(RFQ) — 발주처 자체 절차로 진행합니다.<br>
+      <b>방송사</b>: 지상파·방송사 계열사가 공고하는 협력업체·장비(트러스·레이어·특수효과 등) 모집 공고 — 접수·선정은 방송사 공식 절차로 진행합니다.</span>
     </div>
     <div class="guide-row">
       <strong>개인정보 보호 안내</strong>
@@ -2178,6 +2223,7 @@
     teamOnly: false,
     urgentOnly: false,
     payFilter: "전체",
+    bidFilter: "all",
     activeId: null
   };
 
@@ -2377,6 +2423,7 @@
     state.sort = "urgent"; state.q = "";
     state.hideClosed = false; state.urgentOnly = false; state.payFilter = "전체";
     state.teamOnly = false;
+    state.bidFilter = "all";
     $("searchInput").value = "";
     $("urgentChip").classList.remove("active"); $("urgentChip").setAttribute("aria-pressed", "false");
     if (view === "team") { state.kind = "recruit"; state.teamOnly = true; activateKindTab("recruit"); }
@@ -2524,6 +2571,7 @@
     const q = state.q.trim().toLowerCase();
     const list = (board.listings || []).filter((p) => {
       if (state.kind !== "all" && p.kind !== state.kind) return false;
+      if (state.kind === "public" && state.bidFilter !== "all" && bidBucket(p) !== state.bidFilter) return false;
       if (state.cat !== "전체" && catOf(p) !== state.cat) return false;
       if (state.level !== "전체" && roleOf(p) !== state.level) return false;
       if (state.sido !== "전체" && !regionMatchesSido(p.region, state.sido)) return false;
@@ -2558,9 +2606,51 @@
     }
   }
 
+  // 방송사 협력업체·장비 모집 공고 — source='broadcast' 또는 bid_channel='broadcast'
+  function isBroadcastBid(p) {
+    return !!p && p.kind === "public" && (p.source === "broadcast" || p.bid_channel === "broadcast");
+  }
   // 나라장터 공공입찰 공고(source='g2b'·예시) vs 사용자가 올린 '자체 발주·민간 입찰'(source='ssot' 등) 배지 구분
   function isPrivateBid(p) {
-    return !!p && p.kind === "public" && !p.is_sample && p.source !== "g2b";
+    return !!p && p.kind === "public" && !p.is_sample && p.source !== "g2b" && !isBroadcastBid(p);
+  }
+  // 입찰 3갈래 구분 — 나라장터(g2b·공개공고 예시) / 자체·민간(isPrivateBid) / 방송사
+  function bidBucket(p) {
+    if (!p || p.kind !== "public") return "";
+    if (isBroadcastBid(p)) return "broadcast";
+    if (isPrivateBid(p)) return "private";
+    return "g2b";
+  }
+  const BID_BUCKET_LABEL = { g2b: "나라장터", private: "자체·민간", broadcast: "방송사" };
+  const BID_BUCKET_EMPTY = {
+    g2b: "표시할 나라장터 공공입찰 공고가 없습니다.",
+    private: "등록된 자체·민간 입찰 공고가 없습니다. 첫 발주 공고를 올려 보세요.",
+    broadcast: "등록된 방송사 협력사·장비 모집 공고가 없습니다. 순차 업데이트됩니다."
+  };
+  function bidCounts() {
+    const c = { all: 0, g2b: 0, private: 0, broadcast: 0 };
+    (board.listings || []).forEach((p) => {
+      if (!p || p.kind !== "public") return;
+      const b = bidBucket(p);
+      if (c[b] !== undefined) c[b]++;
+      c.all++;
+    });
+    return c;
+  }
+  function renderBidChips() {
+    const wrap = $("bidSubFilter");
+    if (!wrap) return;
+    const c = bidCounts();
+    const ids = { all: "bidNAll", g2b: "bidNG2b", private: "bidNPrivate", broadcast: "bidNBroadcast" };
+    Object.keys(ids).forEach((k) => { const n = $(ids[k]); if (n) n.textContent = c[k]; });
+    wrap.querySelectorAll(".bid-chip").forEach((b) => {
+      const on = b.dataset.bid === state.bidFilter;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function hasNonBidFilters() {
+    return !!(state.q.trim() || state.cat !== "전체" || state.level !== "전체" || state.sido !== "전체" || state.hideClosed || state.teamOnly || state.urgentOnly || state.payFilter !== "전체");
   }
 
   function cardBadges(p, badges) {
@@ -2569,7 +2659,10 @@
     if (p.is_sample) badges.appendChild(el("span", "tag sample", "예시"));
     if (p.kind === "equip") badges.appendChild(el("span", "tag equip", "장비·부대시설"));
     else if (p.kind === "food") badges.appendChild(el("span", "tag food", "푸드트럭·입점"));
-    else if (p.kind === "public") badges.appendChild(el("span", isPrivateBid(p) ? "tag private" : "tag public", isPrivateBid(p) ? "자체·민간 입찰" : "나라장터"));
+    else if (p.kind === "public") {
+      if (isBroadcastBid(p)) badges.appendChild(el("span", "tag broadcast", "방송사"));
+      else badges.appendChild(el("span", isPrivateBid(p) ? "tag private" : "tag public", isPrivateBid(p) ? "자체·민간 입찰" : "나라장터"));
+    }
   }
 
   function makeListingCard(p) {
@@ -2627,11 +2720,13 @@
     const all = (board.listings || []).length;
     const counts = (board.meta && board.meta.counts) || {};
     $("resultCount").textContent = rows.length;
+    renderBidChips();
     $("resultSummary").textContent = rows.length === all
       ? "· 전체 " + all + "건 (나라장터 공고 " + (counts.g2b || 0) + " · 예시 " + (counts.sample || 0) + ")" + (ssotListingCount ? " · 신규 게시 " + ssotListingCount + "건" : "")
       : "· 전체 " + all + "건 중";
     if (!rows.length) {
-      grid.appendChild(el("div", "empty", "검색어와 맞는 글이 없어요. 다른 검색어로 찾아보세요."));
+      const bucketMsg = (state.kind === "public" && state.bidFilter !== "all" && !hasNonBidFilters()) ? BID_BUCKET_EMPTY[state.bidFilter] : "";
+      grid.appendChild(el("div", bucketMsg ? "empty bid-empty" : "empty", bucketMsg || "검색어와 맞는 글이 없어요. 다른 검색어로 찾아보세요."));
       return;
     }
     rows.forEach((p) => grid.appendChild(makeListingCard(p)));
@@ -2740,9 +2835,10 @@
 
     $("dSummary").textContent = p.summary || "등록된 상세 설명이 없습니다.";
 
-    if (p.official_url && /^https?:\/\//.test(p.official_url)) {
+    const srcUrl = p.source_url || p.official_url || "";
+    if (srcUrl && /^https?:\/\//.test(srcUrl)) {
       $("dOfficialWrap").style.display = "block";
-      $("dOfficialLink").href = p.official_url;
+      $("dOfficialLink").href = srcUrl;
       const db = $("dDomainBadge");
       db.textContent = "";
       if (p.is_official_domain) {
@@ -2754,14 +2850,20 @@
       $("dOfficialWrap").style.display = "none";
     }
 
+    // 입찰 글 상세 전용 CTA — 현장 크루·장비 구인 글로 이어주는 버튼
+    const bidCta = $("dBidCta");
+    if (bidCta) bidCta.classList.toggle("show", p.kind === "public");
+
     const isClosed = p.status !== "open";
     $("dClosedNote").style.display = isClosed ? "block" : "none";
 
     if (p.kind === "public") {
       $("dAppTitle").textContent = "이 공고에 참여·협업하기";
-      $("dAppDesc").textContent = isPrivateBid(p)
-        ? "발주처의 자체 발주·민간 입찰(RFQ) 공고입니다. 계약·입찰은 나라장터가 아닌 발주처 자체 절차로 진행되며, 이 글의 문의·지원은 이 페이지에서 바로 남길 수 있어요."
-        : "나라장터 공공입찰 공고입니다. 계약·투찰은 반드시 나라장터 공식 절차로 진행합니다. 이 공고의 파트너·인력 탐색이나 컨소시엄 논의를 이 페이지에서 바로 남길 수 있어요.";
+      $("dAppDesc").textContent = isBroadcastBid(p)
+        ? "방송사 협력업체·장비 모집 공고입니다. 접수·선정은 방송사·발주처의 공식 절차로 진행되며, 이 공고의 파트너·인력 탐색이나 컨소시엄 논의를 이 페이지에서 바로 남길 수 있어요."
+        : (isPrivateBid(p)
+          ? "발주처의 자체 발주·민간 입찰(RFQ) 공고입니다. 계약·입찰은 나라장터가 아닌 발주처 자체 절차로 진행되며, 이 글의 문의·지원은 이 페이지에서 바로 남길 수 있어요."
+          : "나라장터 공공입찰 공고입니다. 계약·투찰은 반드시 나라장터 공식 절차로 진행합니다. 이 공고의 파트너·인력 탐색이나 컨소시엄 논의를 이 페이지에서 바로 남길 수 있어요.");
     } else {
       $("dAppTitle").textContent = "지원 · 문의하기";
       $("dAppDesc").textContent = "지원·문의는 이 페이지에서 바로 접수할 수 있어요. 남겨 주신 연락처는 담당자 확인·전달 목적으로만 쓰이며 공개되지 않습니다.";
@@ -4113,6 +4215,9 @@
     if (dirsec) dirsec.style.display = mvdir ? "block" : "none";
     const kpanel = $("kindPanel");
     if (kpanel) kpanel.style.display = mvAny ? "none" : "";
+    const bsf = $("bidSubFilter");
+    if (bsf) bsf.style.display = state.kind === "public" ? "" : "none";
+    renderBidChips();
     const entries = $("mvEntries");
     if (entries) entries.style.display = mvAny ? "none" : "";
     if (fest) {
@@ -4133,11 +4238,48 @@
     }
   }
 
+  // ── 입찰 상세 → 현장 크루·장비 구인 글 올리기 자동 채움 ─────
+  function bidTitleDraft(p) {
+    const raw = String((p && p.title) || "").trim();
+    return raw.replace(/^\s*\[(?:예시|[A-Z0-9]{6,})\]\s*/i, "").trim() || raw;
+  }
+  function webBidRegionOf(p) {
+    const info = parseRegion((p && p.region) || "");
+    let sido = info.sido || "";
+    if (SIDO_LIST.indexOf(sido) < 0) {
+      if (sido && sido !== "전국" && LEGACY_SIDO[sido]) sido = (LEGACY_SIDO[sido] || [])[0] || "전국";
+      else sido = "전국";
+    }
+    return sido;
+  }
+  function webBidScheduleDraft(text) {
+    const raw = String(text || "").trim();
+    if (!raw) return "";
+    // 날짜가 확인되는 일정만 입력(예: 2027-05-15 08:00~22:00 / 5월 15일 …). 입찰 마감·개찰 일정 문구는 제외.
+    if (!/(\d{4}-\d{2}-\d{2}|\d{1,2}월\s*\d{1,2}일)/.test(raw)) return "";
+    return raw.slice(0, 100);
+  }
+  function openComposeFromBid(p) {
+    if (!p) return;
+    closeDetail();
+    openCompose();
+    const form = $("webComposeForm");
+    if (form) form.reset();
+    if ($("wcKind")) $("wcKind").value = "recruit";          // 인력·턴키 구인 기본 선택
+    const kh = $("wcKindHint"); if (kh) kh.style.display = "none";
+    if ($("wcTitle")) $("wcTitle").value = bidTitleDraft(p).slice(0, 120);   // 행사명·공고명 → 제목 초안
+    if ($("wcRegion")) $("wcRegion").value = webBidRegionOf(p);          // 지역
+    if ($("wcSchedule")) $("wcSchedule").value = webBidScheduleDraft(p.schedule_text); // 일정(있을 경우)
+    const sheet = $("composeBackdrop").querySelector(".sheet");
+    if (sheet) sheet.scrollTop = 0;
+  }
+
   // ── 이벤트 ──────────────────────────────────────────────
   document.querySelectorAll("#kindTabs .tab").forEach((b) => {
     b.addEventListener("click", () => {
       state.kind = b.dataset.kind;
       state.teamOnly = false;
+      state.bidFilter = "all";
       document.querySelectorAll("#kindTabs .tab").forEach((x) => {
         const on = x === b;
         x.classList.toggle("active", on);
@@ -4145,6 +4287,14 @@
       });
       syncFestTabBtn();
       applyKindView();
+      updateFilterUi();
+    });
+  });
+  document.querySelectorAll("#bidSubFilter .bid-chip").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.bidFilter = b.dataset.bid || "all";
+      renderBidChips();
+      if (state.kind === "public") renderList();
       updateFilterUi();
     });
   });
@@ -4197,6 +4347,10 @@
     const p = (board.listings || []).find((x) => x.id === state.activeId);
     if (!p) return;
     copyWithToast(detailUrl(p), "이 글 링크를 복사했어요");
+  });
+  $("dCrewBtn").addEventListener("click", () => {
+    const p = (board.listings || []).find((x) => x.id === state.activeId);
+    if (p) openComposeFromBid(p);
   });
 
   // ── 초기 데이터 ─────────────────────────────────────────
