@@ -757,6 +757,11 @@
   .app-box .app-title { font-weight: 800; font-size: 14px; color: var(--text); }
   .app-box .app-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
   .modal-note { font-size: 11.5px; color: var(--muted); }
+  .app-hint {
+    font-size: 11.5px; color: var(--muted); line-height: 1.5;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px;
+  }
+  .mv-sheet-body .app-hint { text-align: left; background: transparent; border: 0; padding: 2px 0 0; }
   .d-share-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .d-share-actions .btn { flex: 1 1 140px; }
   @media (max-width: 720px) {
@@ -1595,9 +1600,11 @@
       <button type="button" class="icon-btn" id="closeComposeBtn" aria-label="닫기">✕</button>
     </div>
     <div class="app-box">
-      <div class="app-title">등록·지원은 피클 앱에서 바로</div>
-      <div class="app-desc">이 웹페이지는 누구나 앱 설치 없이 입찰·구인·장비 정보를 바로 볼 수 있는 열람용 페이지예요. 새 글 등록과 지원·문의 접수는 실시간 저장과 개인정보 보호를 위해 피클 앱에서 처리합니다.</div>
-      <a class="btn btn-app btn-block" id="composeAppLink" href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg" target="_blank" rel="noopener">피클 앱에서 등록·지원하기 →</a>
+      <div class="app-title">등록·지원은 큐 온에서 바로</div>
+      <div class="app-desc">이 웹페이지는 누구나 앱 설치 없이 입찰·구인·장비 정보를 바로 볼 수 있는 열람용 페이지예요. 새 글 등록과 지원·문의 접수는 실시간 저장과 개인정보 보호를 위해 큐 온에서 처리합니다.</div>
+      <a class="btn btn-app btn-block" id="composeAppLink" href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg/run" target="_blank" rel="noopener">큐 온 바로 열기 (웹·설치 불필요)</a>
+      <a class="btn btn-secondary btn-block" id="composeInstallLink" href="https://pickle.com/join" target="_blank" rel="noopener">피클 앱 설치하기</a>
+      <div class="app-hint" id="composeAppHint">이미 피클 앱이 있으신 분은 앱 내 스토어 → '큐 온' 검색으로 바로 열 수 있어요.</div>
       <button type="button" class="btn btn-secondary btn-block" id="copySiteLinkBtn">큐 온 링크 복사</button>
       <div class="modal-note">※ 이 페이지에는 입력 폼이 없으며, 어떤 내용도 저장되지 않습니다.</div>
     </div>
@@ -1652,8 +1659,10 @@
 
     <div class="app-box" id="dAppBox">
       <div class="app-title" id="dAppTitle">지원 · 문의하기</div>
-      <div class="app-desc" id="dAppDesc">지원·문의 접수는 피클 앱에서 로그인 후 할 수 있어요. 연락처는 작성자와 운영자만 볼 수 있습니다.</div>
-      <a class="btn btn-app btn-block" id="dAppLink" href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg" target="_blank" rel="noopener">피클 앱에서 지원·문의하기 →</a>
+      <div class="app-desc" id="dAppDesc">지원·문의 접수는 큐 온에서 로그인 후 할 수 있어요. 연락처는 작성자와 운영자만 볼 수 있습니다.</div>
+      <a class="btn btn-app btn-block" id="dAppLink" href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg/run" target="_blank" rel="noopener">큐 온 바로 열기 (웹·설치 불필요)</a>
+      <a class="btn btn-secondary btn-block" id="dInstallLink" href="https://pickle.com/join" target="_blank" rel="noopener">피클 앱 설치하기</a>
+      <div class="app-hint" id="dAppHint">이미 피클 앱이 있으신 분은 앱 내 스토어 → '큐 온' 검색으로 바로 열 수 있어요.</div>
     </div>
 
     <div class="app-box" id="dSampleBox" style="display:none;">
@@ -1769,14 +1778,19 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=285d4075"></script>
+<script src="data/listings.js?v=767f1809"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
+  const APP_RUN_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg/run";
+  const APP_INSTALL_URL = "https://pickle.com/join";
+  const APP_OPEN_LABEL = "큐 온 바로 열기 (웹·설치 불필요)";
+  const APP_INSTALL_LABEL = "피클 앱 설치하기";
+  const APP_EXISTING_HINT = "이미 피클 앱이 있으신 분은 앱 내 스토어 → '큐 온' 검색으로 바로 열 수 있어요.";
   const MV_API = "";  // 양방향 시장 v2 — 독립 웹은 백엔드 없음(1분 요청서는 복사 방식)
-  const FESTIVALS_SRC = "data/festivals.js?v=a2cfd4b5";
-  const AWARDS_SRC = "data/awards.js?v=e984885e";
+  const FESTIVALS_SRC = "data/festivals.js?v=ee214106";
+  const AWARDS_SRC = "data/awards.js?v=af4b04be";
   const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "레이저", "무대·트러스", "LED(영상)", "프로젝션·맵핑", "중계", "동시통역·번역", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "현수막·출력·사인물", "등록·매표", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "디제잉", "악기·백라인 세팅/철수", "기타"];
   const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "레이저 연출", "LED·영상감독", "프로젝션·맵핑 감독", "중계감독(PD·TD)", "동시통역·번역", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "DJ·디제잉", "악기·백라인", "경호·안전·주차", "등록·매표", "출력·사인물 제작", "장비·렌탈 공급", "입점·셀러", "기타"];
   const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
@@ -2119,9 +2133,13 @@
     const box = el("div", "act-app-box");
     box.appendChild(el("strong", "", title));
     box.appendChild(el("p", "", desc));
-    const a = el("a", "btn btn-app btn-block", "피클 앱에서 열기 →");
-    a.href = APP_URL; a.target = "_blank"; a.rel = "noopener";
+    const a = el("a", "btn btn-app btn-block", APP_OPEN_LABEL);
+    a.href = APP_RUN_URL; a.target = "_blank"; a.rel = "noopener";
     box.appendChild(a);
+    const b = el("a", "btn btn-secondary btn-block", APP_INSTALL_LABEL);
+    b.href = APP_INSTALL_URL; b.target = "_blank"; b.rel = "noopener";
+    box.appendChild(b);
+    box.appendChild(el("div", "app-hint", APP_EXISTING_HINT));
     return box;
   }
   function renderActivity() {
@@ -2577,14 +2595,16 @@
     const isClosed = p.status !== "open";
     $("dClosedNote").style.display = isClosed ? "block" : "none";
 
+    $("dAppLink").href = APP_RUN_URL;
+    $("dAppLink").textContent = APP_OPEN_LABEL;
+    if ($("dInstallLink")) { $("dInstallLink").href = APP_INSTALL_URL; $("dInstallLink").textContent = APP_INSTALL_LABEL; }
+    if ($("dAppHint")) $("dAppHint").textContent = APP_EXISTING_HINT;
     if (p.kind === "public") {
       $("dAppTitle").textContent = "이 공고에 참여·협업하기";
-      $("dAppDesc").textContent = "계약·투찰은 반드시 나라장터 공식 절차로 진행합니다. 이 공고의 파트너·인력 탐색이나 컨소시엄 논의는 피클 앱에서 이어갈 수 있어요.";
-      $("dAppLink").textContent = "피클 앱에서 지원·문의하기 →";
+      $("dAppDesc").textContent = "계약·투찰은 반드시 나라장터 공식 절차로 진행합니다. 이 공고의 파트너·인력 탐색이나 컨소시엄 논의는 큐 온에서 이어갈 수 있어요.";
     } else {
       $("dAppTitle").textContent = "지원 · 문의하기";
-      $("dAppDesc").textContent = "지원·문의 접수는 피클 앱에서 로그인 후 할 수 있어요. 연락처는 작성자와 운영자만 볼 수 있습니다.";
-      $("dAppLink").textContent = "피클 앱에서 지원·문의하기 →";
+      $("dAppDesc").textContent = "지원·문의 접수는 큐 온에서 로그인 후 할 수 있어요. 연락처는 작성자와 운영자만 볼 수 있습니다.";
     }
     $("dAppBox").style.display = "flex";
     $("dSampleBox").style.display = p.is_sample ? "flex" : "none";
@@ -3361,7 +3381,9 @@
       mark = "!";
       sub = "요청 내용을 복사해 두셨다가 잠시 후 다시 시도해 주세요.";
     } else {
-      extra = '<a class="mv-btn mv-btn-navy-outline" href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg" target="_blank" rel="noopener">큐 온 앱(피클 스토어)에서 열기 ↗</a>';
+      extra = '<a class="mv-btn mv-btn-amber" href="' + APP_RUN_URL + '" target="_blank" rel="noopener">' + APP_OPEN_LABEL + '</a>' +
+        '<a class="mv-btn mv-btn-navy-outline" href="' + APP_INSTALL_URL + '" target="_blank" rel="noopener">' + APP_INSTALL_LABEL + '</a>' +
+        '<div class="app-hint">' + APP_EXISTING_HINT + '</div>';
     }
     const html =
       '<div class="mv-done-wrap"><div class="mv-done-mark' + (mark === "✓" ? "" : " amber") + '" aria-hidden="true">' + mark + '</div>' +
