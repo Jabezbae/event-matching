@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>큐 온 — 전국 행사 입찰·인력·장비 올인원</title>
-<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 118건(예시 포함 총 150건)과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구 버튼·📅 날짜별 보기와 지역·역할·콘솔·장소명 검색, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
+<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 118건(예시 포함 총 172건)과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구 버튼·📅 날짜별 보기와 지역·역할·콘솔·장소명 검색, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
 <link rel="canonical" href="https://jabezbae.github.io/event-matching/">
 <meta name="theme-color" content="#0f172a">
 <meta name="robots" content="index,follow">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="큐 온">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
-<meta property="og:description" content="전국 행사 입찰 공고 118건(예시 포함 총 150건)·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·📅 날짜별 보기·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
+<meta property="og:description" content="전국 행사 입찰 공고 118건(예시 포함 총 172건)·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·📅 날짜별 보기·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
 <meta property="og:url" content="https://jabezbae.github.io/event-matching/">
 <meta property="og:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
-<meta name="twitter:description" content="전국 행사 입찰 공고 118건(예시 포함 총 150건)·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·📅 날짜별 보기·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
+<meta name="twitter:description" content="전국 행사 입찰 공고 118건(예시 포함 총 172건)·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·📅 날짜별 보기·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
 <meta name="twitter:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta name="twitter:image:alt" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
 
@@ -289,6 +289,10 @@
   .parse-box {
     background: var(--card-2); border: 1px solid var(--line); border-radius: 12px;
     padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .paste-box {
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 11px; gap: 8px;
   }
   .detail-box {
     background: var(--card-2); border-radius: 12px; padding: 12px;
@@ -1040,6 +1044,7 @@
           <label class="mv-pill"><input type="checkbox" name="mvNeeds" value="MC·진행·스태프"><span>MC·진행·스태프</span></label>
           <label class="mv-pill"><input type="checkbox" name="mvNeeds" value="경호·안전·의료"><span>경호·안전·의료</span></label>
           <label class="mv-pill"><input type="checkbox" name="mvNeeds" value="촬영·사진·영상"><span>촬영·사진·영상</span></label>
+          <label class="mv-pill"><input type="checkbox" name="mvNeeds" value="체험·레저"><span>체험·레저</span></label>
           <label class="mv-pill"><input type="checkbox" name="mvNeeds" value="아직 미정"><span>잘 모르겠어요</span></label>
         </div>
       </fieldset>
@@ -1135,6 +1140,7 @@
           <option value="경호·안전·의료">경호·안전·의료</option>
           <option value="촬영·사진·영상">촬영·사진·영상</option>
           <option value="체험·레저">체험·레저</option>
+          <option value="기타">기타</option>
         </select>
       </div>
       <p class="mv-dir-count" id="mvDirCount">업체 <strong>17곳</strong> <span>등재 8 · 화면 예시 9</span></p>
@@ -1722,11 +1728,12 @@
       • <b>음향감독</b>: FOH / 모니터 / IEM / 콘솔(Yamaha CL·QL, Behringer WING, Midas M32 등)<br>
       • <b>조명감독</b>: DMX 패치·씬/큐·콘솔(Avolites Titan, grandMA2·MA3 등)<br>
       • <b>LED·영상감독</b>: LED 월·NovaStar·vMix/Resolume 송출<br>
-      • <b>중계감독(PD·TD)</b>: 스위처(ATEM/vMix)·카메라·SDI·광케이블·인터컴<br>
+      • <b>중계감독(PD·TD)</b>: 스위처(ATEM/vMix)·카메라·SDI/광케이블·인터컴<br>
       • <b>드론·항공촬영</b>: 드론 항공촬영·비행·야간비행 특별승인·초경량비행장치사용사업<br>
       • <b>설치·철거 크루</b>: 셋업·철거·보조·케이블 정리(팔자 감기)<br>
       • <b>운행·장비 기사</b>: 창고 상차·운행·하차·복귀(화물운송종사자격은 영업용만)<br>
-      • <b>진행·MC·공연</b> / <b>악기·백라인</b> / <b>경호·안전·주차</b> / <b>등록·매표</b>(사전등록 · QR 체크인 · 키오스크 발권 · 출입증 출력 · 등록대 운영 · 세션 출결) / <b>기타</b><br>
+      • <b>진행·MC·공연</b>: MC·사회자 · 통역·수어 · 축가·초청가수 · <b>버스킹·인디·어쿠스틱</b>(공연 구성 · 공연 시간 · PA 음향) / <b>악기·백라인</b> / <b>경호·안전·주차</b> / <b>기타</b><br>
+      • <b>등록·매표</b>: 사전등록 · QR 체크인 · 키오스크 발권 · 출입증 출력 · 등록대 운영 · 현장 발권 · 세션 출결<br>
       • <b>장비·렌탈 공급</b>: 발전차·천막·집기·전시 부스·안전펜스·화장실·냉난방기·에어조형물 등 부대시설 렌탈<br>
       • <b>입점·셀러</b>: 푸드트럭·케이터링·플리마켓·체험부스 입점 파트너</span>
     </div>
@@ -1754,15 +1761,15 @@
       • <b>실내+야외</b>: 컨벤션+광장 / 캠퍼스·복합 — 글 올리기에서 구분을 고르면 목록·상세에 배지로 표시됩니다.</span>
     </div>
     <div class="guide-row">
-      <strong>투입 범위 · 레이어(고소) 작업 · 4단 공고문</strong>
+      <strong>투입 범위 · 레이어(고소) 작업 · 5단 공고문</strong>
       <span>• <b>투입 범위</b>: 풀타임(설치·오퍼·철거) / 설치·철거 포함 / 몸만 출근(오퍼·진행만) / 설치만 / 철거만 중 <b>하나</b> + 원하면 <b>창고 상차·운행·복귀 포함</b> 추가 선택<br>
       • <b>레이어(고소) 작업</b>: 없음 / 있음(사전 고지) / 해당 없음 — 안전벨트·안전화 등 준비물 확인<br>
-      • <b>4단 공고문</b>: ① 행사·현장 개요 ② 세부 담당 업무 ③ 우대 경력 ④ 진행 방식 — 일정·페이·조건·우천은 상단 요약에 한 번만 표시합니다.</span>
+      • <b>5단 공고문</b>: ① 행사·현장 개요 ② 세부 담당 업무 ③ 자격·우대 사항 ④ 보호구·장비·안전 기준 ⑤ 진행·정산 방식(2027년~ 사업소득 2.2% 원천징수 안내 포함) — 일정·페이·조건·우천은 상단 요약에 한 번만 표시합니다.</span>
     </div>
     <div class="guide-row">
       <strong>급구 · 💳 결제 조건 · 🌧️ 우천·취소 기준</strong>
       <span>• <b>급구</b>: 당일·전날 취소·불참 등으로 인력이 급히 필요한 글. 기본 정렬(급구·최신순)에서 상단에 먼저 보입니다.<br>
-      • <b>💳 결제 조건</b>: 당일지급·익일지급·행사 후 1주·익월말·협의 및 세금계산서·2.2% 원천징수 여부<br>
+      • <b>💳 결제·입금 조건</b>: 지급 시점(당일지급·익일지급·행사 후 1주·익월말·협의) 선택 + 세금계산서·원천징수·공제 조건 배지<br>
       • <b>🌧️ 우천·취소 기준</b>: 우천 시 진행 여부, 취소·대기료(철수비) 기준을 미리 확인하세요.</span>
     </div>
     <div class="guide-row">
@@ -1813,7 +1820,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=cd9fba8f"></script>
+<script src="data/listings.js?v=5e4b1319"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
@@ -1919,6 +1926,11 @@
     return out;
   }
   function weatherOnly(p) { return splitWeather(p.weather_policy || "").policy; }
+  // 카드 목록용 우천 배지 — 실내 행사의 반복되는 "우천 영향 없음"은 목록에서 숨기고, 상세 모달엔 원문을 그대로 둔다.
+  function listWeather(p) {
+    const w = weatherOnly(p);
+    return /우천\s*영향\s*없음/.test(w) ? "" : w;
+  }
   function inferVenueType(text, kind) {
     const txt = text || "";
     const rules = [
@@ -2251,7 +2263,7 @@
     return {
       all: items.length,
       team: items.filter((p) => p.kind === "recruit" && p.category !== "턴키(일괄)").length,
-      turnkey: items.filter((p) => p.category === "턴키(일괄)").length,
+      turnkey: items.filter((p) => p.kind === "recruit" && p.category === "턴키(일괄)").length,
       public: items.filter((p) => p.kind === "public").length
     };
   }
@@ -2279,7 +2291,7 @@
     $("searchInput").value = "";
     $("urgentChip").classList.remove("active"); $("urgentChip").setAttribute("aria-pressed", "false");
     if (view === "team") { state.kind = "recruit"; state.teamOnly = true; activateKindTab("recruit"); }
-    else if (view === "turnkey") { state.kind = "all"; state.cat = "턴키(일괄)"; activateKindTab("all"); }
+    else if (view === "turnkey") { state.kind = "recruit"; state.cat = "턴키(일괄)"; activateKindTab("recruit"); }
     else if (view === "public") { state.kind = "public"; activateKindTab("public"); }
     else { state.kind = "all"; activateKindTab("all"); }
     syncFestTabBtn();
@@ -2489,7 +2501,7 @@
       card.appendChild(meta);
 
       if (p.gear_text) card.appendChild(el("div", "card-gear", p.gear_text));
-      if (weatherOnly(p)) card.appendChild(el("div", "card-weather" + (isOutdoor(p) ? " outdoor" : ""), "🌧️ 우천·취소: " + weatherOnly(p)));
+      if (listWeather(p)) card.appendChild(el("div", "card-weather" + (isOutdoor(p) ? " outdoor" : ""), "🌧️ 우천·취소: " + listWeather(p)));
 
       const foot = el("div", "card-foot");
       foot.appendChild(el("span", "pay", shortPayText(p.pay_text)));
