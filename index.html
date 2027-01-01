@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>큐 온 — 전국 행사 입찰·인력·장비 올인원</title>
-<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 118건(예시 포함 총 179건)과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구 버튼·📅 날짜별 보기와 지역·역할·콘솔·장소명 검색, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
+<meta name="description" content="전국 행사·축제·공연의 나라장터 공공입찰 공고 118건(방송사 2·예시 포함 총 181건)과 인력·턴키 구인, 장비·부대시설, 푸드트럭·입점 정보를 앱 설치 없이 브라우저에서 바로 검색·열람. 급구 버튼·📅 날짜별 보기와 지역·역할·콘솔·장소명 검색, 공고 원문 링크, 2027년 2.2% 원천징수 안내.">
 <link rel="canonical" href="https://jabezbae.github.io/event-matching/">
 <meta name="theme-color" content="#0f172a">
 <meta name="robots" content="index,follow">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="큐 온">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
-<meta property="og:description" content="전국 행사 입찰 공고 118건(예시 포함 총 179건)·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·📅 날짜별 보기·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
+<meta property="og:description" content="전국 행사 입찰 공고 118건(방송사 2·예시 포함 총 181건)·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·📅 날짜별 보기·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
 <meta property="og:url" content="https://jabezbae.github.io/event-matching/">
 <meta property="og:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
-<meta name="twitter:description" content="전국 행사 입찰 공고 118건(예시 포함 총 179건)·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·📅 날짜별 보기·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
+<meta name="twitter:description" content="전국 행사 입찰 공고 118건(방송사 2·예시 포함 총 181건)·구인·장비·푸드트럭을 앱 없이 바로 검색. 급구 버튼·📅 날짜별 보기·지역·역할·콘솔 검색, 나라장터 공고 원문 링크.">
 <meta name="twitter:image" content="https://jabezbae.github.io/event-matching/og-cover.png">
 <meta name="twitter:image:alt" content="큐 온 — 전국 행사 입찰·인력·장비 올인원">
 
@@ -499,6 +499,8 @@
   .fav-btn svg path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
   .fav-btn[aria-pressed="true"] svg path { fill: currentColor; }
   .card > .fav-btn { position: absolute; top: 10px; right: 10px; z-index: 2; }
+  /* 긴 제목이 우측 상단 찜(북마크) 버튼 밑으로 파고들지 않도록 제목 줄의 오른쪽에 버튼 폭만큼 여백 */
+  .card > .fav-btn + .card-title { padding-right: 46px; }
   .sheet-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
   .act-badge {
     display: inline-flex; align-items: center; justify-content: center;
@@ -1924,13 +1926,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=c0816015"></script>
+<script src="data/listings.js?v=e7998d8b"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const MV_API = "";  // 양방향 시장 v2 — 독립 웹은 백엔드 없음(1분 요청서는 복사 방식)
-  const FESTIVALS_SRC = "data/festivals.js?v=829def8c";
-  const AWARDS_SRC = "data/awards.js?v=bde2b251";
+  const FESTIVALS_SRC = "data/festivals.js?v=ebe6bd8e";
+  const AWARDS_SRC = "data/awards.js?v=ab023015";
   const CATS = ["전체", "턴키(일괄)", "총감독", "무대진행 감독", "음향", "조명", "레이저", "무대·트러스", "LED(영상)", "프로젝션·맵핑", "중계", "특수효과·불꽃", "드론 촬영·드론쇼", "사진·영상 기록", "무대미술·세트·소품", "동시통역·번역", "진행·MC·공연", "디제잉", "악기·백라인 세팅/철수", "경호·안전·주차", "응급의료·구급차", "안전·가설·펜스", "가설 전기·임시전력", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "현수막·출력·사인물", "등록·매표", "셔틀버스·의전차량", "화장실·냉난방기", "미화·청소·폐기물", "푸드트럭·입점", "현장 스태프·알바", "기타"];
   const SCALE_OPTIONS = ["단독 메인 행사", "행사 내 피날레·부대 연출"];  // 드론 촬영·드론쇼 / 특수효과·불꽃 전용 규모 구분
   const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대진행 감독·조감독", "음향감독", "조명감독", "레이저 연출", "LED·영상감독", "프로젝션·맵핑 감독", "중계감독", "특수효과·불꽃", "드론 촬영·드론쇼", "사진·영상 기록", "무대미술·세트·소품", "동시통역·번역", "진행·MC·공연", "DJ·디제잉", "악기·백라인", "설치·철거 크루", "현장 스태프·알바", "운행·장비 기사", "셔틀버스·의전차량", "경호·안전·주차", "응급의료·구급차", "등록·매표", "출력·사인물 제작", "가설 전기·임시전력", "장비·렌탈 공급", "미화·청소·폐기물", "입점·셀러", "기타"];
@@ -2252,7 +2254,7 @@
     if (!p) return "";
     if (p.deep_key) return p.deep_key;
     if (p.kind === "public" && !p.is_sample) {
-      const m = /^\[([A-Z0-9]+)\]/.exec(p.title || "");
+      const m = /^\[([A-Z0-9]+|제\d{4}-\d+호)\]/.exec(p.title || "");
       if (m) return "b:" + m[1];
     }
     return "id:" + p.id;
@@ -2338,7 +2340,7 @@
       const main = el("button", "act-main");
       main.type = "button";
       const top = el("div", "badges");
-      if (p.status !== "open") top.appendChild(el("span", "tag closed", "섭외마감"));
+      if (p.status !== "open") top.appendChild(el("span", "tag closed", closedLabel(p)));
       if (p.is_sample) top.appendChild(el("span", "tag sample", "예시"));
       if (catOf(p)) top.appendChild(el("span", "tag", catOf(p)));
       main.appendChild(top);
@@ -2610,6 +2612,18 @@
   function isBroadcastBid(p) {
     return !!p && p.kind === "public" && (p.source === "broadcast" || p.bid_channel === "broadcast");
   }
+  // 마감 상태 배지 — 입찰 공고는 '마감'(방송사 호별 지정이 있으면 그 문구, 예: 선정결과), 구인·장비 글은 '섭외마감'
+  function closedLabel(p) {
+    if (!p) return "섭외마감";
+    if (p.status_label) return p.status_label;
+    if (p.kind === "public" && !p.is_sample) return "마감";
+    return "섭외마감";
+  }
+  function closedNoteText(p) {
+    if (p && p.status_label === "선정결과") return "모집 결과가 발표된 공고입니다. 선정 결과·조건은 원문 공고에서 확인하세요.";
+    if (p && p.kind === "public" && !p.is_sample) return "모집이 마감된 공고입니다. 결과·조건은 원문 공고에서 확인하세요.";
+    return "섭외가 마감된 글이에요. 새 지원·문의는 받지 않습니다.";
+  }
   // 나라장터 공공입찰 공고(source='g2b'·예시) vs 사용자가 올린 '자체 발주·민간 입찰'(source='ssot' 등) 배지 구분
   function isPrivateBid(p) {
     return !!p && p.kind === "public" && !p.is_sample && p.source !== "g2b" && !isBroadcastBid(p);
@@ -2655,7 +2669,7 @@
 
   function cardBadges(p, badges) {
     if (p.is_urgent && p.status === "open") badges.appendChild(el("span", "tag urgent", "급구"));
-    if (p.status !== "open") badges.appendChild(el("span", "tag closed", "섭외마감"));
+    if (p.status !== "open") badges.appendChild(el("span", "tag closed", closedLabel(p)));
     if (p.is_sample) badges.appendChild(el("span", "tag sample", "예시"));
     if (p.kind === "equip") badges.appendChild(el("span", "tag equip", "장비·부대시설"));
     else if (p.kind === "food") badges.appendChild(el("span", "tag food", "푸드트럭·입점"));
@@ -2722,7 +2736,7 @@
     $("resultCount").textContent = rows.length;
     renderBidChips();
     $("resultSummary").textContent = rows.length === all
-      ? "· 전체 " + all + "건 (나라장터 공고 " + (counts.g2b || 0) + " · 예시 " + (counts.sample || 0) + ")" + (ssotListingCount ? " · 신규 게시 " + ssotListingCount + "건" : "")
+      ? "· 전체 " + all + "건 (나라장터 공고 " + (counts.g2b || 0) + (counts.broadcast ? " · 방송사 " + counts.broadcast : "") + " · 예시 " + (counts.sample || 0) + ")" + (ssotListingCount ? " · 신규 게시 " + ssotListingCount + "건" : "")
       : "· 전체 " + all + "건 중";
     if (!rows.length) {
       const bucketMsg = (state.kind === "public" && state.bidFilter !== "all" && !hasNonBidFilters()) ? BID_BUCKET_EMPTY[state.bidFilter] : "";
@@ -2855,7 +2869,11 @@
     if (bidCta) bidCta.classList.toggle("show", p.kind === "public");
 
     const isClosed = p.status !== "open";
-    $("dClosedNote").style.display = isClosed ? "block" : "none";
+    const dClosedNote = $("dClosedNote");
+    if (dClosedNote) {
+      dClosedNote.textContent = closedNoteText(p);
+      dClosedNote.style.display = isClosed ? "block" : "none";
+    }
 
     if (p.kind === "public") {
       $("dAppTitle").textContent = "이 공고에 참여·협업하기";
@@ -3694,7 +3712,7 @@
   }
   function mvCounts() {
     const items = board.listings || [];
-    const g2b = items.filter((p) => p.kind === "public" && !p.is_sample && !isPrivateBid(p)).length;
+    const g2b = items.filter((p) => p.kind === "public" && !p.is_sample && !isPrivateBid(p) && !isBroadcastBid(p)).length;
     const sample = items.filter((p) => p.is_sample).length;
     const awards = (awardState.list || []).length;
     const fest = (festState.list || []).length;
@@ -4375,7 +4393,7 @@
     const counts = meta.counts || {};
     $("dataAsOf").textContent = meta.generated_at ? "데이터 기준 " + meta.generated_at : "";
     $("footData").textContent = meta.generated_at
-      ? meta.generated_at + " 기준 · 실제 나라장터 공공입찰 " + (counts.g2b || 0) + "건 + 예시 " + (counts.sample || 0) + "건 (총 " + (counts.total || 0) + "건). 공고 금액·마감·자격은 나라장터 공고서 원문에서 최신 내용을 확인하세요."
+      ? meta.generated_at + " 기준 · 실제 나라장터 공공입찰 " + (counts.g2b || 0) + "건" + (counts.broadcast ? " + 방송사 " + counts.broadcast + "건" : "") + " + 예시 " + (counts.sample || 0) + "건 (총 " + (counts.total || 0) + "건). 공고 금액·마감·자격은 각 공고 원문에서 최신 내용을 확인하세요."
       : "-";
 
     initFestivalUi();
