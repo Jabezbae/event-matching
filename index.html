@@ -1602,9 +1602,9 @@
     <div class="app-box">
       <div class="app-title">등록·지원은 큐 온에서 바로</div>
       <div class="app-desc">이 웹페이지는 누구나 앱 설치 없이 입찰·구인·장비 정보를 바로 볼 수 있는 열람용 페이지예요. 새 글 등록과 지원·문의 접수는 실시간 저장과 개인정보 보호를 위해 큐 온에서 처리합니다.</div>
-      <a class="btn btn-app btn-block" id="composeAppLink" href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg/run" target="_blank" rel="noopener">큐 온 바로 열기 (웹·설치 불필요)</a>
-      <a class="btn btn-secondary btn-block" id="composeInstallLink" href="https://pickle.com/join" target="_blank" rel="noopener">피클 앱 설치하기</a>
-      <div class="app-hint" id="composeAppHint">이미 피클 앱이 있으신 분은 앱 내 스토어 → '큐 온' 검색으로 바로 열 수 있어요.</div>
+      <a class="btn btn-app btn-block" id="composeAppLink" href="https://play.google.com/store/apps/details?hl=ko&id=com.pickle.client" target="_blank" rel="noopener">피클 앱 설치·열기 (Android)</a>
+      <a class="btn btn-secondary btn-block" id="composeInstallLink" href="https://apps.apple.com/kr/app/id6795790129" target="_blank" rel="noopener">피클 앱 설치·열기 (iPhone)</a>
+      <div class="app-hint" id="composeAppHint">설치 후 피클 앱 내 스토어 → '큐 온'을 검색해 열거나, 큐 온 독립 웹의 명함 등록·간편 견적 요청을 이용해 주세요.</div>
       <button type="button" class="btn btn-secondary btn-block" id="copySiteLinkBtn">큐 온 링크 복사</button>
       <div class="modal-note">※ 이 페이지에는 입력 폼이 없으며, 어떤 내용도 저장되지 않습니다.</div>
     </div>
@@ -1660,9 +1660,9 @@
     <div class="app-box" id="dAppBox">
       <div class="app-title" id="dAppTitle">지원 · 문의하기</div>
       <div class="app-desc" id="dAppDesc">지원·문의 접수는 큐 온에서 로그인 후 할 수 있어요. 연락처는 작성자와 운영자만 볼 수 있습니다.</div>
-      <a class="btn btn-app btn-block" id="dAppLink" href="https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg/run" target="_blank" rel="noopener">큐 온 바로 열기 (웹·설치 불필요)</a>
-      <a class="btn btn-secondary btn-block" id="dInstallLink" href="https://pickle.com/join" target="_blank" rel="noopener">피클 앱 설치하기</a>
-      <div class="app-hint" id="dAppHint">이미 피클 앱이 있으신 분은 앱 내 스토어 → '큐 온' 검색으로 바로 열 수 있어요.</div>
+      <a class="btn btn-app btn-block" id="dAppLink" href="https://play.google.com/store/apps/details?hl=ko&id=com.pickle.client" target="_blank" rel="noopener">피클 앱 설치·열기 (Android)</a>
+      <a class="btn btn-secondary btn-block" id="dInstallLink" href="https://apps.apple.com/kr/app/id6795790129" target="_blank" rel="noopener">피클 앱 설치·열기 (iPhone)</a>
+      <div class="app-hint" id="dAppHint">설치 후 피클 앱 내 스토어 → '큐 온'을 검색해 열거나, 큐 온 독립 웹의 명함 등록·간편 견적 요청을 이용해 주세요.</div>
     </div>
 
     <div class="app-box" id="dSampleBox" style="display:none;">
@@ -1782,12 +1782,11 @@
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
-  const APP_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg";
-  const APP_RUN_URL = "https://pickle.com/s/qZe8Gr6KBOToiifbb2CBvg/run";
-  const APP_INSTALL_URL = "https://pickle.com/join";
-  const APP_OPEN_LABEL = "큐 온 바로 열기 (웹·설치 불필요)";
-  const APP_INSTALL_LABEL = "피클 앱 설치하기";
-  const APP_EXISTING_HINT = "이미 피클 앱이 있으신 분은 앱 내 스토어 → '큐 온' 검색으로 바로 열 수 있어요.";
+  const APP_ANDROID_URL = "https://play.google.com/store/apps/details?hl=ko&id=com.pickle.client";
+  const APP_IOS_URL = "https://apps.apple.com/kr/app/id6795790129";
+  const APP_OPEN_LABEL = "피클 앱 설치·열기 (Android)";
+  const APP_INSTALL_LABEL = "피클 앱 설치·열기 (iPhone)";
+  const APP_EXISTING_HINT = "설치 후 피클 앱 내 스토어 → '큐 온'을 검색해 열거나, 큐 온 독립 웹의 명함 등록·간편 견적 요청을 이용해 주세요.";
   const MV_API = "";  // 양방향 시장 v2 — 독립 웹은 백엔드 없음(1분 요청서는 복사 방식)
   const FESTIVALS_SRC = "data/festivals.js?v=bc6214a8";
   const AWARDS_SRC = "data/awards.js?v=56309ab5";
@@ -2134,10 +2133,10 @@
     box.appendChild(el("strong", "", title));
     box.appendChild(el("p", "", desc));
     const a = el("a", "btn btn-app btn-block", APP_OPEN_LABEL);
-    a.href = APP_RUN_URL; a.target = "_blank"; a.rel = "noopener";
+    a.href = APP_ANDROID_URL; a.target = "_blank"; a.rel = "noopener";
     box.appendChild(a);
     const b = el("a", "btn btn-secondary btn-block", APP_INSTALL_LABEL);
-    b.href = APP_INSTALL_URL; b.target = "_blank"; b.rel = "noopener";
+    b.href = APP_IOS_URL; b.target = "_blank"; b.rel = "noopener";
     box.appendChild(b);
     box.appendChild(el("div", "app-hint", APP_EXISTING_HINT));
     return box;
@@ -2595,9 +2594,9 @@
     const isClosed = p.status !== "open";
     $("dClosedNote").style.display = isClosed ? "block" : "none";
 
-    $("dAppLink").href = APP_RUN_URL;
+    $("dAppLink").href = APP_ANDROID_URL;
     $("dAppLink").textContent = APP_OPEN_LABEL;
-    if ($("dInstallLink")) { $("dInstallLink").href = APP_INSTALL_URL; $("dInstallLink").textContent = APP_INSTALL_LABEL; }
+    if ($("dInstallLink")) { $("dInstallLink").href = APP_IOS_URL; $("dInstallLink").textContent = APP_INSTALL_LABEL; }
     if ($("dAppHint")) $("dAppHint").textContent = APP_EXISTING_HINT;
     if (p.kind === "public") {
       $("dAppTitle").textContent = "이 공고에 참여·협업하기";
@@ -3381,8 +3380,8 @@
       mark = "!";
       sub = "요청 내용을 복사해 두셨다가 잠시 후 다시 시도해 주세요.";
     } else {
-      extra = '<a class="mv-btn mv-btn-amber" href="' + APP_RUN_URL + '" target="_blank" rel="noopener">' + APP_OPEN_LABEL + '</a>' +
-        '<a class="mv-btn mv-btn-navy-outline" href="' + APP_INSTALL_URL + '" target="_blank" rel="noopener">' + APP_INSTALL_LABEL + '</a>' +
+      extra = '<a class="mv-btn mv-btn-amber" href="' + APP_ANDROID_URL + '" target="_blank" rel="noopener">' + APP_OPEN_LABEL + '</a>' +
+        '<a class="mv-btn mv-btn-navy-outline" href="' + APP_IOS_URL + '" target="_blank" rel="noopener">' + APP_INSTALL_LABEL + '</a>' +
         '<div class="app-hint">' + APP_EXISTING_HINT + '</div>';
     }
     const html =
