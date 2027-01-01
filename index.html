@@ -1635,6 +1635,11 @@
         <div class="field"><label class="label" for="wcRole">역할 <span class="label-sub">(선택)</span></label><select class="select" id="wcRole"></select></div>
         <div class="field"><label class="label" for="wcRegion">지역</label><select class="select" id="wcRegion"></select></div>
       </div>
+      <div class="field" id="wcScaleField" style="display:none;">
+        <label class="label" for="wcScale">규모 구분 <span class="label-sub">(드론 촬영·드론쇼 / 특수효과·불꽃 선택 시)</span></label>
+        <select class="select" id="wcScale"></select>
+        <div class="hint-txt" id="wcScaleHint"></div>
+      </div>
       <div class="field"><label class="label" for="wcTitle">제목 *</label><input class="input" id="wcTitle" type="text" maxlength="120" placeholder="예: 5월 20일 입학식 음향 오퍼레이터 1명"></div>
       <div class="two-col">
         <div class="field"><label class="label" for="wcSchedule">일정</label><input class="input" id="wcSchedule" type="text" maxlength="100" placeholder="예: 5월 20일 08:00~17:00"></div>
@@ -1653,10 +1658,9 @@
     </form>
     <div class="guide-row">
       <strong>어떤 글을 올릴 수 있나요?</strong>
-      <span>• <b>인력·턴키 구인</b>: 턴키(일괄)·총감독·무대감독(SM)·파트별 감독·오퍼레이터·설치·철거 크루·운행·장비 기사<br>
-      • <b>장비·부대시설</b>: 발전차·천막·집기·전시 부스·안전펜스·화장실·냉난방기·에어조형물·의자 등 렌탈<br>
-      • <b>푸드트럭·입점</b>: 푸드트럭·케이터링·플리마켓·체험부스<br>
-      • <b>행사 입찰 정보</b>: 공개된 나라장터 공고 요약 + 공식 원문 링크</span>
+      <span>• <b>인력·턴키 구인</b>: 턴키(일괄) · 총감독 · 무대진행 감독·조감독 · 파트별 감독(음향·조명·영상·중계·레이저·맵핑) · 오퍼레이터 · 특수효과·불꽃 · 드론 촬영·드론쇼 · 사진·영상 기록 · 무대미술·세트·소품 · 설치·철거 크루 · 현장 스태프·알바 · 운행·장비 기사 · 셔틀버스·의전차량 · 진행·MC·공연·DJ·백라인 · 경호·안전·주차 · 응급의료·구급차 · 등록·매표 · 동시통역·번역<br>
+      • <b>장비·부대시설</b>: 무대·트러스·음향·조명·LED·특수효과·불꽃·가설 전기·임시전력·발전차·천막·집기·전시 부스·출력·사인물·안전펜스·화장실·냉난방기·미화·청소·폐기물·에어조형물 등 렌탈<br>
+      • <b>푸드트럭·입점</b>: 푸드트럭·케이터링·플리마켓·체험부스</span>
     </div>
   </div>
 </div>
@@ -1724,18 +1728,47 @@
       <strong>역할 체계 (현장 표준)</strong>
       <span>• <b>턴키(일괄)</b>: 7파트(무대·레이어·트러스·음향·조명·LED·영상·중계) 통합 팀<br>
       • <b>총감독</b>: 개·폐막식·대형 행사 연출·전체 지휘<br>
-      • <b>무대감독(SM)·조감독(AD)</b>: 큐시트·무대 전환·출연진·현장 진행 총괄<br>
+      • <b>무대진행 감독·조감독</b>: 큐시트·콜시트·출연진·전환 진행 총괄 (무대·트러스·레이어 시공과 구분)<br>
       • <b>음향감독</b>: FOH / 모니터 / IEM / 콘솔(Yamaha CL·QL, Behringer WING, Midas M32 등)<br>
       • <b>조명감독</b>: DMX 패치·씬/큐·콘솔(Avolites Titan, grandMA2·MA3 등)<br>
+      • <b>레이저 연출</b>: 레이저 쇼·그래픽 레이저·ILDA/Pangolin 타임코드·레이저 안전 점검<br>
       • <b>LED·영상감독</b>: LED 월·NovaStar·vMix/Resolume 송출<br>
-      • <b>중계감독(PD·TD)</b>: 스위처(ATEM/vMix)·카메라·SDI/광케이블·인터컴<br>
-      • <b>드론·항공촬영</b>: 드론 항공촬영·비행·야간비행 특별승인·초경량비행장치사용사업<br>
+      • <b>프로젝션·맵핑 감독</b>: 미디어파사드·빔맵핑·프로젝터 맵핑<br>
+      • <b>중계감독</b>: 스위처(ATEM/vMix)·카메라·SDI/광케이블·인터컴<br>
+      • <b>특수효과·불꽃</b>: 무대 특효(CO2·콜드스파크·컨페티) · 야외 불꽃쇼·연화<br>
+      • <b>드론 촬영·드론쇼</b>: 드론 항공촬영 · 군집 드론 라이트쇼<br>
+      • <b>사진·영상 기록</b>: 행사 스케치·사진 · 영상 촬영 · 하이라이트·릴스 편집<br>
+      • <b>무대미술·세트·소품</b>: 공연·축제 세트·조형·소품 제작·설치<br>
+      • <b>동시통역·번역</b>: 동시통역 부스·수신기(리시버)·국제회의 통역·자료 번역<br>
+      • <b>진행·MC·공연</b>: MC·사회자 · 행사 진행 · 통역·수어 · 축가·초청가수 · <b>버스킹·인디·어쿠스틱</b>(공연 구성 · 공연 시간 · PA 음향)<br>
+      • <b>DJ·디제잉</b>: CDJ·DJ 믹서·턴테이블·모니터 부스·타임코드<br>
+      • <b>악기·백라인</b>: 드럼·앰프·건반 세팅·철수·스테이지핸드<br>
       • <b>설치·철거 크루</b>: 셋업·철거·보조·케이블 정리(팔자 감기)<br>
+      • <b>현장 스태프·알바</b>: 행사 보조·안내·배치·정리 · 단기 알바<br>
       • <b>운행·장비 기사</b>: 창고 상차·운행·하차·복귀(화물운송종사자격은 영업용만)<br>
-      • <b>진행·MC·공연</b>: MC·사회자 · 통역·수어 · 축가·초청가수 · <b>버스킹·인디·어쿠스틱</b>(공연 구성 · 공연 시간 · PA 음향) / <b>악기·백라인</b> / <b>경호·안전·주차</b> / <b>기타</b><br>
+      • <b>셔틀버스·의전차량</b>: 관람객 셔틀버스 · VIP·출연진 의전차량<br>
+      • <b>경호·안전·주차</b>: 경비업 허가업체·질서유지·주차·교통통제<br>
+      • <b>응급의료·구급차</b>: 법정 의무 대기 구급차·응급구조사·간호사·의료진<br>
       • <b>등록·매표</b>: 사전등록 · QR 체크인 · 키오스크 발권 · 출입증 출력 · 등록대 운영 · 현장 발권 · 세션 출결<br>
+      • <b>출력·사인물 제작</b>: 현수막·실사출력·포맥스·X배너·입간판<br>
+      • <b>가설 전기·임시전력</b>: 한전 임시전력·가설분전반·배전 케이블 (발전차·발전기와 구분)<br>
       • <b>장비·렌탈 공급</b>: 발전차·천막·집기·전시 부스·안전펜스·화장실·냉난방기·에어조형물 등 부대시설 렌탈<br>
-      • <b>입점·셀러</b>: 푸드트럭·케이터링·플리마켓·체험부스 입점 파트너</span>
+      • <b>미화·청소·폐기물</b>: 행사장 청소·분리수거·폐기물 처리<br>
+      • <b>입점·셀러</b>: 푸드트럭·케이터링·플리마켓·체험부스 입점 파트너<br>
+      • <b>기타</b>: 위 분야에 딱 맞지 않는 장비·콘솔·현장 조건</span>
+    </div>
+    <div class="guide-row">
+      <strong>현장 영문 약어 정리 · 무대 진행과 무대 시공의 구분</strong>
+      <span>• <b>SM</b> Stage Manager(무대감독) = <b>무대진행 감독</b> — 큐시트·콜시트·테크런·출연진·전환 진행 총괄<br>
+      • <b>AD</b> Assistant Director(조감독) = <b>조감독</b> — 무대진행 감독을 보좌, 오프닝·세션 전환 분담, 무대 대기·동선 관리<br>
+      • <b>LD</b> Lighting Director = <b>조명감독</b> — DMX 패치·씬/큐 프로그래밍·콘솔 오퍼<br>
+      • <b>SE</b> Sound Engineer = <b>음향감독</b> — FOH 믹싱·모니터·IEM<br>
+      • <b>FOH</b> Front of House = 객석 메인 음향 본부석(메인 콘솔·메인 스피커 L/R 운용)<br>
+      • <b>MON</b> Monitor = 무대 위 모니터 스피커(웨지)·IEM·인이어 믹스 담당<br>
+      • <b>PD</b> Program Director = 방송·생중계 연출 총괄<br>
+      • <b>TD</b> Technical Director = 테크니컬 디렉터 — 중계·방송 스위처와 기술 총괄(현장에 따라 무대 기술 총괄 겸임)<br>
+      • <b>OP</b> Operator = 콘솔·장비 오퍼레이터 / <b>VJ</b> 영상 오퍼 / <b>CG</b> 자막기 / <b>Rigger</b> 리거(트러스·리깅 설치)<br>
+      • <b>무대진행 감독(SM·AD)</b> = 큐시트·콜시트·출연진·전환 진행 총괄 vs <b>무대·트러스·레이어 시공</b> = 데크·레이어·트러스·리깅 설치·철거 현장 작업</span>
     </div>
     <div class="guide-row">
       <strong>분야별 현장 표준 용어 (검색 팁)</strong>
@@ -1750,7 +1783,16 @@
       • <b>조명</b>: 무빙(Beam·Spot·Wash) · LED PAR(파라이트) · 블라인더 · 스트로브 · 팔로우스팟 · 헤이저 · DMX512·유니버스 · grandMA2/3·Avolites Titan·Wolfmix<br>
       • <b>레이저</b>: 레이저 쇼 · 그래픽 레이저 · 타임코드(ILDA·Pangolin) · 공연장 레이저 안전 점검<br>
       • <b>디제잉</b>: CDJ · DJ 믹서(Pioneer 등) · 턴테이블 · 모니터 부스 · 타임코드 · 장르 큐레이션<br>
-      • <b>진행·크루·안전</b>: TD(테크니컬 디렉터) · 무대감독(SM)·조감독(AD) · 리거(Rigger) · 오퍼레이터(OP) · 로드 크루 · 안전요원 · 큐시트·콜시트 · 테크런(테크리허설) · 반입·셋업·철수(로드인·로드아웃) 타임테이블<br>
+      • <b>진행·크루·안전</b>: TD(테크니컬 디렉터) · 무대진행 감독·조감독 · 리거(Rigger) · 오퍼레이터(OP) · 로드 크루 · 안전요원 · 큐시트·콜시트 · 테크런(테크리허설) · 반입·셋업·철수(로드인·로드아웃) 타임테이블<br>
+      • <b>드론 촬영·드론쇼</b>: 드론 항공촬영 · 초경량비행장치사용사업 · 야간비행 특별승인·비행·항공촬영 허가(드론원스톱) · 군집 드론 라이트쇼 · 편대 수·동시 이륙 · 안전거리·통제구역<br>
+      • <b>특수효과·불꽃</b>: CO2 제트 · 콜드스파크 · 컨페티 · 스파큘라 · 에어샷 · 화약 불꽃·연화 · 화약류 사용 허가(경찰서) · 화약류관리보안책임자 · 발사 안전거리<br>
+      • <b>사진·영상 기록</b>: 행사 스케치·사진 · 스틸 보정 · 영상 촬영 2캠·3캠 · 하이라이트·릴스 편집 · 미러리스·시네 카메라<br>
+      • <b>무대미술·세트·소품</b>: 공연 세트·조형 · 소품 제작 · 목공·도장 · 무대 전식·채널 · 발포 조형<br>
+      • <b>가설 전기·임시전력</b>: 한전 임시전력 · 가설분전반 · 배전 케이블 · 누전차단기(ELB)·접지 · 전기안전관리자 (발전차·발전기와 구분)<br>
+      • <b>응급의료·구급차</b>: 구급차 대기 · 응급구조사·간호사·의료진 · 행사장 의무실 · 자동심장충격기(AED)<br>
+      • <b>미화·청소·폐기물</b>: 행사장 청소 · 분리수거 · 폐기물 처리 · 청소 차량<br>
+      • <b>셔틀버스·의전차량</b>: 관람객 셔틀버스 · VIP·출연진 의전차량 · 운행 기사<br>
+      • <b>현장 스태프·알바</b>: 행사 보조·안내 · 설치·철거 보조 · 당일·주말 단기 알바<br>
       • <b>현수막·출력·사인물</b>: 현수막 · 실사출력 · 포맥스 · X배너 · 배너 거치대 · 입간판 · 사인물<br>
       • <b>등록·매표</b>: 사전등록 · QR 체크인 · 키오스크 발권 · 출입증 출력 · 등록대 운영 · 현장 발권 · 세션 출결 — 위 용어를 검색창에 그대로 입력하면 관련 글을 찾을 수 있습니다.</span>
     </div>
@@ -1777,7 +1819,12 @@
       <span><b>지급일 기준</b>으로 일반 인적용역 사업소득 원천징수세율(지방소득세 포함)이 <b>2026년 12월 31일까지 3.3%</b>, <b>2027년 1월 1일부터 2.2%</b>로 인하됩니다(법률 제22151호). 단, 의료보건·보험모집인·방문판매·음료품 계약배달 판매원은 3.3%가 유지됩니다.</span>
     </div>
     <div class="guide-row">
-      <strong>드론·항공촬영 안전 기준 (필수)</strong>
+      <strong>드론 촬영·드론쇼 · 특수효과·불꽃 법적 기준 (필수)</strong>
+      <span>• <b>드론·드론쇼</b>: 초경량비행장치사용사업 · 비행/야간비행 승인(드론원스톱)<br>
+      • <b>불꽃쇼·연화</b>: 경찰서 화약류 사용 허가 · 화약류관리보안책임자 배치</span>
+    </div>
+    <div class="guide-row">
+      <strong>드론 촬영·드론쇼 안전 기준 (필수)</strong>
       <span>영리 드론 촬영은 <b>초경량비행장치사용사업</b> 등록이 필요하며, <b>야외·야간 드론 촬영은 관계 기관(국토교통부·드론원스톱 등)으로부터 야간비행 특별승인 및 비행·항공촬영 허가를 사전 취득한 팀만 촬영을 허가</b>합니다.</span>
     </div>
     <div class="guide-row">
@@ -1820,15 +1867,16 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=be45b069"></script>
+<script src="data/listings.js?v=75a3ab54"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const MV_API = "";  // 양방향 시장 v2 — 독립 웹은 백엔드 없음(1분 요청서는 복사 방식)
   const FESTIVALS_SRC = "data/festivals.js?v=a2d61e84";
   const AWARDS_SRC = "data/awards.js?v=d98a7ca5";
-  const CATS = ["전체", "턴키(일괄)", "총감독", "무대감독(SM)", "음향", "조명", "레이저", "무대·트러스", "LED(영상)", "프로젝션·맵핑", "중계", "동시통역·번역", "드론·항공촬영", "특수효과", "경호·안전·주차", "안전·가설·펜스", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "현수막·출력·사인물", "등록·매표", "화장실·냉난방기", "푸드트럭·입점", "사진·영상·드론", "진행·MC·공연", "디제잉", "악기·백라인 세팅/철수", "기타"];
-  const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대감독(SM)·조감독(AD)", "음향감독", "조명감독", "레이저 연출", "LED·영상감독", "프로젝션·맵핑 감독", "중계감독(PD·TD)", "동시통역·번역", "드론·항공촬영", "설치·철거 크루", "운행·장비 기사", "진행·MC·공연", "DJ·디제잉", "악기·백라인", "경호·안전·주차", "등록·매표", "출력·사인물 제작", "장비·렌탈 공급", "입점·셀러", "기타"];
+  const CATS = ["전체", "턴키(일괄)", "총감독", "무대진행 감독", "음향", "조명", "레이저", "무대·트러스", "LED(영상)", "프로젝션·맵핑", "중계", "특수효과·불꽃", "드론 촬영·드론쇼", "사진·영상 기록", "무대미술·세트·소품", "동시통역·번역", "진행·MC·공연", "디제잉", "악기·백라인 세팅/철수", "경호·안전·주차", "응급의료·구급차", "안전·가설·펜스", "가설 전기·임시전력", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "현수막·출력·사인물", "등록·매표", "셔틀버스·의전차량", "화장실·냉난방기", "미화·청소·폐기물", "푸드트럭·입점", "현장 스태프·알바", "기타"];
+  const SCALE_OPTIONS = ["단독 메인 행사", "행사 내 피날레·부대 연출"];  // 드론 촬영·드론쇼 / 특수효과·불꽃 전용 규모 구분
+  const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대진행 감독·조감독", "음향감독", "조명감독", "레이저 연출", "LED·영상감독", "프로젝션·맵핑 감독", "중계감독", "특수효과·불꽃", "드론 촬영·드론쇼", "사진·영상 기록", "무대미술·세트·소품", "동시통역·번역", "진행·MC·공연", "DJ·디제잉", "악기·백라인", "설치·철거 크루", "현장 스태프·알바", "운행·장비 기사", "셔틀버스·의전차량", "경호·안전·주차", "응급의료·구급차", "등록·매표", "출력·사인물 제작", "가설 전기·임시전력", "장비·렌탈 공급", "미화·청소·폐기물", "입점·셀러", "기타"];
   const SIDO_LIST = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
   const SGG = {
     "서울": ["종로구", "중구", "용산구", "성동구", "광진구", "동대문구", "중랑구", "성북구", "강북구", "도봉구", "노원구", "은평구", "서대문구", "마포구", "양천구", "강서구", "구로구", "금천구", "영등포구", "동작구", "관악구", "서초구", "강남구", "송파구", "강동구"],
@@ -2007,54 +2055,83 @@
     return out.join(", ");
   }
 
+  // 2027-01-02 직책·분야 확장·통일 — 구 분야명을 새 표준명으로 읽는다(기존 저장 DB·공고 호환).
+  const LEGACY_CAT = {
+    "무대감독(SM)": "무대진행 감독", "무대감독": "무대진행 감독", "무대진행감독": "무대진행 감독",
+    "드론·항공촬영": "드론 촬영·드론쇼", "드론촬영": "드론 촬영·드론쇼", "드론 촬영": "드론 촬영·드론쇼",
+    "사진·영상·드론": "사진·영상 기록", "사진·영상": "사진·영상 기록",
+    "특수효과": "특수효과·불꽃", "특수효과·불꽃쇼": "특수효과·불꽃",
+    "무대미술": "무대미술·세트·소품", "가설전기": "가설 전기·임시전력", "임시전력": "가설 전기·임시전력", "가설 전기": "가설 전기·임시전력",
+    "응급의료": "응급의료·구급차", "구급차": "응급의료·구급차",
+    "미화·청소": "미화·청소·폐기물", "청소·폐기물": "미화·청소·폐기물",
+    "셔틀버스": "셔틀버스·의전차량", "의전차량": "셔틀버스·의전차량",
+    "현장 스태프": "현장 스태프·알바", "현장스태프": "현장 스태프·알바", "스태프·알바": "현장 스태프·알바"
+  };
+  function normalizeCategory(c) { const v = (c || "").trim(); return LEGACY_CAT[v] || v; }
+  function catOf(p) { return normalizeCategory(p && p.category); }
   function normalizeRole(role, category, kind) {
     const r = (role || "").trim();
-    const c = (category || "").trim();
-    if (r === "기타" && c === "드론·항공촬영") return "드론·항공촬영";
+    const c = normalizeCategory(category);
+    // '기타'·빈 역할은 분야(category)로 새 표준 직책을 찾는다 — 사진·영상·드론 / 드론·항공촬영 / 특수효과 시대의 저장값 호환.
+    if (r === "기타" || r === "") {
+      const byCat = {
+        "드론 촬영·드론쇼": "드론 촬영·드론쇼", "사진·영상 기록": "사진·영상 기록", "특수효과·불꽃": "특수효과·불꽃",
+        "무대미술·세트·소품": "무대미술·세트·소품", "현장 스태프·알바": "현장 스태프·알바", "셔틀버스·의전차량": "셔틀버스·의전차량",
+        "응급의료·구급차": "응급의료·구급차", "가설 전기·임시전력": "가설 전기·임시전력", "미화·청소·폐기물": "미화·청소·폐기물"
+      };
+      if (c && byCat[c]) return byCat[c];
+      if (r === "기타") return "기타";
+      if (kind === "equip") return "장비·렌탈 공급";
+      if (kind === "food") return "입점·셀러";
+      return "기타";
+    }
     if (ROLE_OPTIONS.indexOf(r) >= 0) return r;
     if (["턴키 수주·발주", "턴키", "턴키 수주 발주", "턴키(일괄) 수주"].indexOf(r) >= 0) return "턴키(일괄)";
-    if (["무대감독", "무대감독(SM)", "SM", "조감독", "조감독(AD)", "무대감독·조감독", "무대감독(SM) · 조감독(AD)"].indexOf(r) >= 0) return "무대감독(SM)·조감독(AD)";
+    if (["무대감독", "무대감독(SM)", "SM", "조감독", "조감독(AD)", "무대감독·조감독", "무대감독(SM) · 조감독(AD)", "무대감독(SM)·조감독(AD)", "무대진행 감독", "무대진행감독", "무대진행 감독·조감독", "무대진행감독·조감독", "무대진행", "스테이지 매니저", "stage manager"].indexOf(r) >= 0) return "무대진행 감독·조감독";
     if (["음향감독", "음향감독·오퍼레이터", "음향 오퍼", "음향 오퍼레이터", "음향감독·오퍼", "음향 엔지니어", "음향 오퍼레이터(엔지니어)"].indexOf(r) >= 0) return "음향감독";
     if (["조명감독", "조명감독·오퍼레이터", "조명 오퍼", "조명 오퍼레이터"].indexOf(r) >= 0) return "조명감독";
     if (["LED·영상감독", "LED·영상감독·오퍼레이터", "LED 오퍼", "LED·영상 오퍼레이터", "LED 오퍼레이터", "영상감독·오퍼레이터", "영상 오퍼"].indexOf(r) >= 0) return "LED·영상감독";
-    if (["중계감독", "중계감독(PD·TD)", "중계감독·TD/PD", "중계감독·PD/TD", "중계감독·TD", "중계 오퍼", "TD", "PD", "TD/PD", "스위처"].indexOf(r) >= 0) return "중계감독(PD·TD)";
-    if (["드론·항공촬영", "드론", "항공촬영", "드론 촬영", "드론촬영", "드론·영상"].indexOf(r) >= 0 || (r === "기타" && c === "드론·항공촬영")) return "드론·항공촬영";
-    if (["크루", "설치 크루", "철거 크루", "알바", "스태프", "설치·철거", "설치·철거 크루"].indexOf(r) >= 0) {
+    if (["중계감독", "중계감독(PD·TD)", "중계감독·TD/PD", "중계감독·PD/TD", "중계감독·TD", "중계감독(스위처)", "중계감독(스위처·오디오)", "중계감독(TD·스위처)", "중계 오퍼", "TD", "PD", "TD/PD", "스위처"].indexOf(r) >= 0) return "중계감독";
+    if (["특수효과·불꽃", "특수효과", "특수효과팀", "불꽃", "불꽃쇼", "연화", "화약 불꽃", "스파큘라", "CO2"].indexOf(r) >= 0) return "특수효과·불꽃";
+    if (["드론 촬영·드론쇼", "드론·항공촬영", "드론", "항공촬영", "드론 촬영", "드론촬영", "드론·영상", "드론쇼", "드론 라이트쇼", "군집 드론", "항공촬영팀", "드론촬영팀"].indexOf(r) >= 0) return "드론 촬영·드론쇼";
+    if (["사진·영상 기록", "사진·영상·드론", "사진·영상", "사진", "영상 촬영", "사진 촬영", "행사 사진", "행사 스케치", "촬영팀", "사진팀", "영상팀", "스케치 촬영"].indexOf(r) >= 0) return "사진·영상 기록";
+    if (["무대미술·세트·소품", "무대미술", "세트", "소품", "무대 세트", "세트 제작", "소품 제작", "조형"].indexOf(r) >= 0) return "무대미술·세트·소품";
+    if (["크루", "설치 크루", "철거 크루", "설치·철거", "설치·철거 크루"].indexOf(r) >= 0) {
       if (c === "경호·안전·주차") return "경호·안전·주차";
       if (c === "악기·백라인 세팅/철수") return "악기·백라인";
       return "설치·철거 크루";
     }
+    if (["현장 스태프·알바", "현장 스태프", "현장스태프", "스태프", "알바", "보조 인력", "보조인력", "행사 스태프", "스텝"].indexOf(r) >= 0) return "현장 스태프·알바";
     if (["운행기사", "장비기사", "운행·장비기사", "차량기사", "운행·장비 기사"].indexOf(r) >= 0) return "운행·장비 기사";
-    if (["DJ·디제잉", "DJ", "디제이", "디제잉", "DJ팀", "디제잉팀", "디제잉 공연", "클럽 DJ"].indexOf(r) >= 0 || (r === "기타" && c === "디제잉")) return "DJ·디제잉";
+    if (["셔틀버스·의전차량", "셔틀버스", "셔틀", "의전차량", "의전 차량", "의전", "셔틀 기사", "버스 기사"].indexOf(r) >= 0) return "셔틀버스·의전차량";
+    if (["DJ·디제잉", "DJ", "디제이", "디제잉", "DJ팀", "디제잉팀", "디제잉 공연", "클럽 DJ"].indexOf(r) >= 0) return "DJ·디제잉";
     if (["MC·사회자", "통역·수어", "공연팀·버스킹", "진행·MC", "MC", "사회자", "진행·MC·공연"].indexOf(r) >= 0) return "진행·MC·공연";
     if (["악기·백라인", "백라인", "스테이지핸드"].indexOf(r) >= 0) return "악기·백라인";
     if (["경호·안전", "경호·안전·주차", "경호", "주차"].indexOf(r) >= 0) return "경호·안전·주차";
+    if (["응급의료·구급차", "응급의료", "구급차", "의료진", "간호사", "응급구조사", "구급대", "의무실"].indexOf(r) >= 0) return "응급의료·구급차";
     if (["등록·매표", "등록매표", "등록·매표 운영", "등록대 운영", "등록대", "QR 체크인", "키오스크 발권", "사전등록", "현장 발권", "출입증 출력", "매표"].indexOf(r) >= 0) return "등록·매표";
+    if (["가설 전기·임시전력", "가설 전기", "가설전기", "임시전력", "임시 전력", "한전 임시전력", "가설분전반", "배전", "전기"].indexOf(r) >= 0) return "가설 전기·임시전력";
     if (["장비·렌탈 공급", "장비·렌탈", "렌탈 공급"].indexOf(r) >= 0) return "장비·렌탈 공급";
+    if (["미화·청소·폐기물", "미화", "청소", "청소·미화", "폐기물", "분리수거", "청소 용역", "미화원"].indexOf(r) >= 0) return "미화·청소·폐기물";
     if (["입점·셀러", "입점", "셀러"].indexOf(r) >= 0) return "입점·셀러";
-    if (["레이저 연출", "레이저", "레이저 오퍼", "레이저 오퍼레이터", "레이저팀", "레이저 쇼", "레이저쇼", "레이저 연출팀"].indexOf(r) >= 0 || (r === "기타" && c === "레이저")) return "레이저 연출";
-    if (["프로젝션·맵핑 감독", "프로젝션·맵핑", "프로젝션 맵핑", "빔맵핑", "미디어파사드", "프로젝션 감독"].indexOf(r) >= 0 || (r === "기타" && c === "프로젝션·맵핑")) return "프로젝션·맵핑 감독";
-    if (["동시통역·번역", "동시통역", "통역", "번역", "통역사", "번역가", "국제회의 통역"].indexOf(r) >= 0 || (r === "기타" && c === "동시통역·번역")) return "동시통역·번역";
-    if (["출력·사인물 제작", "출력·사인물", "현수막", "현수막·출력·사인물", "출력", "사인물", "실사출력"].indexOf(r) >= 0 || (r === "기타" && c === "현수막·출력·사인물")) return "출력·사인물 제작";
+    if (["레이저 연출", "레이저", "레이저 오퍼", "레이저 오퍼레이터", "레이저팀", "레이저 쇼", "레이저쇼", "레이저 연출팀"].indexOf(r) >= 0) return "레이저 연출";
+    if (["프로젝션·맵핑 감독", "프로젝션·맵핑", "프로젝션 맵핑", "빔맵핑", "미디어파사드", "프로젝션 감독"].indexOf(r) >= 0) return "프로젝션·맵핑 감독";
+    if (["동시통역·번역", "동시통역", "통역", "번역", "통역사", "번역가", "국제회의 통역"].indexOf(r) >= 0) return "동시통역·번역";
+    if (["출력·사인물 제작", "출력·사인물", "현수막", "현수막·출력·사인물", "출력", "사인물", "실사출력"].indexOf(r) >= 0) return "출력·사인물 제작";
     if (r === "오퍼") {
       if (c === "음향") return "음향감독";
       if (c === "조명") return "조명감독";
       if (c === "레이저") return "레이저 연출";
       if (c === "LED(영상)") return "LED·영상감독";
       if (c === "프로젝션·맵핑") return "프로젝션·맵핑 감독";
-      if (c === "중계") return "중계감독(PD·TD)";
+      if (c === "중계") return "중계감독";
       if (c === "무대·트러스") return "설치·철거 크루";
       return "기타";
     }
     if (r === "총감독") return "총감독";
-    if (!r) {
-      if (kind === "equip") return "장비·렌탈 공급";
-      if (kind === "food") return "입점·셀러";
-      return "기타";
-    }
     return "기타";
   }
-  const roleOf = (p) => p.role_norm || normalizeRole(p.role_level, p.category, p.kind);
+  const roleOf = (p) => normalizeRole(p.role_norm || p.role_level || p.category, p.category, p.kind);
 
   // 진행·MC·공연 → 세부분야 '버스킹·인디·어쿠스틱' 전용 조건 3줄.
   // 저장 형식: '세부분야|공연 구성|공연 시간|PA 음향' (예: 버스킹·인디·어쿠스틱|듀오|40분 × 2회|현장 PA 제공)
@@ -2205,7 +2282,7 @@
       const top = el("div", "badges");
       if (p.status !== "open") top.appendChild(el("span", "tag closed", "섭외마감"));
       if (p.is_sample) top.appendChild(el("span", "tag sample", "예시"));
-      if (p.category) top.appendChild(el("span", "tag", p.category));
+      if (catOf(p)) top.appendChild(el("span", "tag", catOf(p)));
       main.appendChild(top);
       main.appendChild(el("div", "act-title", p.title));
       const meta = el("div", "act-meta");
@@ -2395,7 +2472,7 @@
     ["동시통역", "통역", "번역", "통역부스", "리시버", "국제회의 통역"],
     ["현수막", "출력", "사인물", "실사출력", "포맥스", "배너", "X배너"],
     ["디제잉", "디제이", "dj", "dj팀", "디제잉팀", "디제잉 공연", "cdj", "턴테이블"],
-    ["무대감독", "stage manager", "스테이지 매니저"],
+    ["무대진행 감독", "무대진행", "무대진행 감독·조감독", "무대감독", "stage manager", "스테이지 매니저"],
     ["테크니컬 디렉터", "테크니컬디렉터", "기술감독"],
     ["테크런", "테크 리허설", "tech run"],
     ["큐시트", "cue sheet", "콜시트"],
@@ -2407,9 +2484,18 @@
     ["픽셀피치", "피치", "pixel pitch"],
     ["리프레시", "refresh", "주사율"],
     ["리시빙카드", "수신카드", "receiving card"],
-    ["스위처", "switcher"],
+    ["스위처", "switcher", "중계감독"],
     ["자막기", "자막", "cg"],
-    ["사전등록", "사전 등록", "pre-registration"]
+    ["사전등록", "사전 등록", "pre-registration"],
+    ["드론 촬영·드론쇼", "드론", "드론촬영", "항공촬영", "드론쇼", "드론 라이트쇼", "군집 드론", "초경량비행장치사용사업"],
+    ["특수효과·불꽃", "특수효과", "불꽃", "불꽃쇼", "연화", "화약", "스파큘라", "CO2", "콜드스파크"],
+    ["사진·영상 기록", "사진", "영상 촬영", "스케치 사진", "하이라이트", "릴스", "촬영팀", "스틸"],
+    ["가설 전기·임시전력", "가설 전기", "가설전기", "임시전력", "임시 전력", "한전", "가설분전반", "배전"],
+    ["응급의료·구급차", "구급차", "응급의료", "응급구조사", "간호사", "AED", "의료진"],
+    ["미화·청소·폐기물", "미화", "청소", "폐기물", "분리수거"],
+    ["셔틀버스·의전차량", "셔틀버스", "셔틀", "의전차량", "의전"],
+    ["무대미술·세트·소품", "무대미술", "세트", "소품", "조형"],
+    ["현장 스태프·알바", "현장 스태프", "스태프", "알바", "보조 인력"]
   ];
   function tokenMatch(hay, tok) {
     if (hay.includes(tok)) return true;
@@ -2426,7 +2512,7 @@
     const q = state.q.trim().toLowerCase();
     const list = (board.listings || []).filter((p) => {
       if (state.kind !== "all" && p.kind !== state.kind) return false;
-      if (state.cat !== "전체" && p.category !== state.cat) return false;
+      if (state.cat !== "전체" && catOf(p) !== state.cat) return false;
       if (state.level !== "전체" && roleOf(p) !== state.level) return false;
       if (state.sido !== "전체" && !regionMatchesSido(p.region, state.sido)) return false;
       if (state.sido !== "전체" && state.sgg !== "전체" && !regionMatchesSgg(p.region, state.sgg)) return false;
@@ -2438,7 +2524,7 @@
         // 공백으로 구분한 여러 단어는 모두 포함(AND)해야 매칭 — "대전 조명", "킨텍스 부스" 등
         const tokens = q.split(/\s+/).filter(Boolean);
         if (tokens.length) {
-          const hay = [p.title, p.category, roleOf(p), p.role_level, p.region, p.place_text, p.gear_text, p.duty_text, p.perks_text, p.org_name, p.summary, p.schedule_text, p.pay_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work, p.perf_text, p.reg_text].join(" ").toLowerCase();
+          const hay = [p.title, catOf(p), p.category, roleOf(p), p.role_level, p.region, p.place_text, p.gear_text, p.duty_text, p.perks_text, p.org_name, p.summary, p.schedule_text, p.pay_text, p.scale_text, p.pay_timing, p.weather_policy, p.scope_text, p.layer_work, p.perf_text, p.reg_text].join(" ").toLowerCase();
           if (!tokens.every((t) => tokenMatch(hay, t))) return false;
         }
       }
@@ -2482,9 +2568,11 @@
       if (p.official_url) {
         badges.appendChild(el("span", p.is_official_domain ? "tag talent" : "tag turnkey", p.is_official_domain ? "공식 도메인 확인" : "외부 링크 확인"));
       }
-      badges.appendChild(el("span", "tag" + (p.category === "턴키(일괄)" ? " turnkey" : ""), p.category));
+      const pcat = catOf(p);
+      badges.appendChild(el("span", "tag" + (pcat === "턴키(일괄)" ? " turnkey" : ""), pcat));
       const rn = roleOf(p);
-      if (rn && rn !== p.category) badges.appendChild(el("span", "tag", rn));
+      if (rn && rn !== pcat) badges.appendChild(el("span", "tag", rn));
+      if (p.scale_text) badges.appendChild(el("span", "tag", p.scale_text));
       const pfCard = parsePerf(p.perf_text);
       if (pfCard && pfCard.sub) badges.appendChild(el("span", "tag talent", pfCard.sub));
       const vn = venueOf(p);
@@ -2575,9 +2663,11 @@
     const badges = $("dBadges");
     badges.textContent = "";
     cardBadges(p, badges);
-    badges.appendChild(el("span", "tag" + (p.category === "턴키(일괄)" ? " turnkey" : ""), p.category));
+    const pcat = catOf(p);
+    badges.appendChild(el("span", "tag" + (pcat === "턴키(일괄)" ? " turnkey" : ""), pcat));
     const rn = roleOf(p);
-    if (rn && rn !== p.category) badges.appendChild(el("span", "tag", rn));
+    if (rn && rn !== pcat) badges.appendChild(el("span", "tag", rn));
+    if (p.scale_text) badges.appendChild(el("span", "tag", p.scale_text));
     const pfDetail = parsePerf(p.perf_text);
     if (pfDetail && pfDetail.sub) badges.appendChild(el("span", "tag talent", pfDetail.sub));
     const vDetail = venueOf(p);
@@ -2587,7 +2677,7 @@
 
     const meta = $("dMeta");
     meta.textContent = "";
-    const isDirMeta = rn === "총감독" || rn === "무대감독(SM)·조감독(AD)";
+    const isDirMeta = rn === "총감독" || rn === "무대진행 감독·조감독";
     const isTkMeta = rn === "턴키(일괄)";
     const payBadgeList = paymentBadges(p);
     const payExtra = payLineOf(p).filter((x) => payBadgeList.indexOf(x) < 0);
@@ -2618,6 +2708,7 @@
     if (!isDirMeta && !isTkMeta && p.scope_text) metaRows.push(["투입 범위", p.scope_text]);
     // 레이어(고소) 작업은 실제 고소 작업이 있는 경우("있음")에만 노출 — 없음·해당 없음·공란은 행 자체를 숨긴다.
     if (/있음/.test(p.layer_work || "")) metaRows.push(["레이어(고소) 작업", p.layer_work]);
+    if (p.scale_text) metaRows.push(["규모 구분", p.scale_text]);
     const extraCond = extraConditionText(p);
     if (extraCond) metaRows.push(["조건", extraCond]);
     if (p.org_name) metaRows.push(["업체·기관", p.org_name]);
@@ -2752,6 +2843,22 @@
     $("wcCategory").innerHTML = CATS.filter((c) => c !== "전체").map((c) => '<option value="' + mvEsc(c) + '">' + mvEsc(c) + '</option>').join("");
     $("wcRole").innerHTML = '<option value="">선택 안 함</option>' + ROLE_OPTIONS.map((r) => '<option value="' + mvEsc(r) + '">' + mvEsc(r) + '</option>').join("");
     $("wcRegion").innerHTML = ["전국"].concat(SIDO_LIST).map((r) => '<option value="' + mvEsc(r) + '">' + mvEsc(r) + '</option>').join("");
+    // 드론 촬영·드론쇼 / 특수효과·불꽃 — 규모 구분 선택(단독 메인 행사 / 행사 내 피날레·부대 연출)
+    if ($("wcScale")) $("wcScale").innerHTML = '<option value="">선택 안 함</option>' + SCALE_OPTIONS.map((v) => '<option value="' + mvEsc(v) + '">' + mvEsc(v) + '</option>').join("");
+    if ($("wcCategory") && !$("wcCategory").dataset.scaleBound) {
+      $("wcCategory").dataset.scaleBound = "1";
+      $("wcCategory").addEventListener("change", syncWebScaleUi);
+    }
+    syncWebScaleUi();
+  }
+  function syncWebScaleUi() {
+    const cat = $("wcCategory") ? $("wcCategory").value : "";
+    const on = cat === "드론 촬영·드론쇼" || cat === "특수효과·불꽃";
+    if ($("wcScaleField")) $("wcScaleField").style.display = on ? "flex" : "none";
+    if (!on && $("wcScale")) $("wcScale").value = "";
+    if ($("wcScaleHint")) $("wcScaleHint").textContent = !on ? "" : (cat === "드론 촬영·드론쇼"
+      ? "드론쇼: 초경량비행장치사용사업 · 비행/야간비행 승인(드론원스톱)"
+      : "불꽃쇼·연화: 경찰서 화약류 사용 허가 · 화약류관리보안책임자 배치");
   }
   async function submitWebListing(btn) {
     const err = $("wcErr");
@@ -2773,6 +2880,7 @@
       summary: ($("wcSummary").value || "").trim(),
       author_name: ($("wcAuthor").value || "").trim(),
       contact: contact,
+      scale_text: ($("wcScale") && $("wcScale").value) || "",
       hp_website: ($("wcHp").value || "").trim()
     };
     const old = btn.textContent;
@@ -2830,7 +2938,7 @@
       official_url: x.official_url || "", summary: x.summary || "", pay_timing: x.pay_timing || "",
       weather_policy: x.weather_policy || "", scope_text: x.scope_text || "", layer_work: x.layer_work || "",
       place_text: x.place_text || "", duty_text: x.duty_text || "", perf_text: x.perf_text || "",
-      reg_text: x.reg_text || "", is_urgent: !!x.is_urgent, status: "open", is_sample: false,
+      reg_text: x.reg_text || "", scale_text: x.scale_text || "", is_urgent: !!x.is_urgent, status: "open", is_sample: false,
       source: "ssot", deep_key: "sub:" + uuid, published_at: x.published_at || x.created_at || ""
     };
   }
