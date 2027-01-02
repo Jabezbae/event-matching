@@ -775,6 +775,22 @@
 }
 /* ══ 🎆 2027 새해 인사 배지 END ══ */
 
+/* ══ 🛡️ 안전·재해대처 태그 필터 · 투명 가격표 배지 · 신고/면책 (2027-01-02) START ══ */
+  .safety-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 7px; min-width: 0; }
+  .safety-head { font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .safety-chip { min-height: 40px; padding: 0 10px; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; }
+  .safety-chip .safety-n { min-width: 16px; padding: 1px 4px; border-radius: 999px; background: var(--line); color: var(--muted); font-size: 10.5px; font-weight: 800; line-height: 1.35; }
+  .safety-chip.active { background: var(--ok-weak); color: var(--ok); border-color: var(--ok); }
+  .safety-chip.active .safety-n { background: var(--ok); color: #fff; }
+  .tag.safety { background: var(--ok-weak); color: var(--ok); border: 1px solid var(--ok); }
+  .tag.biz { background: var(--primary-weak); color: var(--primary); }
+  .tag.menu-open { background: var(--ok-weak); color: var(--ok); border: 1px solid var(--ok); }
+  .tag.holiday { background: var(--danger-weak); color: var(--danger); }
+  .disclaimer-line { margin: 0; font-size: 11.5px; color: var(--muted); background: var(--card-2); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; line-height: 1.5; }
+  .report-inline { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .mv-bid-break { font-size: 10.5px; color: var(--muted); }
+/* ══ 🛡️ 안전·재해대처 태그 필터 · 투명 가격표 배지 · 신고/면책 END ══ */
+
   /* ── 독립 웹 버전 추가 스타일 ───────────────────────── */
   .hero-pill {
     display: inline-flex; align-items: center; gap: 6px;
@@ -878,7 +894,7 @@
     </article>
     <article class="mv-entry mv-partner">
       <h2><span aria-hidden="true">🛠️</span> 일·협력 찾으시는 분 <span class="mv-role mv-role-navy">협력 파트너</span></h2>
-      <p class="mv-counts">나라장터 <strong id="mvBidN">—</strong> · 낙찰·협력 <strong id="mvAwardN">—</strong><br>월별 축제 <strong id="mvFestN">—</strong>건</p>
+      <p class="mv-counts">입찰·공고 <strong id="mvBidN">—</strong> · 낙찰·협력 <strong id="mvAwardN">—</strong><br>월별 축제 <strong id="mvFestN">—</strong>건<br><span class="mv-bid-break" id="mvBidBreak">전체 — (나라장터 — · 자체 — · 방송사 —)</span></p>
       <div class="mv-actions">
         <button type="button" class="mv-btn mv-btn-navy" id="mvDirBtn">🏢 업체 명함</button>
       </div>
@@ -904,6 +920,12 @@
       <button type="button" class="bid-chip" data-bid="g2b" aria-pressed="false">나라장터 <span class="bid-n" id="bidNG2b">0</span></button>
       <button type="button" class="bid-chip" data-bid="private" aria-pressed="false">자체·민간 <span class="bid-n" id="bidNPrivate">0</span></button>
       <button type="button" class="bid-chip" data-bid="broadcast" aria-pressed="false">방송사 <span class="bid-n" id="bidNBroadcast">0</span></button>
+    </div>
+    <div class="safety-filter" id="safetyFilter" role="group" aria-label="안전·재해대처 태그 필터">
+      <span class="safety-head">🛡️ 안전·재해대처</span>
+      <button type="button" class="chip safety-chip" data-safety="안전요원" aria-pressed="false">안전요원 <span class="safety-n">0</span></button>
+      <button type="button" class="chip safety-chip" data-safety="구조계산서" aria-pressed="false">구조계산서 <span class="safety-n">0</span></button>
+      <button type="button" class="chip safety-chip" data-safety="축제보험" aria-pressed="false">축제보험 <span class="safety-n">0</span></button>
     </div>
   </section>
 
@@ -938,6 +960,7 @@
     <div class="notice-bar" id="festNote">
       • <strong>출처:</strong> 공공데이터포털 전국문화축제표준데이터 · 문화체육관광부 지역축제 목록 · 지자체 공식 공고 (2026-12-28 수집)<br>
       • <strong>매년 예정</strong>은 2026년 최근 회차 기준 일정이며, 2027년 일정이 발표되면 기간이 달라질 수 있습니다. 입찰·계약 전 공식 공고 원문에서 꼭 확인하세요.<br>
+      • <strong>[연휴] 꼬리표:</strong> 2027년 관공서 공휴일·대체공휴일 기준 <strong>3일 이상 연휴</strong>(우주항공청 「2027년 월력요항」, 총 10회) 기간에 걸친 축제에만 붙였습니다 — 신정 1.1~1.3 · 설 2.6~2.9 · 3·1절 2.27~3.1 · 노동절 5.1~5.3 · 제헌절 7.17~7.19 · 광복절 8.14~8.16 · 추석 9.14~9.16 · 개천절 10.2~10.4 · 한글날 10.9~10.11 · 성탄절 12.25~12.27 (2027년 날짜가 확인된 축제만 판정).<br>
       • <strong>활용 팁:</strong> 축제는 보통 개최 <strong>2~3개월 전</strong> 나라장터·지자체 입찰 공고와 업체 선정이 이뤄지므로, 카드의 준비 팁을 보고 미리 영업·견적을 준비하세요.
     </div>
   </section>
@@ -1682,6 +1705,12 @@
         <div class="field"><label class="label" for="wcCategory">분야 *</label><select class="select" id="wcCategory"></select></div>
       </div>
       <div class="hint-txt" id="wcKindHint" style="display:none;">나라장터 외 지자체·재단·대학·기업·기획사의 직접 발주·견적 요청</div>
+      <div class="field" id="wcFoodOpenField" style="display:none;">
+        <label class="check-line" for="wcFoodOpen"><input type="checkbox" id="wcFoodOpen"> 메뉴·가격·중량 사전 공개 <span class="label-sub">(푸드 · 투명 가격표 배지)</span></label>
+      </div>
+      <div class="field" id="wcBizField">
+        <label class="check-line" for="wcBizOwned"><input type="checkbox" id="wcBizOwned"> 사업자 보유 <span class="label-sub">(사업자등록 업체)</span></label>
+      </div>
       <div class="two-col">
         <div class="field"><label class="label" for="wcRole">역할 <span class="label-sub">(선택)</span></label><select class="select" id="wcRole"></select></div>
         <div class="field"><label class="label" for="wcRegion">지역</label><select class="select" id="wcRegion"></select></div>
@@ -1706,6 +1735,7 @@
       <p class="mv-err" id="wcErr" role="alert" style="display:none;"></p>
       <button type="button" class="mv-btn mv-btn-amber" id="wcSubmit">글 등록 신청</button>
       <div class="modal-note">※ 접수 후 담당자 확인을 거쳐 게시됩니다. 게시 전에는 목록에 보이지 않습니다.</div>
+      <p class="disclaimer-line" id="wcDisclaimer">큐 온은 정보·연락 공간이며, 실제 계약·정산·이행 책임은 당사자에게 있습니다.</p>
     </form>
     <div class="guide-row">
       <strong>어떤 글을 올릴 수 있나요?</strong>
@@ -1771,6 +1801,36 @@
       <div class="app-title">예시 데이터 안내</div>
       <div class="app-desc">서비스 구성을 보여드리기 위한 예시 글이에요. 실제 등록·지원은 이 페이지 또는 피클 앱에서 할 수 있습니다.</div>
     </div>
+
+    <!-- 📄 표준계약서 · ⚖️ 면책 · 🚩 신고 (2027-01-02) -->
+    <a class="btn btn-secondary btn-block" id="dStdContractLink" href="https://www.mcst.go.kr/site/s_data/generalData/dataView.jsp?pMenuCD=0405050000&amp;pSeq=47" target="_blank" rel="noopener">📄 공식 표준계약서 보기 (공연예술기술지원 표준용역계약서)</a>
+    <p class="disclaimer-line" id="dDisclaimer">큐 온은 정보·연락 공간이며, 실제 계약·정산·이행 책임은 당사자에게 있습니다.</p>
+    <button type="button" class="btn btn-secondary btn-block" id="dReportBtn">🚩 이 글 신고</button>
+    <form id="dReportForm" class="report-inline" style="display:none;">
+      <div class="field">
+        <label class="label" for="dReportReason">신고 사유 *</label>
+        <select class="select" id="dReportReason">
+          <option value="">사유를 선택하세요</option>
+          <option value="spam">스팸·광고</option>
+          <option value="false_info">허위·과장 정보</option>
+          <option value="fee">금전 요구·사기 의심</option>
+          <option value="other">기타</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="dReportDetail">상세 내용 <span class="label-sub">(선택)</span></label>
+        <textarea class="textarea" id="dReportDetail" maxlength="300" placeholder="예: 다른 연락처로 선입금을 요구합니다"></textarea>
+      </div>
+      <div class="field">
+        <label class="label" for="dReportContact">회신 연락처 <span class="label-sub">(선택 · 비공개)</span></label>
+        <input class="input" id="dReportContact" type="text" maxlength="120" placeholder="전화번호 또는 이메일 (선택)">
+      </div>
+      <div class="two-col">
+        <button type="submit" class="btn btn-primary" id="dReportSubmit">신고 접수</button>
+        <button type="button" class="btn btn-secondary" id="dReportCancel">닫기</button>
+      </div>
+      <div class="hint-txt" id="dReportMsg" role="status"></div>
+    </form>
   </div>
 </div>
 
@@ -1851,6 +1911,7 @@
       • <b>셔틀버스·의전차량</b>: 관람객 셔틀버스 · VIP·출연진 의전차량 · 운행 기사<br>
       • <b>현장 스태프·알바</b>: 행사 보조·안내 · 설치·철거 보조 · 당일·주말 단기 알바<br>
       • <b>현수막·출력·사인물</b>: 현수막 · 실사출력 · 포맥스 · X배너 · 배너 거치대 · 입간판 · 사인물<br>
+      • <b>천막·집기·미니트러스</b>: <b>TFS 텐트</b>(인장막 구조 — 골조 사이 막에 장력을 주어 처짐 없이 성형, 5m 단위 확장·풍하중 설계, 대형 전시·공연·행사장) · <b>아치형/돔 텐트</b>(아치·돔 곡면 프레임에 막을 씌운 텐트 — 입구·포토존·대기 공간, 웨이트·계류줄 고정) · <b>차광막/그늘막</b>(HDPE 메쉬 — 자외선 90% 이상 차단·통기성, 그늘·대기 공간용) · <b>몽골텐트(MQ)</b>(3×3·5×5 사각 몽골천막 — 부스·접수대·대기 공간, 벽체·가림막 선택) · <b>캐노피</b>(3×3·3×6 즉석 접이식 천막 — 소형 부스·안내데스크)<br>
       • <b>등록·매표</b>: 사전등록 · QR 체크인 · 키오스크 발권 · 출입증 출력 · 등록대 운영 · 현장 발권 · 세션 출결 — 위 용어를 검색창에 그대로 입력하면 관련 글을 찾을 수 있습니다.</span>
     </div>
     <div class="guide-row">
@@ -1874,6 +1935,15 @@
     <div class="guide-row">
       <strong>원천징수 · 지급 기준 안내 (소득세법 개정)</strong>
       <span><b>지급일 기준</b>으로 일반 인적용역 사업소득 원천징수세율(지방소득세 포함)이 <b>2026년 12월 31일까지 3.3%</b>, <b>2027년 1월 1일부터 2.2%</b>로 인하됩니다(법률 제22151호). 단, 의료보건·보험모집인·방문판매·음료품 계약배달 판매원은 3.3%가 유지됩니다.</span>
+    </div>
+    <div class="guide-row">
+      <strong>🛡️ 안전·재해대처 태그 — 안전요원 · 구조계산서 · 축제보험</strong>
+      <span>• <b>안전요원</b>: 글에 '안전요원'·질서유지·안전 인력 배치가 적힌 구인·입찰 글<br>
+      • <b>구조계산서</b>: 무대·트러스·천막 등 가설구조의 구조검토서·구조안전 검토서·건축구조기술사 검토를 요구하는 글<br>
+      • <b>축제보험</b>: 영업배상책임보험·행사보험 가입(증명)을 조건으로 하는 글<br>
+      • 카드에 이 단어가 있으면 자동으로 <b>태그</b>가 붙고, 목록 위 <b>안전·재해대처 필터</b>로 모아 볼 수 있습니다.<br>
+      • <b>공연법 시행령</b>(2026. 8. 28. 시행 개정, 별표 1의2): 공연장 외 장소에서 1천명 이상 관람 예상 공연 — 1천명 이상 3천명 미만은 안전총괄책임자 1명 + 안전관리담당자 1명 이상, 3천명 이상은 안전총괄책임자 1명 + 안전관리담당자 2명 이상. 같은 영 제9조③: 1천명 이상 공연은 공연 개시 14일 전까지 재해대처계획 신고(변경 7일 전).<br>
+      • <b>재난 및 안전관리 기본법 시행령</b>(현행 시행 2027. 1. 1., 제73조의9·제73조의10): 순간 최대 관람객 1천명 이상 또는 산·수면·불·폭죽·가연성 물질을 쓰는 지역축제는 안전관리계획(안전관리 인력 확보·배치계획 포함)을 개최 3주 전까지 제출, 순간 최대 인원 5천명 이상 예상 지역축제·공연·체육행사 등은 지방자치단체장이 매년 실태조사.</span>
     </div>
     <div class="guide-row">
       <strong>드론 촬영·드론쇼 · 특수효과·불꽃 법적 기준 (필수)</strong>
@@ -1926,13 +1996,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/listings.js?v=6fbe99c1"></script>
+<script src="data/listings.js?v=fdfe411e"></script>
 <script>
 (function () {
   const SITE_URL = "https://jabezbae.github.io/event-matching/";
   const MV_API = "";  // 양방향 시장 v2 — 독립 웹은 백엔드 없음(1분 요청서는 복사 방식)
-  const FESTIVALS_SRC = "data/festivals.js?v=833dbbde";
-  const AWARDS_SRC = "data/awards.js?v=4562b2cf";
+  const FESTIVALS_SRC = "data/festivals.js?v=2ceaf354";
+  const AWARDS_SRC = "data/awards.js?v=3a951b2d";
   const CATS = ["전체", "턴키(일괄)", "총감독", "무대진행 감독", "음향", "조명", "레이저", "무대·트러스", "LED(영상)", "프로젝션·맵핑", "중계", "특수효과·불꽃", "드론 촬영·드론쇼", "사진·영상 기록", "무대미술·세트·소품", "동시통역·번역", "진행·MC·공연", "디제잉", "악기·백라인 세팅/철수", "경호·안전·주차", "응급의료·구급차", "안전·가설·펜스", "가설 전기·임시전력", "발전차·발전기", "천막·집기·미니트러스", "에어조형물·물놀이", "전시·행사 부스", "현수막·출력·사인물", "등록·매표", "셔틀버스·의전차량", "화장실·냉난방기", "미화·청소·폐기물", "푸드트럭·입점", "현장 스태프·알바", "기타"];
   const SCALE_OPTIONS = ["단독 메인 행사", "행사 내 피날레·부대 연출"];  // 드론 촬영·드론쇼 / 특수효과·불꽃 전용 규모 구분
   const ROLE_OPTIONS = ["턴키(일괄)", "총감독", "무대진행 감독·조감독", "음향감독", "조명감독", "레이저 연출", "LED·영상감독", "프로젝션·맵핑 감독", "중계감독", "특수효과·불꽃", "드론 촬영·드론쇼", "사진·영상 기록", "무대미술·세트·소품", "동시통역·번역", "진행·MC·공연", "DJ·디제잉", "악기·백라인", "설치·철거 크루", "현장 스태프·알바", "운행·장비 기사", "셔틀버스·의전차량", "경호·안전·주차", "응급의료·구급차", "등록·매표", "출력·사인물 제작", "가설 전기·임시전력", "장비·렌탈 공급", "미화·청소·폐기물", "입점·셀러", "기타"];
@@ -2212,6 +2282,7 @@
     teamOnly: false,
     urgentOnly: false,
     payFilter: "전체",
+    safety: "",
     bidFilter: "all",
     activeId: null
   };
@@ -2411,6 +2482,7 @@
     state.cat = "전체"; state.level = "전체"; state.sido = "전체"; state.sgg = "전체";
     state.sort = "urgent"; state.q = "";
     state.hideClosed = false; state.urgentOnly = false; state.payFilter = "전체";
+    state.safety = "";
     state.teamOnly = false;
     state.bidFilter = "all";
     $("searchInput").value = "";
@@ -2556,6 +2628,52 @@
     return false;
   }
 
+  // 🛡️ 안전·재해대처 태그 (2027-01-02) — 서버가 내려준 sf(A=안전요원·B=구조계산서·C=축제보험) 또는
+  //   글 본문 키워드로 판정한다(구인 recruit·입찰 public 글만). app.py SAFETY_TAG_PATTERNS 와 같은 규칙.
+  const SAFETY_TAGS = ["안전요원", "구조계산서", "축제보험"];
+  const SAFETY_RULES = [
+    /안전\s*요원|질서\s*유지|안전\s*인력|안전관리\s*인력|경호·안전/,
+    /구조\s*계산|구조\s*검토|구조안전\s*검토|건축구조기술사|풍하중[^\s]{0,8}구조/,
+    /축제\s*보험|행사\s*보험|행사보험|영업배상책임|배상책임\s*보험|배상책임보험|보험\s*가입/
+  ];
+  function safetyTagsOf(p) {
+    if (!p || (p.kind !== "recruit" && p.kind !== "public")) return [];
+    if (typeof p.sf === "string" && p.sf) {
+      const out = [];
+      if (p.sf.indexOf("A") >= 0) out.push("안전요원");
+      if (p.sf.indexOf("B") >= 0) out.push("구조계산서");
+      if (p.sf.indexOf("C") >= 0) out.push("축제보험");
+      return out;
+    }
+    const hay = [p.title, p.category, p.role_norm, p.role_level, p.gear_text, p.perks_text, p.duty_text, p.summary, p.perf_text, p.reg_text, p.scale_text, p.scope_text, p.place_text].join(" ");
+    const out = [];
+    SAFETY_RULES.forEach((rx, i) => { if (rx.test(hay)) out.push(SAFETY_TAGS[i]); });
+    return out;
+  }
+  // 🏷️ 신뢰 배지 — '사업자 보유'(선택 체크) · 푸드 '메뉴·가격·중량 사전 공개'(선택 체크)
+  function trustBadgesOf(p) {
+    const out = [];
+    const per = (p && p.perks_text) || "";
+    if (/사업자\s*보유/.test(per)) out.push("biz");
+    if (p && p.kind === "food" && /메뉴·가격·중량\s*사전\s*공개/.test(per)) out.push("menu-open");
+    return out;
+  }
+  function trustBadgeLabel(t) { return t === "biz" ? "사업자 보유" : "메뉴·가격·중량 사전 공개"; }
+  function syncSafetyChips() {
+    const wrap = $("safetyFilter");
+    if (!wrap) return;
+    const counts = { "안전요원": 0, "구조계산서": 0, "축제보험": 0 };
+    (board.listings || []).forEach((p) => { safetyTagsOf(p).forEach((t) => { if (counts[t] !== undefined) counts[t]++; }); });
+    wrap.querySelectorAll(".safety-chip").forEach((b) => {
+      const t = b.dataset.safety;
+      const on = state.safety === t;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      const n = b.querySelector(".safety-n");
+      if (n) n.textContent = String(counts[t] || 0);
+    });
+  }
+
   function filtered() {
     const q = state.q.trim().toLowerCase();
     const list = (board.listings || []).filter((p) => {
@@ -2569,6 +2687,7 @@
       if (state.teamOnly && p.category === "턴키(일괄)") return false;
       if (state.urgentOnly && !p.is_urgent) return false;
       if (state.payFilter !== "전체" && !matchesPay(p, state.payFilter)) return false;
+      if (state.safety && safetyTagsOf(p).indexOf(state.safety) < 0) return false;
       if (q) {
         // 공백으로 구분한 여러 단어는 모두 포함(AND)해야 매칭 — "대전 조명", "킨텍스 부스" 등
         const tokens = q.split(/\s+/).filter(Boolean);
@@ -2651,7 +2770,7 @@
     });
   }
   function hasNonBidFilters() {
-    return !!(state.q.trim() || state.cat !== "전체" || state.level !== "전체" || state.sido !== "전체" || state.hideClosed || state.teamOnly || state.urgentOnly || state.payFilter !== "전체");
+    return !!(state.q.trim() || state.cat !== "전체" || state.level !== "전체" || state.sido !== "전체" || state.hideClosed || state.teamOnly || state.urgentOnly || state.payFilter !== "전체" || state.safety);
   }
 
   function cardBadges(p, badges) {
@@ -2664,6 +2783,8 @@
       if (isBroadcastBid(p)) badges.appendChild(el("span", "tag broadcast", "방송사"));
       else badges.appendChild(el("span", isPrivateBid(p) ? "tag private" : "tag public", isPrivateBid(p) ? "자체·민간 입찰" : "나라장터"));
     }
+    safetyTagsOf(p).forEach((t) => badges.appendChild(el("span", "tag safety", "🛡️ " + t)));
+    trustBadgesOf(p).forEach((t) => badges.appendChild(el("span", "tag " + t, trustBadgeLabel(t))));
   }
 
   function makeListingCard(p) {
@@ -2722,6 +2843,7 @@
     const counts = (board.meta && board.meta.counts) || {};
     $("resultCount").textContent = rows.length;
     renderBidChips();
+    syncSafetyChips();
     $("resultSummary").textContent = rows.length === all
       ? "· 전체 " + all + "건 (나라장터 공고 " + (counts.g2b || 0) + (counts.private ? " · 자체·민간 " + counts.private : "") + (counts.broadcast ? " · 방송사 " + counts.broadcast : "") + " · 예시 " + (counts.sample || 0) + ")" + (ssotListingCount ? " · 신규 게시 " + ssotListingCount + "건" : "")
       : "· 전체 " + all + "건 중";
@@ -2752,6 +2874,7 @@
   function openDetail(id) {
     state.activeId = id;
     const p = (board.listings || []).find((x) => x.id === id);
+    if (typeof resetDetailReport === "function") resetDetailReport();
     renderDetail();
     $("detailBackdrop").classList.add("open");
     if (p && p.deep_key) setUrlParam("k", p.deep_key, null);
@@ -2966,7 +3089,12 @@
     if (!kindSel) return;
     const KINDS = [["recruit", "인력·턴키 구인"], ["equip", "장비·부대시설"], ["food", "푸드트럭·입점"], ["public", "자체 발주·민간 입찰"]];
     kindSel.innerHTML = KINDS.map((k) => '<option value="' + k[0] + '">' + k[1] + '</option>').join("");
-    const syncKindHint = () => { const h = $("wcKindHint"); if (h) h.style.display = kindSel.value === "public" ? "block" : "none"; };
+    const syncKindHint = () => {
+      const h = $("wcKindHint"); if (h) h.style.display = kindSel.value === "public" ? "block" : "none";
+      // 🏷️ 푸드 '메뉴·가격·중량 사전 공개' 체크는 푸드 종류일 때만 보인다.
+      const wf = $("wcFoodOpenField"); if (wf) wf.style.display = kindSel.value === "food" ? "flex" : "none";
+      if (kindSel.value !== "food" && $("wcFoodOpen")) $("wcFoodOpen").checked = false;
+    };
     if (!kindSel.dataset.kindBound) { kindSel.dataset.kindBound = "1"; kindSel.addEventListener("change", syncKindHint); }
     syncKindHint();
     $("wcCategory").innerHTML = CATS.filter((c) => c !== "전체").map((c) => '<option value="' + mvEsc(c) + '">' + mvEsc(c) + '</option>').join("");
@@ -3010,6 +3138,12 @@
       author_name: ($("wcAuthor").value || "").trim(),
       contact: contact,
       scale_text: ($("wcScale") && $("wcScale").value) || "",
+      perks_text: (function () {
+        const ps = [];
+        if ($("wcBizOwned") && $("wcBizOwned").checked) ps.push("사업자 보유");
+        if ($("wcKind").value === "food" && $("wcFoodOpen") && $("wcFoodOpen").checked) ps.push("메뉴·가격·중량 사전 공개");
+        return ps.join(",");
+      })(),
       hp_website: ($("wcHp").value || "").trim()
     };
     const old = btn.textContent;
@@ -3204,7 +3338,7 @@
     grid.textContent = "";
     const meta = festState.meta;
     $("festMetaLine").textContent = meta
-      ? "전국 " + meta.count + "건 · 2027 확정 " + meta.confirmed + " · 매년 예정 " + meta.expected + " · " + (meta.asis || "2026-12-28") + " 수집"
+      ? "전국 " + meta.count + "건 · 2027 확정 " + meta.confirmed + " · 매년 예정 " + meta.expected + (meta.holiday ? " · [연휴] " + meta.holiday + "건" : "") + " · " + (meta.asis || "2026-12-28") + " 수집"
       : "2027 캘린더";
     if (!festState.loaded) {
       if (festState.error) {
@@ -3233,6 +3367,7 @@
       const card = el("article", "fest-card");
       const badges = el("div", "badges");
       badges.appendChild(el("span", "tag " + (f.status === "확정" ? "confirmed" : "expected"), f.status === "확정" ? "2027 확정" : "매년 예정"));
+      if (f.holiday) { const hb = el("span", "tag holiday", "[연휴]"); hb.title = "2027년 " + f.holiday + " 기간에 걸친 축제"; badges.appendChild(hb); }
       if (f.cat) badges.appendChild(el("span", "tag", f.cat));
       card.appendChild(badges);
       card.appendChild(el("h3", "card-title", f.name));
@@ -3552,6 +3687,7 @@
       const top = el("div", "date-fest-top");
       top.appendChild(el("span", "date-fest-name", f.name));
       top.appendChild(el("span", "tag " + (f.status === "확정" ? "confirmed" : "expected"), f.status === "확정" ? "2027 확정" : "매년 예정"));
+      if (f.holiday) { const hb = el("span", "tag holiday", "[연휴]"); hb.title = "2027년 " + f.holiday + " 기간"; top.appendChild(hb); }
       row.appendChild(top);
       const meta = el("div", "date-fest-meta");
       meta.appendChild(el("span", "", "📍 " + [f.sido, f.sgg].filter(Boolean).join(" ") + (f.venue ? " · " + f.venue : "")));
@@ -3699,18 +3835,24 @@
   }
   function mvCounts() {
     const items = board.listings || [];
-    const g2b = items.filter((p) => p.kind === "public" && !p.is_sample && !isPrivateBid(p) && !isBroadcastBid(p)).length;
+    const pub = items.filter((p) => p.kind === "public" && !p.is_sample);
+    const g2b = pub.filter((p) => !isPrivateBid(p) && !isBroadcastBid(p)).length;
+    const priv = pub.filter((p) => isPrivateBid(p)).length;
+    const bc = pub.filter((p) => isBroadcastBid(p)).length;
     const sample = items.filter((p) => p.is_sample).length;
     const awards = (awardState.list || []).length;
     const fest = (festState.list || []).length;
-    return { g2b: g2b, sample: sample, total: items.length, awards: awards, fest: fest };
+    return { g2b: g2b, priv: priv, bc: bc, pub: g2b + priv + bc, sample: sample, total: items.length, awards: awards, fest: fest };
   }
   function mvSyncCounts() {
     const c = mvCounts();
     const setN = (id, n) => { const node = $(id); if (node) node.textContent = n > 0 ? String(n) : "—"; };
-    setN("mvBidN", c.g2b);
+    // 2027-01-02: 바깥 카드 수치는 나라장터만이 아니라 실제 입찰·공고 전체(나라장터+자체+방송사)를 출처별로 정직하게 요약한다.
+    setN("mvBidN", c.pub);
     setN("mvAwardN", c.awards);
     setN("mvFestN", c.fest);
+    const br = $("mvBidBreak");
+    if (br) br.textContent = c.pub > 0 ? ("전체 " + c.pub + " (나라장터 " + c.g2b + " · 자체 " + c.priv + " · 방송사 " + c.bc + ")") : "전체 — (나라장터 — · 자체 — · 방송사 —)";
   }
   function mvStartCountSync() {
     let tries = 0;
@@ -4222,6 +4364,8 @@
     if (kpanel) kpanel.style.display = mvAny ? "none" : "";
     const bsf = $("bidSubFilter");
     if (bsf) bsf.style.display = state.kind === "public" ? "" : "none";
+    const sfRow = $("safetyFilter");
+    if (sfRow) sfRow.style.display = (fest || aw || mvAny) ? "none" : "";
     renderBidChips();
     const entries = $("mvEntries");
     if (entries) entries.style.display = mvAny ? "none" : "";
@@ -4268,6 +4412,7 @@
     if (form) form.reset();
     if ($("wcKind")) $("wcKind").value = "recruit";          // 인력·턴키 구인 기본 선택
     const kh = $("wcKindHint"); if (kh) kh.style.display = "none";
+    const wf = $("wcFoodOpenField"); if (wf) wf.style.display = "none";
     if ($("wcTitle")) $("wcTitle").value = bidTitleDraft(p).slice(0, 120);   // 행사명·공고명 → 제목 초안
     if ($("wcRegion")) $("wcRegion").value = webBidRegionOf(p);          // 지역
     if ($("wcSchedule")) $("wcSchedule").value = webBidScheduleDraft(p.schedule_text); // 일정(있을 경우)
@@ -4281,6 +4426,7 @@
       state.kind = b.dataset.kind;
       state.teamOnly = false;
       state.bidFilter = "all";
+      state.safety = "";
       document.querySelectorAll("#kindTabs .tab").forEach((x) => {
         const on = x === b;
         x.classList.toggle("active", on);
@@ -4301,6 +4447,14 @@
   });
   $("searchInput").addEventListener("input", (e) => { state.q = e.target.value; if (state.kind === "date") closeDateView(false); else renderList(); });
   $("urgentChip").addEventListener("click", () => { state.urgentOnly = !state.urgentOnly; if (state.kind === "date") closeDateView(false); else renderList(); updateFilterUi(); });
+  document.querySelectorAll("#safetyFilter .safety-chip").forEach((b) => {
+    b.addEventListener("click", () => {
+      const t = b.dataset.safety || "";
+      state.safety = state.safety === t ? "" : t;
+      if (state.kind === "date") closeDateView(false); else renderList();
+      updateFilterUi();
+    });
+  });
   document.querySelectorAll(".kpi-row .kpi").forEach((b) => {
     b.addEventListener("click", () => setKpiView(b.dataset.kpi));
   });
@@ -4352,6 +4506,62 @@
   $("dCrewBtn").addEventListener("click", () => {
     const p = (board.listings || []).find((x) => x.id === state.activeId);
     if (p) openComposeFromBid(p);
+  });
+
+  // ── 🚩 일반 게시글 신고 (독립 웹) — 새 테이블 없이 기존 문의 접수 구조(POST /api/inquiry → directory_inquiries)로 보낸다.
+  //    제목이 '[게시글 신고]'로 시작하고 category='게시글 신고'라 30분 감시(admin_pending_inbox)에서 구분된다.
+  const POST_REPORT_REASON = { spam: "스팸·광고", false_info: "허위·과장 정보", fee: "금전 요구·사기 의심", other: "기타" };
+  function resetDetailReport() {
+    const f = $("dReportForm");
+    if (f) f.style.display = "none";
+    const r = $("dReportReason"); if (r) r.value = "";
+    const d = $("dReportDetail"); if (d) d.value = "";
+    const c = $("dReportContact"); if (c) c.value = "";
+    const m = $("dReportMsg"); if (m) m.textContent = "";
+    const b = $("dReportSubmit"); if (b) { b.disabled = false; b.textContent = "신고 접수"; }
+  }
+  const dRepBtn = $("dReportBtn");
+  if (dRepBtn) dRepBtn.addEventListener("click", () => {
+    const f = $("dReportForm"); if (!f) return;
+    if (f.style.display !== "none") { f.style.display = "none"; return; }
+    f.style.display = "flex";
+    const r = $("dReportReason"); if (r) r.focus();
+  });
+  const dRepCancel = $("dReportCancel");
+  if (dRepCancel) dRepCancel.addEventListener("click", () => { const f = $("dReportForm"); if (f) f.style.display = "none"; });
+  const dRepForm = $("dReportForm");
+  if (dRepForm) dRepForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const p = (board.listings || []).find((x) => x.id === state.activeId);
+    const msg = $("dReportMsg");
+    if (!p) return;
+    const reason = $("dReportReason") ? $("dReportReason").value : "";
+    if (!reason) { if (msg) msg.textContent = "신고 사유를 선택해 주세요."; return; }
+    const btn = $("dReportSubmit");
+    const oldTxt = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "접수 중…"; }
+    const detail = (($("dReportDetail") && $("dReportDetail").value) || "").trim();
+    const contact = (($("dReportContact") && $("dReportContact").value) || "").trim();
+    const payload = {
+      partner_name: ("[게시글 신고] " + String(p.title || "")).slice(0, 80),
+      category: "게시글 신고",
+      message: ("사유: " + (POST_REPORT_REASON[reason] || reason) + " / 대상: " + (p.deep_key || ("id:" + p.id)) + " (" + (p.kind || "") + ")" + (detail ? (" / 상세: " + detail) : "")).slice(0, 1000),
+      requester_contact: contact || "미입력(웹 신고)",
+      source: "web_report"
+    };
+    let res = null, out = null;
+    try {
+      res = await fetch(CUEON_API + "/api/inquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      out = await res.json();
+    } catch (_) { res = null; out = null; }
+    if (btn) { btn.disabled = false; btn.textContent = oldTxt || "신고 접수"; }
+    if (res && res.ok && out && out.ok) {
+      if (dRepForm) dRepForm.style.display = "none";
+      if (msg) msg.textContent = "신고가 접수되었습니다. 확인 후 조치하겠습니다.";
+      toast("신고가 접수되었습니다. 확인 후 조치하겠습니다.");
+    } else {
+      if (msg) msg.textContent = (res && res.status === 429) ? "요청이 너무 많아요. 잠시 후 다시 시도해 주세요." : ((out && (out.message || out.error)) || "신고를 접수하지 못했어요. 잠시 후 다시 시도해 주세요.");
+    }
   });
 
   // ── 초기 데이터 ─────────────────────────────────────────
