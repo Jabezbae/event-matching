@@ -776,12 +776,10 @@
 /* ══ 🎆 2027 새해 인사 배지 END ══ */
 
 /* ══ 🛡️ 안전·재해대처 태그 필터 · 투명 가격표 배지 · 신고/면책 (2027-01-02) START ══ */
-  .safety-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 7px; min-width: 0; }
-  .safety-head { font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
-  .safety-chip { min-height: 40px; padding: 0 10px; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; }
-  .safety-chip .safety-n { min-width: 16px; padding: 1px 4px; border-radius: 999px; background: var(--line); color: var(--muted); font-size: 10.5px; font-weight: 800; line-height: 1.35; }
+  .safety-filter { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-top: 7px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .safety-filter::-webkit-scrollbar { display: none; }
+  .safety-chip { flex: 0 0 auto; min-height: 40px; padding: 0 12px; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
   .safety-chip.active { background: var(--ok-weak); color: var(--ok); border-color: var(--ok); }
-  .safety-chip.active .safety-n { background: var(--ok); color: #fff; }
   .tag.safety { background: var(--ok-weak); color: var(--ok); border: 1px solid var(--ok); }
   .tag.biz { background: var(--primary-weak); color: var(--primary); }
   .tag.menu-open { background: var(--ok-weak); color: var(--ok); border: 1px solid var(--ok); }
@@ -921,11 +919,10 @@
       <button type="button" class="bid-chip" data-bid="private" aria-pressed="false">자체·민간 <span class="bid-n" id="bidNPrivate">0</span></button>
       <button type="button" class="bid-chip" data-bid="broadcast" aria-pressed="false">방송사 <span class="bid-n" id="bidNBroadcast">0</span></button>
     </div>
-    <div class="safety-filter" id="safetyFilter" role="group" aria-label="안전·재해대처 태그 필터">
-      <span class="safety-head">🛡️ 안전·재해대처</span>
-      <button type="button" class="chip safety-chip" data-safety="안전요원" aria-pressed="false">안전요원 <span class="safety-n">0</span></button>
-      <button type="button" class="chip safety-chip" data-safety="구조계산서" aria-pressed="false">구조계산서 <span class="safety-n">0</span></button>
-      <button type="button" class="chip safety-chip" data-safety="축제보험" aria-pressed="false">축제보험 <span class="safety-n">0</span></button>
+    <div class="safety-filter" id="safetyFilter" role="group" aria-label="안전·재해대처 태그 필터" style="display:none;">
+      <button type="button" class="chip safety-chip" data-safety="안전요원" aria-pressed="false">안전요원</button>
+      <button type="button" class="chip safety-chip" data-safety="구조계산서" aria-pressed="false">구조계산서</button>
+      <button type="button" class="chip safety-chip" data-safety="축제보험" aria-pressed="false">축제보험</button>
     </div>
   </section>
 
@@ -1711,6 +1708,15 @@
       <div class="field" id="wcBizField">
         <label class="check-line" for="wcBizOwned"><input type="checkbox" id="wcBizOwned"> 사업자 보유 <span class="label-sub">(사업자등록 업체)</span></label>
       </div>
+      <div class="field" id="wcSafetyField">
+        <div class="label">🛡️ 안전·재해대처 태그 <span class="label-sub">(해당하면 체크)</span></div>
+        <div class="pick-chips" id="wcSafetyChips" role="group" aria-label="안전·재해대처 태그 선택">
+          <button type="button" class="pick-chip" data-safety-tag="안전요원" aria-pressed="false">안전요원</button>
+          <button type="button" class="pick-chip" data-safety-tag="구조계산서" aria-pressed="false">구조계산서</button>
+          <button type="button" class="pick-chip" data-safety-tag="축제보험" aria-pressed="false">축제보험</button>
+        </div>
+        <div class="hint-txt">체크한 태그는 게시 후 카드·상세에 <b>🛡️ 배지</b>로 바로 표시됩니다.</div>
+      </div>
       <div class="two-col">
         <div class="field"><label class="label" for="wcRole">역할 <span class="label-sub">(선택)</span></label><select class="select" id="wcRole"></select></div>
         <div class="field"><label class="label" for="wcRegion">지역</label><select class="select" id="wcRegion"></select></div>
@@ -1941,7 +1947,7 @@
       <span>• <b>안전요원</b>: 글에 '안전요원'·질서유지·안전 인력 배치가 적힌 구인·입찰 글<br>
       • <b>구조계산서</b>: 무대·트러스·천막 등 가설구조의 구조검토서·구조안전 검토서·건축구조기술사 검토를 요구하는 글<br>
       • <b>축제보험</b>: 영업배상책임보험·행사보험 가입(증명)을 조건으로 하는 글<br>
-      • 카드에 이 단어가 있으면 자동으로 <b>태그</b>가 붙고, 목록 위 <b>안전·재해대처 필터</b>로 모아 볼 수 있습니다.<br>
+      • 카드에 이 단어가 있으면 자동으로 <b>태그</b>가 붙고, <b>+ 글 올리기</b>에서 <b>안전요원·구조계산서·축제보험</b>을 직접 체크해 표시할 수도 있습니다. 필터는 <b>입찰</b> 탭에서만 보입니다.<br>
       • <b>공연법 시행령</b>(2026. 8. 28. 시행 개정, 별표 1의2): 공연장 외 장소에서 1천명 이상 관람 예상 공연 — 1천명 이상 3천명 미만은 안전총괄책임자 1명 + 안전관리담당자 1명 이상, 3천명 이상은 안전총괄책임자 1명 + 안전관리담당자 2명 이상. 같은 영 제9조③: 1천명 이상 공연은 공연 개시 14일 전까지 재해대처계획 신고(변경 7일 전).<br>
       • <b>재난 및 안전관리 기본법 시행령</b>(현행 시행 2027. 1. 1., 제73조의9·제73조의10): 순간 최대 관람객 1천명 이상 또는 산·수면·불·폭죽·가연성 물질을 쓰는 지역축제는 안전관리계획(안전관리 인력 확보·배치계획 포함)을 개최 3주 전까지 제출, 순간 최대 인원 5천명 이상 예상 지역축제·공연·체육행사 등은 지방자치단체장이 매년 실태조사.</span>
     </div>
@@ -2662,15 +2668,10 @@
   function syncSafetyChips() {
     const wrap = $("safetyFilter");
     if (!wrap) return;
-    const counts = { "안전요원": 0, "구조계산서": 0, "축제보험": 0 };
-    (board.listings || []).forEach((p) => { safetyTagsOf(p).forEach((t) => { if (counts[t] !== undefined) counts[t]++; }); });
     wrap.querySelectorAll(".safety-chip").forEach((b) => {
-      const t = b.dataset.safety;
-      const on = state.safety === t;
+      const on = state.safety === b.dataset.safety;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      const n = b.querySelector(".safety-n");
-      if (n) n.textContent = String(counts[t] || 0);
     });
   }
 
@@ -3094,8 +3095,24 @@
       // 🏷️ 푸드 '메뉴·가격·중량 사전 공개' 체크는 푸드 종류일 때만 보인다.
       const wf = $("wcFoodOpenField"); if (wf) wf.style.display = kindSel.value === "food" ? "flex" : "none";
       if (kindSel.value !== "food" && $("wcFoodOpen")) $("wcFoodOpen").checked = false;
+      // 🛡️ 안전·재해대처 태그 체크 칩은 구인·입찰 글일 때만 보인다.
+      const sfw = $("wcSafetyField");
+      const sfOk = kindSel.value === "recruit" || kindSel.value === "public";
+      if (sfw) sfw.style.display = sfOk ? "flex" : "none";
+      if (!sfOk && sfw) sfw.querySelectorAll("[data-safety-tag].active").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
     };
     if (!kindSel.dataset.kindBound) { kindSel.dataset.kindBound = "1"; kindSel.addEventListener("change", syncKindHint); }
+    const scBox = $("wcSafetyChips");
+    if (scBox && !scBox.dataset.bound) {
+      scBox.dataset.bound = "1";
+      scBox.querySelectorAll("[data-safety-tag]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const on = !b.classList.contains("active");
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      });
+    }
     syncKindHint();
     $("wcCategory").innerHTML = CATS.filter((c) => c !== "전체").map((c) => '<option value="' + mvEsc(c) + '">' + mvEsc(c) + '</option>').join("");
     $("wcRole").innerHTML = '<option value="">선택 안 함</option>' + ROLE_OPTIONS.map((r) => '<option value="' + mvEsc(r) + '">' + mvEsc(r) + '</option>').join("");
@@ -3142,6 +3159,13 @@
         const ps = [];
         if ($("wcBizOwned") && $("wcBizOwned").checked) ps.push("사업자 보유");
         if ($("wcKind").value === "food" && $("wcFoodOpen") && $("wcFoodOpen").checked) ps.push("메뉴·가격·중량 사전 공개");
+        // 🛡️ 안전·재해대처 태그 — 구인·입찰 글에서 체크한 태그를 perks_text에 넣는다.
+        if ($("wcKind").value === "recruit" || $("wcKind").value === "public") {
+          document.querySelectorAll("#wcSafetyChips [data-safety-tag].active").forEach((b) => {
+            const t = b.getAttribute("data-safety-tag");
+            if (t && ps.indexOf(t) < 0) ps.push(t);
+          });
+        }
         return ps.join(",");
       })(),
       hp_website: ($("wcHp").value || "").trim()
@@ -3158,6 +3182,7 @@
     if (res && res.ok && out && out.ok) {
       const form = $("webComposeForm");
       form.reset();
+      document.querySelectorAll("#wcSafetyChips [data-safety-tag]").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
       form.style.display = "none";
       let done = $("webComposeDone");
       if (!done) {
@@ -4364,8 +4389,9 @@
     if (kpanel) kpanel.style.display = mvAny ? "none" : "";
     const bsf = $("bidSubFilter");
     if (bsf) bsf.style.display = state.kind === "public" ? "" : "none";
+    // 🛡️ 안전·재해대처 필터는 입찰 탭에서만 가볍게 노출한다(대문·일반 탭에서는 완전히 숨김).
     const sfRow = $("safetyFilter");
-    if (sfRow) sfRow.style.display = (fest || aw || mvAny) ? "none" : "";
+    if (sfRow) sfRow.style.display = state.kind === "public" ? "" : "none";
     renderBidChips();
     const entries = $("mvEntries");
     if (entries) entries.style.display = mvAny ? "none" : "";
@@ -4410,9 +4436,11 @@
     openCompose();
     const form = $("webComposeForm");
     if (form) form.reset();
+    document.querySelectorAll("#wcSafetyChips [data-safety-tag]").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
     if ($("wcKind")) $("wcKind").value = "recruit";          // 인력·턴키 구인 기본 선택
     const kh = $("wcKindHint"); if (kh) kh.style.display = "none";
     const wf = $("wcFoodOpenField"); if (wf) wf.style.display = "none";
+    const sfw = $("wcSafetyField"); if (sfw) sfw.style.display = "flex";
     if ($("wcTitle")) $("wcTitle").value = bidTitleDraft(p).slice(0, 120);   // 행사명·공고명 → 제목 초안
     if ($("wcRegion")) $("wcRegion").value = webBidRegionOf(p);          // 지역
     if ($("wcSchedule")) $("wcSchedule").value = webBidScheduleDraft(p.schedule_text); // 일정(있을 경우)
